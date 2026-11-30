@@ -851,7 +851,7 @@ def clearLogoAspect(item, logo):
     return ratio
 
 
-def clearLogoFrom(item, width, height):
+def clearLogoFrom(item, width, height, min_ratio=CLEAR_LOGO_MIN_RATIO):
     """
     The item's clear logo scaled to its control, or '' when it has none or the user doesn't want them.
 
@@ -862,6 +862,8 @@ def clearLogoFrom(item, width, height):
     minSize is off, unlike everywhere else: it makes the server scale until the box is covered and crop the
     overflow, which is what you want for a poster and never for a logo - a wide wordmark would be blown up
     until its height filled the box and then have its sides cut off. Off means fit inside the box instead.
+
+    min_ratio is the narrowest logo (width/height) worth showing; a taller box can afford a lower one.
     """
     if not getSetting('clear_logos', True):
         return ''
@@ -874,7 +876,7 @@ def clearLogoFrom(item, width, height):
     # too square to read as a wordmark: fall back to the written title. Unmeasurable logos are shown, so a
     # server that won't answer the probe costs nothing more than the odd squarish logo slipping through.
     ratio = clearLogoAspect(item, logo)
-    if ratio is not None and ratio < CLEAR_LOGO_MIN_RATIO:
+    if ratio is not None and ratio < min_ratio:
         return ''
 
     return logo.asTranscodedImageURL(width, height, format='png', minSize=0)

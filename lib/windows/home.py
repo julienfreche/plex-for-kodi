@@ -182,6 +182,27 @@ class PathMappingProbeTask(backgroundthread.Task):
             self.callback()
 
 
+class FocusedItemLogoTask(backgroundthread.Task):
+    """
+    Resolves the title logo of the focused hub item. The first look at a logo measures it with a request to the
+    server (util.clearLogoAspect), which must not happen on the UI thread.
+    """
+    def setup(self, item, dim, min_ratio, callback):
+        self.item = item
+        self.dim = dim
+        self.min_ratio = min_ratio
+        self.callback = callback
+        return self
+
+    def run(self):
+        if self.isCanceled():
+            return
+
+        logo = util.clearLogoFrom(self.item, *self.dim, min_ratio=self.min_ratio)
+        if not self.isCanceled():
+            self.callback(self.item, logo)
+
+
 class UpdateHubTask(backgroundthread.Task):
     def setup(self, hub, callback, reselect_pos=None):
         self.hub = hub
@@ -509,6 +530,8 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
     OPTIONS_GROUP_ID = 200
 
     SECTION_LIST_ID = 101
+    FOCUSED_LOGO_DIM = util.scaleResolution(600, 130)
+    FOCUSED_LOGO_MIN_RATIO = 1.6  # the box is tall enough for stacked wordmarks
     SERVER_BUTTON_ID = 201
 
     USER_BUTTON_ID = 202
@@ -670,6 +693,9 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
     THUMB_SQUARE_DIM = util.scaleResolution(244, 244)
 
     def __init__(self, *args, **kwargs):
+        self._focusedLogos = {}
+        self._focusedLogoKey = None
+        self._focusedLogoTask = None
         kodigui.BaseWindow.__init__(self, *args, **kwargs)
         SpoilersMixin.__init__(self, *args, **kwargs)
         self.lastSection = home_section
@@ -3603,7 +3629,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
 
     def updateFocusedItemInfo(self, ds):
         """
-        Exposes the focused hub item as window properties (focused.title, .subtitle, .meta, .summary), for themes
+        Exposes the focused hub item as window properties (focused.title, .subtitle, .meta, .summary, .logo), for themes
         that describe it outside of its hub.
         """
         if not ds:
@@ -3634,6 +3660,33 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
 
         self.setProperties(('focused.title', 'focused.subtitle', 'focused.meta', 'focused.summary'),
                            (title or '', subtitle or '', u' \u2022 '.join(meta), (ds.get('summary') or '').strip()))
+        self.updateFocusedItemLogo(ds)
+
+    def updateFocusedItemLogo(self, ds):
+        """
+        Sets focused.logo to the item's title logo, or to nothing when it has none. Logos seen before are set
+        right away, new ones once a background task has resolved them.
+        """
+        if self._focusedLogoTask:
+            self._focusedLogoTask.cancel()
+            self._focusedLogoTask = None
+
+        key = ds.get('ratingKey')
+        self._focusedLogoKey = key
+        if key in self._focusedLogos:
+            self.setProperty('focused.logo', self._focusedLogos[key])
+            return
+
+        self.setProperty('focused.logo', '')
+        self._focusedLogoTask = FocusedItemLogoTask().setup(ds, self.FOCUSED_LOGO_DIM, self.FOCUSED_LOGO_MIN_RATIO,
+                                                                 self.focusedItemLogoCallback)
+        backgroundthread.BGThreader.addTasksToFront([self._focusedLogoTask])
+
+    def focusedItemLogoCallback(self, ds, logo):
+        key = ds.get('ratingKey')
+        self._focusedLogos[key] = logo
+        if key == self._focusedLogoKey:
+            self.setProperty('focused.logo', logo)
 
     def checkHubItem(self, controlID, action=None):
         control = self.hubControls[controlID - 400]
