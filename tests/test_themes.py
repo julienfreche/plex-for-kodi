@@ -346,6 +346,27 @@ class DetailProgressLineTest(RenderedThemesTestCase):
             self.assertEqual(control.findtext("posx"), zoom.get("center").split(",")[0], window)
 
 
+class PlayerSeekBarTest(RenderedThemesTestCase):
+    COLOURS = {"206": "buffer", "201": "selection", "200": "position"}
+
+    def colours(self, theme):
+        controls = controls_by_id(self.rendered[theme]["seek_dialog"])
+        return {name: controls[control_id].findtext("colordiffuse") for control_id, name in self.COLOURS.items()}
+
+    def test_plain_themes_keep_the_orange_bar(self):
+        for theme in PLAIN_THEMES:
+            self.assertEqual({"buffer": "EE4E4842", "selection": "FFAC5B00", "position": "FFE5A00D"},
+                             self.colours(theme), theme)
+
+    def test_cinemas_bar_is_white_on_a_dimmer_track(self):
+        colours = self.colours("cinema")
+        self.assertEqual("FFFFFFFF", colours["position"])
+        # the same white throughout, told apart by opacity alone: buffered < being chosen < played
+        self.assertEqual({"FFFFFF"}, {value[2:] for value in colours.values()})
+        self.assertLess(int(colours["buffer"][:2], 16), int(colours["selection"][:2], 16))
+        self.assertLess(int(colours["selection"][:2], 16), int(colours["position"][:2], 16))
+
+
 class ThemeKeyNamesTest(KodiTestCase):
     def test_no_theme_key_is_named_like_a_dict_method(self):
         """

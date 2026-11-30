@@ -99,6 +99,16 @@ TEMPLATE_CONTEXTS = {
                 "background": "script.plex/white-square-bl-rounded_w.png",
             },
 
+            # colours of the player's seek bar: what is buffered, the position being chosen while seeking
+            # and the playback position
+            "player": {
+                "seek_bar": {
+                    "buffer": "EE4E4842",
+                    "selection": "FFAC5B00",
+                    "position": "FFE5A00D",
+                }
+            },
+
             # the on-screen keyboard of the search screen: the tile behind each key (9-slice when border is
             # set), its colour for letters and the darker one for digits and editing keys.
             # (not "keys": templates resolve theme.search.keys to the dict method of that name)
@@ -320,6 +330,13 @@ TEMPLATE_CONTEXTS = {
             "template_dir": "cinema",
             "indicators": {
                 "background": "script.plex/cinema/indicator-bg.png",
+            },
+            "player": {
+                "seek_bar": {
+                    "buffer": "40FFFFFF",
+                    "selection": "99FFFFFF",
+                    "position": "FFFFFFFF",
+                }
             },
             "search": {
                 "key_tiles": {
