@@ -24,6 +24,7 @@ from lib import util
 from lib.templating.context import TEMPLATE_CONTEXTS
 from lib.templating.core import engine as shared_engine, prepare_template_data
 
+from . import REPO_ROOT
 from .base import KodiTestCase, TEMPLATE_DIR, make_engine
 from .test_templates import render_theme
 
@@ -367,6 +368,31 @@ class PlayerSeekBarTest(RenderedThemesTestCase):
         self.assertLess(int(colours["selection"][:2], 16), int(colours["position"][:2], 16))
 
 
+class PlayerBandsTest(RenderedThemesTestCase):
+    def test_plain_themes_keep_the_flat_bands(self):
+        for theme in PLAIN_THEMES:
+            overlay = self.rendered[theme]["seek_dialog"]
+            self.assertNotIn("flipy", overlay.split('id="802"')[1].split('id="206"')[0], theme)
+            self.assertNotIn("fade-bottom", overlay, theme)
+
+    def test_cinema_fades_them_out_towards_the_picture(self):
+        bands = self.rendered["cinema"]["seek_dialog"].split('id="802"')[1].split('id="206"')[0]
+        self.assertEqual(2, bands.count("script.plex/cinema/fade-bottom.png"))
+        # the top one mirrored, so both are darkest at the screen's edge
+        self.assertEqual(1, bands.count('flipy="true"'))
+
+
+class LibraryTitleTest(KodiTestCase):
+    def test_python_leaves_the_case_to_the_template(self):
+        """The library screen's heading is capitalised by the theme's label markup, not by .upper()."""
+        with open(os.path.join(REPO_ROOT, "lib", "windows", "library.py"), "r", encoding="utf-8") as fp:
+            source = fp.read()
+        self.assertIn("self.setProperty('screen.title', self.section.title)", source)
+        with open(os.path.join(TEMPLATE_DIR, "library.xml.tpl"), "r", encoding="utf-8") as fp:
+            self.assertIn("{{ theme.labels.caps.open }}$INFO[Window.Property(screen.title)]{{ theme.labels.caps.close }}",
+                          fp.read())
+
+
 class ThemeKeyNamesTest(KodiTestCase):
     def test_no_theme_key_is_named_like_a_dict_method(self):
         """
@@ -392,9 +418,12 @@ class SearchKeyboardTest(RenderedThemesTestCase):
         for theme in PLAIN_THEMES:
             search = self.rendered[theme]["search"]
             self.assertEqual(31, search.count('<texture colordiffuse="FF1F1F1F">script.plex/white-square.png</texture>'))
+            # the text field, the editing keys and the selected type tab are flat as well
+            self.assertNotIn('border="10">script.plex/white-square-rounded.png', search)
 
     def test_cinema_rounds_them(self):
         search = self.rendered["cinema"]["search"]
+        self.assertNotIn("script.plex/white-square.png</texture>\n            </control>\n            <control type=\"edit\"", search)
         self.assertNotIn('colordiffuse="FF1F1F1F"', search)
         self.assertEqual(31, search.count('<texture colordiffuse="26FFFFFF" border="10">'
                                           'script.plex/white-square-rounded.png</texture>'))

@@ -47,8 +47,8 @@
             <posy>0</posy>
             <width>1920</width>
             <height>{{ vscale(140) }}</height>
-            <texture>script.plex/white-square.png</texture>
-            <colordiffuse>A0000000</colordiffuse>
+            <texture{% if theme.player.bands.flip_top %} flipy="true"{% endif %}>{{ theme.player.bands.texture }}</texture>
+            <colordiffuse>{{ theme.player.bands.color }}</colordiffuse>
         </control>
         <control type="image">
             <visible>String.IsEmpty(Window.Property(no.osd.hide_info)) | !String.IsEmpty(Window.Property(show.OSD))</visible>
@@ -56,8 +56,8 @@
             <posy>{{ vscale(140) }}r</posy>
             <width>1920</width>
             <height>{{ vscale(140) }}</height>
-            <texture>script.plex/white-square.png</texture>
-            <colordiffuse>A0000000</colordiffuse>
+            <texture>{{ theme.player.bands.texture }}</texture>
+            <colordiffuse>{{ theme.player.bands.color }}</colordiffuse>
         </control>
     </control>
 

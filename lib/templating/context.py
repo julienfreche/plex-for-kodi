@@ -102,6 +102,13 @@ TEMPLATE_CONTEXTS = {
             # colours of the player's seek bar: what is buffered, the position being chosen while seeking
             # and the playback position
             "player": {
+                # the bands behind the title at the top and the times at the bottom of the overlay;
+                # flip_top mirrors the texture for the top band (for a fade that should be darkest at the edge)
+                "bands": {
+                    "texture": "script.plex/white-square.png",
+                    "color": "A0000000",
+                    "flip_top": False,
+                },
                 "seek_bar": {
                     "buffer": "EE4E4842",
                     "selection": "FFAC5B00",
@@ -332,6 +339,11 @@ TEMPLATE_CONTEXTS = {
                 "background": "script.plex/cinema/indicator-bg.png",
             },
             "player": {
+                "bands": {
+                    "texture": "script.plex/cinema/fade-bottom.png",
+                    "color": "E6000000",
+                    "flip_top": True,
+                },
                 "seek_bar": {
                     "buffer": "40FFFFFF",
                     "selection": "99FFFFFF",
