@@ -280,7 +280,7 @@ TEMPLATE_CONTEXTS = {
             "INHERIT": "modern",
             "template_dir": "cinema",
             "indicators": {
-                "background": "script.plex/white-square-tr-bl-rounded.png",
+                "background": "script.plex/cinema/indicator-bg.png",
             },
             "labels": {
                 "caps": {
