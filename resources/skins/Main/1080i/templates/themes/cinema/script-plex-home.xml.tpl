@@ -1,5 +1,5 @@
 {% extends "templates/script-plex-home.xml.tpl" %}
-{# Cinema: the section bar is a row of text pills instead of icon tiles #}
+{# Cinema: the section bar is a centred row of text pills instead of icon tiles #}
 
 {% block section_list_position %}
             <posx>-145</posx>
@@ -9,80 +9,9 @@
 {% endblock section_list_position %}
 
 {% block section_layouts %}
-            <itemlayout width="230">
-                <control type="group">
-                    <visible>!String.IsEmpty(ListItem.Property(item))</visible>
-                    <posx>10</posx>
-                    <posy>{{ vscale(40) }}</posy>
-                    <control type="label">
-                        <scroll>false</scroll>
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>210</width>
-                        <height>{{ vscale(64) }}</height>
-                        <font>font12</font>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <textcolor>B3FFFFFF</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </control>
-            </itemlayout>
-
-            <focusedlayout width="230">
-                <control type="group">
-                    <visible>!String.IsEmpty(ListItem.Property(item))</visible>
-                    <posx>10</posx>
-                    <posy>{{ vscale(40) }}</posy>
-                    <!-- selected section while the focus is elsewhere -->
-                    <control type="image">
-                        <visible>!Control.HasFocus(101)</visible>
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>210</width>
-                        <height>{{ vscale(64) }}</height>
-                        <texture border="31">script.plex/cinema/pill.png</texture>
-                        <colordiffuse>33FFFFFF</colordiffuse>
-                    </control>
-                    <!-- focused section -->
-                    <control type="image">
-                        <visible>Control.HasFocus(101)</visible>
-                        <animation effect="fade" start="0" end="100" time="150">Visible</animation>
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>210</width>
-                        <height>{{ vscale(64) }}</height>
-                        <texture border="31">script.plex/cinema/pill.png</texture>
-                        <colordiffuse>FFFFFFFF</colordiffuse>
-                    </control>
-                    <control type="label">
-                        <visible>!Control.HasFocus(101)</visible>
-                        <scroll>false</scroll>
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>210</width>
-                        <height>{{ vscale(64) }}</height>
-                        <font>font12</font>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <textcolor>FFFFFFFF</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                    <control type="label">
-                        <visible>Control.HasFocus(101)</visible>
-                        <scroll>true</scroll>
-                        <posx>12</posx>
-                        <posy>0</posy>
-                        <width>186</width>
-                        <height>{{ vscale(64) }}</height>
-                        <font>font12</font>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <textcolor>FF1F1F1F</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </control>
-            </focusedlayout>
+            {# the list keeps the focus and the selection, the pills themselves are drawn by the section bar below #}
+            <itemlayout width="230"></itemlayout>
+            <focusedlayout width="230"></focusedlayout>
 {% endblock section_layouts %}
 
 {# hub titles in sentence case and a size up #}
@@ -113,16 +42,69 @@
     </animation>
 {% endblock hub_list_animations %}
 
-{% block section_group_animations %}
-        <animation effect="fade" end="0" time="150" condition="!String.IsEmpty(Window.Property(hub.focus))">Conditional</animation>
-{% endblock section_group_animations %}
-
 {% block hub_group_animations %}
         <animation effect="fade" end="0" time="150" condition="Integer.IsGreater(Window.Property(hub.focus),{{ i }})">Conditional</animation>
 {% endblock hub_group_animations %}
 
 {% block background %}
 {{ super() }}
+{# Section bar: one pill per section, sized to its label and centred as a row. It mirrors the section
+   list (101) and stays on screen, moving up into the header's place while a hub has the focus. #}
+<control type="grouplist">
+    <animation effect="slide" end="0,{{ vscale(-96) }}" time="200" tween="sine" easing="inout" condition="!String.IsEmpty(Window.Property(hub.focus))">Conditional</animation>
+    <posx>60</posx>
+    <posy>{{ vscale(136) }}</posy>
+    <width>1800</width>
+    <height>{{ vscale(64) }}</height>
+    <orientation>horizontal</orientation>
+    <align>center</align>
+    <itemgap>8</itemgap>
+    {# more sections than this are not drawn; the row does not scroll #}
+    {% for i in range(12) %}
+    <!-- other section -->
+    <control type="button">
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + !Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }})</visible>
+        <width min="96" max="420">auto</width>
+        <height>{{ vscale(64) }}</height>
+        <font>font12</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>30</textoffsetx>
+        <textcolor>B3FFFFFF</textcolor>
+        <texturenofocus>-</texturenofocus>
+        <texturefocus>-</texturefocus>
+        <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
+    </control>
+    <!-- selected section while the focus is elsewhere -->
+    <control type="button">
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !Control.HasFocus(101)</visible>
+        <width min="96" max="420">auto</width>
+        <height>{{ vscale(64) }}</height>
+        <font>font12</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>30</textoffsetx>
+        <textcolor>FFFFFFFF</textcolor>
+        <texturenofocus border="31" colordiffuse="33FFFFFF">script.plex/cinema/pill.png</texturenofocus>
+        <texturefocus>-</texturefocus>
+        <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
+    </control>
+    <!-- focused section -->
+    <control type="button">
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + Control.HasFocus(101)</visible>
+        <width min="96" max="420">auto</width>
+        <height>{{ vscale(64) }}</height>
+        <font>font12</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>30</textoffsetx>
+        <textcolor>FF1F1F1F</textcolor>
+        <texturenofocus border="31" colordiffuse="FFFFFFFF">script.plex/cinema/pill.png</texturenofocus>
+        <texturefocus>-</texturefocus>
+        <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
+    </control>
+    {% endfor %}
+</control>
 <control type="group">
     <visible>!String.IsEmpty(Window.Property(hub.focus))</visible>
     <animation effect="fade" start="0" end="100" time="200">Visible</animation>
