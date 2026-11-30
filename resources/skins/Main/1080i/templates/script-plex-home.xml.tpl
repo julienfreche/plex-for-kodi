@@ -293,7 +293,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$INFO[Window.Property(hub.{{ hub_id }})][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(hub.{{ hub_id }})]{{ theme.labels.caps.close }}</label>
         </control>
         {% endblock hub_title %}
         <control type="list" id="{{ hub_id }}">
@@ -378,7 +378,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$ADDON[script.plexmod 32430][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32430]{{ theme.labels.caps.close }}</label>
         </control>
     </control>
     <control type="group">

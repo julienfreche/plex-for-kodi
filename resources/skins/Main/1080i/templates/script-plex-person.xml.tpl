@@ -175,7 +175,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$ADDON[script.plexmod 32476][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32476]{{ theme.labels.caps.close }}</label>
         </control>
         <control type="button" id="300">
             <posx>560</posx>
@@ -347,7 +347,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$INFO[Window.Property(discover.hub.{{ i }}.label)][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(discover.hub.{{ i }}.label)]{{ theme.labels.caps.close }}</label>
         </control>
         <control type="list" id="{{ list_id }}">
             <posx>0</posx>

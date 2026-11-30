@@ -36,7 +36,7 @@
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>FFFFFFFF</textcolor>
-        <label>[B][UPPERCASE]$INFO[Window.Property(heading)][/UPPERCASE][/B]</label>
+        <label>[B]{{ theme.labels.caps.open }}$INFO[Window.Property(heading)]{{ theme.labels.caps.close }}[/B]</label>
     </control>
     <control type="list" id="100">
         <posx>0</posx>

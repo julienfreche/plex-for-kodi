@@ -553,7 +553,7 @@
                     <textoffsety>-3</textoffsety>
                     <texturefocus colordiffuse="A0FFFFFF" border="12">script.plex/white-square-rounded.png</texturefocus>
                     <texturenofocus colordiffuse="A0FFFFFF" border="12">script.plex/white-square-rounded.png</texturenofocus>
-                    <label>[UPPERCASE]$INFO[Window.Property(photo.container)][/UPPERCASE]</label>
+                    <label>{{ theme.labels.caps.open }}$INFO[Window.Property(photo.container)]{{ theme.labels.caps.close }}</label>
                 </control>
                 </control>
         </control>

@@ -90,9 +90,9 @@
         <control type="image">
             <visible>!String.IsEmpty(Window.Property(clear.logo))</visible>
             <posx>466</posx>
-            <posy>0</posy>
-            <width>560</width>
-            <height>{{ vscale(68) }}</height>
+            <posy>{{ vscale(theme.clear_logo.top) }}</posy>
+            <width>{{ theme.clear_logo.width }}</width>
+            <height>{{ vscale(theme.clear_logo.height) }}</height>
             <aspectratio align="left" aligny="bottom">keep</aspectratio>
             <texture background="true">$INFO[Window.Property(clear.logo)]</texture>
         </control>
@@ -478,7 +478,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
-                <label>[UPPERCASE]$ADDON[script.plexmod 32419][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32419]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="401">
                 <posx>0</posx>
@@ -635,7 +635,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
-                <label>[UPPERCASE]$INFO[Window.Property(extras.header)][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$INFO[Window.Property(extras.header)]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="402">
                 <posx>0</posx>
@@ -789,7 +789,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
-                <label>[UPPERCASE]$INFO[Window.Property(related.header)][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$INFO[Window.Property(related.header)]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="403">
                 <posx>0</posx>

@@ -253,7 +253,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$INFO[Window.Property(related.header)][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(related.header)]{{ theme.labels.caps.close }}</label>
         </control>
         <control type="list" id="401">
             <posx>0</posx>

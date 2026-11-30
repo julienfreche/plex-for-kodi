@@ -45,7 +45,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>A0FFFFFF</textcolor>
-            <label>[UPPERCASE]$ADDON[script.plexmod 32438][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32438]{{ theme.labels.caps.close }}</label>
         </control>
 
         <control type="group" id="100">
@@ -156,7 +156,7 @@
                         <align>left</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
-                        <label>[UPPERCASE]$ADDON[script.plexmod 32439][/UPPERCASE]</label>
+                        <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32439]{{ theme.labels.caps.close }}</label>
                     </control>
                     <control type="group">
                         <posx>582</posx>
@@ -366,7 +366,7 @@
                     <align>left</align>
                     <aligny>center</aligny>
                     <textcolor>FFFFFFFF</textcolor>
-                    <label>[UPPERCASE]$ADDON[script.plexmod 32440][/UPPERCASE]</label>
+                    <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32440]{{ theme.labels.caps.close }}</label>
                 </control>
                 <control type="list" id="400">
                     <posx>0</posx>
@@ -631,7 +631,7 @@
                     <align>left</align>
                     <aligny>center</aligny>
                     <textcolor>FFFFFFFF</textcolor>
-                    <label>[UPPERCASE]$INFO[Window.Property(related.header)][/UPPERCASE]</label>
+                    <label>{{ theme.labels.caps.open }}$INFO[Window.Property(related.header)]{{ theme.labels.caps.close }}</label>
                 </control>
                 <control type="list" id="401">
                     <posx>0</posx>
@@ -872,7 +872,7 @@
                     <align>left</align>
                     <aligny>center</aligny>
                     <textcolor>FFFFFFFF</textcolor>
-                    <label>[UPPERCASE]$ADDON[script.plexmod 32419][/UPPERCASE]</label>
+                    <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32419]{{ theme.labels.caps.close }}</label>
                 </control>
                 <control type="list" id="403">
                     <posx>0</posx>

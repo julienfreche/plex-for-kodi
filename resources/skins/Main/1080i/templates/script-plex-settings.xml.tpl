@@ -548,7 +548,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$INFO[Window.Property(heading)][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(heading)]{{ theme.labels.caps.close }}</label>
         </control>
     </control>
     <control type="group">

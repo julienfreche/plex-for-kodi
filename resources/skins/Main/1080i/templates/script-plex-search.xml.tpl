@@ -70,7 +70,7 @@
     <align>left</align>
     <aligny>center</aligny>
     <textcolor>FFFFFFFF</textcolor>
-    <label>[UPPERCASE]$ADDON[script.plexmod 32431][/UPPERCASE]</label>
+    <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32431]{{ theme.labels.caps.close }}</label>
 </control>
 
 <control type="group" id="899">
@@ -1750,7 +1750,7 @@
             <align>right</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$ADDON[script.plexmod 32434][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32434]{{ theme.labels.caps.close }}</label>
         </control>
         <control type="group">
             <posx>480</posx>
@@ -1780,7 +1780,7 @@
             <align>center</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$ADDON[script.plexmod 32435][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32435]{{ theme.labels.caps.close }}</label>
         </control>
     </control>
 </control>
@@ -1824,7 +1824,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>[UPPERCASE]$INFO[Window.Property(hub.{{ hub_id }})][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(hub.{{ hub_id }})]{{ theme.labels.caps.close }}</label>
         </control>
         <control type="list" id="{{ hub_id }}">
             <posx>0</posx>
@@ -1869,7 +1869,7 @@
         <align>left</align>
         <aligny>center</aligny>
         <textcolor>FFFFFFFF</textcolor>
-        <label>[UPPERCASE]$ADDON[script.plexmod 35004][/UPPERCASE]</label>
+        <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 35004]{{ theme.labels.caps.close }}</label>
     </control>
     <control type="list" id="2050">
         <posx>40</posx>

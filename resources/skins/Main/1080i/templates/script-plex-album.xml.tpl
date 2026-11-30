@@ -168,7 +168,7 @@
                         <align>left</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
-                        <label>[B][UPPERCASE]$INFO[ListItem.Label][/UPPERCASE][/B]</label>
+                        <label>[B]{{ theme.labels.caps.open }}$INFO[ListItem.Label]{{ theme.labels.caps.close }}[/B]</label>
                     </control>
 
                 </itemlayout>
@@ -318,7 +318,7 @@
                         <align>left</align>
                         <aligny>center</aligny>
                         <textcolor>FFFFFFFF</textcolor>
-                        <label>[B][UPPERCASE]$INFO[ListItem.Label][/UPPERCASE][/B]</label>
+                        <label>[B]{{ theme.labels.caps.open }}$INFO[ListItem.Label]{{ theme.labels.caps.close }}[/B]</label>
                     </control>
                 </focusedlayout>
             </control>

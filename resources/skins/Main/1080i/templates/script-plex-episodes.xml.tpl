@@ -251,9 +251,9 @@
         <control type="image">
             <visible>!String.IsEmpty(Window.Property(clear.logo))</visible>
             <posx>776</posx>
-            <posy>0</posy>
-            <width>560</width>
-            <height>{{ vscale(68) }}</height>
+            <posy>{{ vscale(theme.clear_logo.top) }}</posy>
+            <width>{{ theme.clear_logo.width }}</width>
+            <height>{{ vscale(theme.clear_logo.height) }}</height>
             <aspectratio align="left" aligny="bottom">keep</aspectratio>
             <texture background="true">$INFO[Window.Property(clear.logo)]</texture>
         </control>
@@ -375,7 +375,7 @@
                 <textoffsetx>15</textoffsetx>
                 <texturefocus colordiffuse="40000000" border="8">script.plex/white-square-rounded-top-padded.png</texturefocus>
                 <texturenofocus colordiffuse="40000000" border="8">script.plex/white-square-rounded-top-padded.png</texturenofocus>
-                <label>[UPPERCASE]$ADDON[script.plexmod 32395][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32395]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="label">
                 <width max="1084">auto</width>
@@ -401,7 +401,7 @@
                 <textoffsetx>15</textoffsetx>
                 <texturefocus colordiffuse="40000000" border="12">script.plex/white-square-rounded-top-padded.png</texturefocus>
                 <texturenofocus colordiffuse="40000000" border="12">script.plex/white-square-rounded-top-padded.png</texturenofocus>
-                <label>[UPPERCASE]$ADDON[script.plexmod 32396][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32396]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="label">
                 <visible>!String.IsEmpty(Container(400).ListItem.Property(subtitles))</visible>
@@ -468,7 +468,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>AAFFFFFF</textcolor>
-                <label>[UPPERCASE]$INFO[Window.Property(episodes.header)][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$INFO[Window.Property(episodes.header)]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="400">
                 <posx>0</posx>
@@ -764,7 +764,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
-                <label>[UPPERCASE]$INFO[Window.Property(seasons.header)][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$INFO[Window.Property(seasons.header)]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="401">
                 <posx>0</posx>
@@ -938,7 +938,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
-                <label>[UPPERCASE]$ADDON[script.plexmod 32419][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32419]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="402">
                 <posx>0</posx>
@@ -1095,7 +1095,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>AAFFFFFF</textcolor>
-                <label>[UPPERCASE]$INFO[Window.Property(extras.header)][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$INFO[Window.Property(extras.header)]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="403">
                 <posx>0</posx>
@@ -1249,7 +1249,7 @@
                 <align>left</align>
                 <aligny>center</aligny>
                 <textcolor>FFFFFFFF</textcolor>
-                <label>[UPPERCASE]$INFO[Window.Property(related.header)][/UPPERCASE]</label>
+                <label>{{ theme.labels.caps.open }}$INFO[Window.Property(related.header)]{{ theme.labels.caps.close }}</label>
             </control>
             <control type="list" id="404">
                 <posx>0</posx>

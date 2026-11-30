@@ -76,6 +76,24 @@ TEMPLATE_CONTEXTS = {
                 "noFocusColor": None
             },
 
+            # Kodi label markup wrapped around headings and badges that are set in capitals
+            "labels": {
+                "caps": {
+                    "open": "[UPPERCASE]",
+                    "close": "[/UPPERCASE]",
+                }
+            },
+
+            # size of the box a title logo is fitted into on the detail screens, and the narrowest logo
+            # (width/height) shown there; anything squarer falls back to the written title.
+            # top is the box's offset from the title row, whose baseline is 68 below it
+            "clear_logo": {
+                "top": 0,
+                "width": 560,
+                "height": 68,
+                "min_ratio": 2.5,
+            },
+
             # specific interface config
             "hubs": {
                 # optional diffuse textures rounding (or otherwise shaping) the artwork of hub items, per item shape
@@ -223,6 +241,18 @@ TEMPLATE_CONTEXTS = {
         "cinema": {
             "INHERIT": "modern",
             "template_dir": "cinema",
+            "labels": {
+                "caps": {
+                    "open": "",
+                    "close": "",
+                }
+            },
+            "clear_logo": {
+                "top": -50,
+                "width": 600,
+                "height": 118,
+                "min_ratio": 1.6,
+            },
             "hubs": {
                 "masks": {
                     "poster": "script.plex/cinema/mask-poster.png",

@@ -217,7 +217,7 @@
             <align>center</align>
             <aligny>center</aligny>
             <textcolor>FFCC7B19</textcolor>
-            <label>[UPPERCASE]$ADDON[script.plexmod 32436][/UPPERCASE]</label>
+            <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32436]{{ theme.labels.caps.close }}</label>
         </control>-->
     </control>
 
