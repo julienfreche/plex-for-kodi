@@ -395,6 +395,33 @@ class PlayerSkipButtonsTest(RenderedThemesTestCase):
             self.assertEqual(sorted(order), order, theme)
 
 
+class PlayerSeekBarPlacementTest(RenderedThemesTestCase):
+    def bar_group(self, theme):
+        root = ET.fromstring(self.rendered[theme]["seek_dialog"])
+        parents = {child: parent for parent in root.iter() for child in parent}
+        return parents[next(el for el in root.iter("control") if el.get("id") == "200")]
+
+    def test_plain_themes_keep_the_bar_edge_to_edge(self):
+        for theme in PLAIN_THEMES:
+            group = self.bar_group(theme)
+            self.assertEqual("0", group.findtext("posx"), theme)
+            self.assertEqual("1920", group.find("control").findtext("width"), theme)
+
+    def test_cinemas_bar_has_the_screens_side_margins(self):
+        bar = theme_data("cinema")["player"]["seek_bar"]
+        group = self.bar_group("cinema")
+        self.assertEqual(str(bar["x"]), group.findtext("posx"))
+        self.assertEqual(str(bar["width"]), group.find("control").findtext("width"))
+        self.assertEqual(1920, bar["x"] * 2 + bar["width"])
+
+    def test_only_cinema_labels_the_skip_buttons(self):
+        for theme in PLAIN_THEMES:
+            self.assertNotIn("skip.next.", self.rendered[theme]["seek_dialog"], theme)
+        controls = controls_by_id(self.rendered["cinema"]["seek_dialog"])
+        self.assertEqual("$INFO[Window.Property(skip.next.back)]", controls["405"].findtext("label"))
+        self.assertEqual("$INFO[Window.Property(skip.next.forward)]", controls["408"].findtext("label"))
+
+
 class PlayerBandsTest(RenderedThemesTestCase):
     def test_plain_themes_keep_the_flat_bands(self):
         for theme in PLAIN_THEMES:

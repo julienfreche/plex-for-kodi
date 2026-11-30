@@ -125,7 +125,13 @@ TEMPLATE_CONTEXTS = {
                     "color": "A0000000",
                     "flip_top": False,
                 },
+                # write the size of the next jump ("30s") under the skip buttons
+                "skip_label": False,
+                # x and width place the bar; Python positions the time bubble, the preview and the chapter
+                # strip from the same two values
                 "seek_bar": {
+                    "x": 0,
+                    "width": 1920,
                     "buffer": "EE4E4842",
                     "selection": "FFAC5B00",
                     "position": "FFE5A00D",
@@ -419,7 +425,10 @@ TEMPLATE_CONTEXTS = {
                     "color": "E6000000",
                     "flip_top": True,
                 },
+                "skip_label": True,
                 "seek_bar": {
+                    "x": 60,
+                    "width": 1800,
                     "buffer": "40FFFFFF",
                     "selection": "99FFFFFF",
                     "position": "FFFFFFFF",

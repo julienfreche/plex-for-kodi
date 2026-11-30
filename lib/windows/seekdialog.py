@@ -144,6 +144,26 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
 
     NAVBAR_BTN_SIZE = 60
 
+    @property
+    def barX(self):
+        """Left edge of the seek bar on screen. A theme can inset the bar (player.seek_bar.x and .width)."""
+        return util.themeValue('player.seek_bar.x', self.BAR_X)
+
+    @property
+    def barWidth(self):
+        return util.themeValue('player.seek_bar.width', self.SEEK_IMAGE_WIDTH)
+
+    def selectionBoxX(self, w):
+        """
+        Offset of the time bubble relative to its indicator at bar position w: centred on it, and pushed
+        inwards near either end of the bar so it never leaves it.
+        """
+        if w < 51:
+            return -50 + (50 - w)
+        elif w > self.barWidth - 51:
+            return -100 + (self.barWidth - w)
+        return -50
+
     HIDE_DELAY = 4  # This uses the Cron tick so is +/- 1 second accurate
     OSD_HIDE_ANIMATION_DURATION = 0.2
     OSD_HIDE_ACTION_THRESHOLD = 0.5
@@ -1254,8 +1274,41 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
         self._forcedLastSkipAmount = None
         self._atSkipStep = -1
         self._lastSkipDirection = None
+        self.updateSkipLabels()
+
+    def peekSkipStep(self, direction):
+        """
+        How far the next press in this direction will jump, in ms and without a sign, or None when it won't
+        (the timeline's end was hit). Mirrors determineSkipStep without advancing it.
+        """
+        steps = self.skipSteps[direction]
+        if len(steps) == 1:
+            return abs(steps[0])
+
+        if self._lastSkipDirection != direction:
+            if self._atSkipStep == -1 or self._lastSkipDirection is None:
+                return abs(steps[0])
+            if self._forcedLastSkipAmount is not None:
+                return abs(self._forcedLastSkipAmount)
+            other = self.skipSteps[self._lastSkipDirection]
+            return abs(other[min(self._atSkipStep, len(other) - 1)])
+
+        if self._forcedLastSkipAmount is not None:
+            return None
+        return abs(steps[min(self._atSkipStep + 1, len(steps) - 1)])
+
+    def updateSkipLabels(self):
+        """skip.next.back / skip.next.forward: the next jump of either skip button, e.g. "30s" or "3m"."""
+        for direction, prop in (("negative", "skip.next.back"), ("positive", "skip.next.forward")):
+            step = self.peekSkipStep(direction)
+            self.setProperty(prop, util.durationToShortText(step, shortSeconds=True, noSpaces=True) if step else '')
 
     def determineSkipStep(self, direction):
+        step = self._determineSkipStep(direction)
+        self.updateSkipLabels()
+        return step
+
+    def _determineSkipStep(self, direction):
         stepCount = len(self.skipSteps[direction])
 
         # shortcut for simple skipping
@@ -1785,10 +1838,10 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
             return
 
         self.bigSeekOffset = self.selectedOffset - closest.dataSource
-        pxOffset = int(self.bigSeekOffset / float(self.duration) * 1920)
+        pxOffset = int(self.bigSeekOffset / float(self.duration) * self.barWidth)
 
         if not self.showChapters:
-            self.bigSeekGroupControl.setPosition(-8 + pxOffset, 917)
+            self.bigSeekGroupControl.setPosition(-8 + pxOffset + self.barX, 917)
         self.bigSeekControl.selectItem(closest.pos())
 
         self._seeking = True
@@ -1997,12 +2050,12 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
 
         w = None
         if update_position_control:
-            w = int(ratio * self.SEEK_IMAGE_WIDTH)
+            w = int(ratio * self.barWidth)
             self.positionControl.setWidth(w)
 
         # update cache/buffer bar
         if util.addonSettings.playerShowBuffer and self.isDirectPlay and util.KODI_VERSION_MAJOR > 18:
-            cache_w = int(xbmc.getInfoLabel("Player.ProgressCache")) * self.SEEK_IMAGE_WIDTH // 100
+            cache_w = int(xbmc.getInfoLabel("Player.ProgressCache")) * self.barWidth // 100
             w = w or self.positionControl.getWidth()
             self.cacheControl.setWidth(max(cache_w, w+5))
 
@@ -2084,13 +2137,13 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
         if not (self.BAR_Y <= y <= self.BAR_BOTTOM):
             return
 
-        if not (self.BAR_X <= x <= self.BAR_RIGHT):
+        if not (self.barX <= x <= self.barX + self.barWidth):
             return
 
         self._seeking = True
         self._seekingWithoutOSD = without_osd
 
-        self.selectedOffset = int((x - self.BAR_X) / float(self.SEEK_IMAGE_WIDTH) * self.duration)
+        self.selectedOffset = int((x - self.barX) / float(self.barWidth) * self.duration)
         if not preview:
             self.doSeek()
             if not xbmc.getCondVisibility('Window.IsActive(videoosd) | Player.Rewinding | Player.Forwarding'):
@@ -2122,19 +2175,14 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
         offset = offset if offset is not None else \
             self.selectedOffset if self.selectedOffset is not None else self.trueOffset()
         ratio = offset / float(self.duration)
-        w = int(ratio * self.SEEK_IMAGE_WIDTH)
+        w = int(ratio * self.barWidth)
 
-        current_w = int(self.offset / float(self.duration) * self.SEEK_IMAGE_WIDTH)
+        current_w = int(self.offset / float(self.duration) * self.barWidth)
 
-        bifx = (w - int(ratio * 324)) + self.BAR_X
+        bifx = (w - int(ratio * 324)) + self.barX
         # bifx = w
-        self.selectionIndicator.setPosition(w, 896)
-        if w < 51:
-            self.selectionBox.setPosition(-50 + (50 - w), 0)
-        elif w > 1869:
-            self.selectionBox.setPosition(-100 + (1920 - w), 0)
-        else:
-            self.selectionBox.setPosition(-50, 0)
+        self.selectionIndicator.setPosition(w + self.barX, 896)
+        self.selectionBox.setPosition(self.selectionBoxX(w), 0)
 
         if self.forceNextTimeAsChapter:
             self.setProperty('time.selection', self.forceNextTimeAsChapter)

@@ -222,13 +222,13 @@
     </control>
 
     <control type="group">
-        <posx>0</posx>
+        <posx>{{ theme.player.seek_bar.x }}</posx>
         <posy>{{ vscale(140) }}r</posy>
         <control type="image">
             <visible>String.IsEmpty(Window.Property(no.osd.hide_info)) | !String.IsEmpty(Window.Property(show.OSD))</visible>
             <posx>0</posx>
             <posy>0</posy>
-            <width>1920</width>
+            <width>{{ theme.player.seek_bar.width }}</width>
             <height>{{ vscale(10) }}</height>
             <texture>script.plex/white-square.png</texture>
             <colordiffuse>A0000000</colordiffuse>
@@ -640,11 +640,15 @@
             <posy>0</posy>
             <width>125</width>
             <height>{{ vscale(101) }}</height>
-            <font>font12</font>
+            <font>{% if theme.player.skip_label %}font10{% else %}font12{% endif %}</font>
             <ondown>501</ondown>
             <texturefocus flipx="true" colordiffuse="{{ theme.colors.focus }}">{{ theme.player.skip_icon.focus }}</texturefocus>
             <texturenofocus flipx="true"{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.player.skip_icon.nofocus }}</texturenofocus>
-            <label> </label>
+            {% if theme.player.skip_label %}<align>center</align>
+            <aligny>bottom</aligny>
+            <textcolor>99FFFFFF</textcolor>
+            <focusedcolor>FFFFFFFF</focusedcolor>
+            <label>$INFO[Window.Property(skip.next.back)]</label>{% else %}<label> </label>{% endif %}
         </control>
 
         <control type="group" id="426">
@@ -731,11 +735,15 @@
             <posy>0</posy>
             <width>125</width>
             <height>{{ vscale(101) }}</height>
-            <font>font12</font>
+            <font>{% if theme.player.skip_label %}font10{% else %}font12{% endif %}</font>
             <ondown>501</ondown>
             <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.player.skip_icon.focus }}</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.player.skip_icon.nofocus }}</texturenofocus>
-            <label> </label>
+            {% if theme.player.skip_label %}<align>center</align>
+            <aligny>bottom</aligny>
+            <textcolor>99FFFFFF</textcolor>
+            <focusedcolor>FFFFFFFF</focusedcolor>
+            <label>$INFO[Window.Property(skip.next.forward)]</label>{% else %}<label> </label>{% endif %}
         </control>
         <control type="button" id="409">
             <visible>!String.IsEmpty(Window.Property(pq.hasnext)) + !String.IsEmpty(Window.Property(nav.prevnext))</visible>
