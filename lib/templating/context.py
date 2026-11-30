@@ -77,6 +77,14 @@ TEMPLATE_CONTEXTS = {
             },
 
             # specific interface config
+            "hubs": {
+                # optional diffuse textures rounding (or otherwise shaping) the artwork of hub items, per item shape
+                "masks": {
+                    "poster": None,
+                    "square": None,
+                    "ar16x9": None,
+                }
+            },
             "episodes": {
                 "use_button_bg": False,
                 "button_bg_color": None,
@@ -210,6 +218,13 @@ TEMPLATE_CONTEXTS = {
         "cinema": {
             "INHERIT": "modern",
             "template_dir": "cinema",
+            "hubs": {
+                "masks": {
+                    "poster": "script.plex/cinema/mask-poster.png",
+                    "square": "script.plex/cinema/mask-square.png",
+                    "ar16x9": "script.plex/cinema/mask-16x9.png",
+                }
+            },
         },
         "modern-dotted": {
             "INHERIT": "modern",
