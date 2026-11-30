@@ -4,12 +4,21 @@
 {% block controls %}
 <!-- BACKGROUNDS -->
 <control type="group">
+    {% if theme.search.backdrop %}
+    <control type="image">
+        <posx>0</posx>
+        <posy>0</posy>
+        <width>1920</width>
+        <height>1080</height>
+        <texture colordiffuse="{{ theme.search.backdrop }}">script.plex/white-square.png</texture>
+    </control>
+    {% endif %}
     <control type="image">
         <posx>0</posx>
         <posy>0</posy>
         <width>564</width>
         <height>1080</height>
-        <texture colordiffuse="4C000000">script.plex/white-square.png</texture>
+        <texture colordiffuse="{{ theme.search.panel.top }}">script.plex/white-square.png</texture>
     </control>
     <control type="image">
         <posx>0</posx>
@@ -17,7 +26,7 @@
         <width>564</width>
         <height>{{ vscale(810) }}</height>
         <visible>String.IsEmpty(Window.Property(hide.kbd))</visible>
-        <texture colordiffuse="FF2D2D2D">script.plex/white-square.png</texture>
+        <texture colordiffuse="{{ theme.search.panel.body }}">script.plex/white-square.png</texture>
     </control>
     <control type="image">
         <posx>0</posx>
@@ -25,7 +34,7 @@
         <width>564</width>
         <height>{{ vscale(248) }}</height>
         <visible>!String.IsEmpty(Window.Property(hide.kbd))</visible>
-        <texture colordiffuse="FF2D2D2D">script.plex/white-square.png</texture>
+        <texture colordiffuse="{{ theme.search.panel.body }}">script.plex/white-square.png</texture>
     </control>
     <control type="image">
         <posx>0</posx>
@@ -33,7 +42,7 @@
         <width>564</width>
         <height>{{ vscale(135) }}</height>
         <visible>String.IsEmpty(Window.Property(hide.kbd))</visible>
-        <texture colordiffuse="66000000">script.plex/white-square.png</texture>
+        <texture colordiffuse="{{ theme.search.panel.bottom }}">script.plex/white-square.png</texture>
     </control>
     <control type="image">
         <posx>0</posx>
@@ -41,7 +50,7 @@
         <width>564</width>
         <height>{{ vscale(697) }}</height>
         <visible>!String.IsEmpty(Window.Property(hide.kbd))</visible>
-        <texture colordiffuse="66000000">script.plex/white-square.png</texture>
+        <texture colordiffuse="{{ theme.search.panel.bottom }}">script.plex/white-square.png</texture>
     </control>
 </control>
 
@@ -98,7 +107,7 @@
                     <posy>0</posy>
                     <width>151</width>
                     <height>{{ vscale(60) }}</height>
-                    <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+                    <texture colordiffuse="{{ theme.search.key_tiles.selected_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
                 </control>
                 <control type="label">
                     <scroll>false</scroll>
@@ -143,7 +152,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+                <texture colordiffuse="{{ theme.search.key_tiles.selected_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
         <control type="group">
@@ -162,7 +171,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+                <texture colordiffuse="{{ theme.search.key_tiles.selected_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
         <control type="group">
@@ -181,7 +190,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+                <texture colordiffuse="{{ theme.search.key_tiles.selected_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
         <control type="group">
@@ -200,7 +209,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+                <texture colordiffuse="{{ theme.search.key_tiles.selected_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
 
@@ -395,22 +404,22 @@
 
     <!-- ENTRY -->
     <control type="group">
-        <posx>60</posx>
-        <posy>{{ vscale(276) }}</posy>
-        <width>459</width>
-        <height>{{ vscale(60) }}</height>
+        <posx>{{ theme.search.entry.x }}</posx>
+        <posy>{{ vscale(theme.search.entry.y) }}</posy>
+        <width>{{ theme.search.entry.width }}</width>
+        <height>{{ vscale(theme.search.entry.height) }}</height>
         <control type="image">
             <posx>0</posx>
             <posy>0</posy>
-            <width>459</width>
-            <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+            <width>{{ theme.search.entry.width }}</width>
+            <height>{{ vscale(theme.search.entry.height) }}</height>
+            <texture colordiffuse="{{ theme.search.entry.color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
         <control type="edit" id="650">
             <posx>0</posx>
             <posy>0</posy>
-            <width>459</width>
-            <height>{{ vscale(60) }}</height>
+            <width>{{ theme.search.entry.width }}</width>
+            <height>{{ vscale(theme.search.entry.height) }}</height>
             <align>left</align>
             <aligny>center</aligny>
             <onup>900</onup>
@@ -420,7 +429,7 @@
             <textcolor>00000000</textcolor>
             <label> </label>
             <hinttext> </hinttext>
-            <font>font13</font>
+            <font>{{ theme.search.entry.font }}</font>
             <textoffsetx>30</textoffsetx>
             <texturefocus border="10">script.plex/home/selected.png</texturefocus>
             <texturenofocus>-</texturenofocus>
@@ -430,12 +439,12 @@
             <scroll>false</scroll>
             <posx>30</posx>
             <posy>0</posy>
-            <width>399</width>
-            <height>{{ vscale(60) }}</height>
+            <width>{{ theme.search.entry.text_width }}</width>
+            <height>{{ vscale(theme.search.entry.height) }}</height>
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <font>font13</font>
+            <font>{{ theme.search.entry.font }}</font>
             <label> </label>
         </control>
     </control>
@@ -755,7 +764,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>A</label>
                 </control>
@@ -779,7 +788,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>B</label>
                 </control>
@@ -803,7 +812,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>C</label>
                 </control>
@@ -827,7 +836,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>D</label>
                 </control>
@@ -851,7 +860,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>E</label>
                 </control>
@@ -876,7 +885,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>F</label>
                 </control>
@@ -905,7 +914,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>G</label>
                 </control>
@@ -929,7 +938,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>H</label>
                 </control>
@@ -953,7 +962,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>I</label>
                 </control>
@@ -977,7 +986,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>J</label>
                 </control>
@@ -1001,7 +1010,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>K</label>
                 </control>
@@ -1026,7 +1035,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>L</label>
                 </control>
@@ -1055,7 +1064,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>M</label>
                 </control>
@@ -1079,7 +1088,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>N</label>
                 </control>
@@ -1103,7 +1112,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>O</label>
                 </control>
@@ -1127,7 +1136,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>P</label>
                 </control>
@@ -1151,7 +1160,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>Q</label>
                 </control>
@@ -1176,7 +1185,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>R</label>
                 </control>
@@ -1205,7 +1214,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>S</label>
                 </control>
@@ -1229,7 +1238,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>T</label>
                 </control>
@@ -1253,7 +1262,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>U</label>
                 </control>
@@ -1277,7 +1286,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>V</label>
                 </control>
@@ -1301,7 +1310,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>W</label>
                 </control>
@@ -1326,7 +1335,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>X</label>
                 </control>
@@ -1355,7 +1364,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>Y</label>
                 </control>
@@ -1379,7 +1388,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>Z</label>
                 </control>
@@ -1403,7 +1412,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>0[B][/B]</label>
                 </control>
@@ -1427,7 +1436,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>1[B][/B]</label>
                 </control>
@@ -1451,7 +1460,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>2[B][/B]</label>
                 </control>
@@ -1476,7 +1485,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>3[B][/B]</label>
                 </control>
@@ -1505,7 +1514,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>4[B][/B]</label>
                 </control>
@@ -1529,7 +1538,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>5[B][/B]</label>
                 </control>
@@ -1553,7 +1562,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>6[B][/B]</label>
                 </control>
@@ -1577,7 +1586,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>7[B][/B]</label>
                 </control>
@@ -1601,7 +1610,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>8[B][/B]</label>
                 </control>
@@ -1626,7 +1635,7 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <focusedcolor>FF000000</focusedcolor>
-                    <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                    <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <label>9[B][/B]</label>
                 </control>
@@ -1646,21 +1655,21 @@
             <posy>0</posy>
             <width>151</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.action_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
         <control type="image">
             <posx>154</posx>
             <posy>0</posy>
             <width>151</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.action_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
         <control type="image">
             <posx>308</posx>
             <posy>0</posy>
             <width>151</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.action_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
 
         <control type="group">
@@ -1681,7 +1690,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <focusedcolor>FF000000</focusedcolor>
-                <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                 <texturenofocus>-</texturenofocus>
                 <label>$ADDON[script.plexmod 32322]</label>
             </control>
@@ -1704,7 +1713,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <focusedcolor>FF000000</focusedcolor>
-                <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                 <texturenofocus>-</texturenofocus>
                 <label>$ADDON[script.plexmod 32432]</label>
             </control>
@@ -1728,7 +1737,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <focusedcolor>FF000000</focusedcolor>
-                <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
+                <texturefocus colordiffuse="{{ theme.search.key_tiles.focus_color }}" border="50">script.plex/white-square-rounded-with-shadow.png</texturefocus>
                 <texturenofocus>-</texturenofocus>
                 <label>$ADDON[script.plexmod 32433]</label>
             </control>
@@ -1799,7 +1808,7 @@
 
     <defaultcontrol always="true">2000</defaultcontrol>
     <posx>564</posx>
-    <posy>{{ vscale(20) }}</posy>
+    <posy>{{ vscale(theme.search.results_y) }}</posy>
     <width>2130</width>
     <height>{{ vscale(5540) }}</height>
     <itemgap>20</itemgap>
@@ -1824,7 +1833,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <textcolor>FFFFFFFF</textcolor>
-            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(hub.{{ hub_id }})]{{ theme.labels.caps.close }}</label>
+            <label>{{ theme.labels.caps.open }}$INFO[Window.Property(hub.{{ hub_id }})]{{ theme.labels.caps.close }}{% if theme.search.row_counts %}[COLOR 99FFFFFF]  &#8226;  $INFO[Container({{ hub_id }}).NumItems][/COLOR]{% endif %}</label>
         </control>
         <control type="list" id="{{ hub_id }}">
             <posx>0</posx>

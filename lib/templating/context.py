@@ -120,12 +120,39 @@ TEMPLATE_CONTEXTS = {
             # set), its colour for letters and the darker one for digits and editing keys.
             # (not "keys": templates resolve theme.search.keys to the dict method of that name)
             "search": {
+                # a colour covering whatever is behind the search screen, or None to leave it showing through
+                "backdrop": None,
+                # the keyboard's side panel: behind the heading, behind the keys and below them
+                "panel": {
+                    "top": "4C000000",
+                    "body": "FF2D2D2D",
+                    "bottom": "66000000",
+                },
                 "key_tiles": {
                     "texture": "script.plex/white-square.png",
                     "border": None,
                     "color": "FF1F1F1F",
                     "alt_color": "FF000000",
-                }
+                    # Delete, Space and Clear
+                    "action_color": "FF000000",
+                    # the tile of the selected media type, and the tile under the focused key
+                    "selected_color": "FFCC7B19",
+                    "focus_color": "FFE5A00D",
+                },
+                # the field showing what has been typed
+                "entry": {
+                    "x": 60,
+                    "y": 276,
+                    "width": 459,
+                    "height": 60,
+                    "text_width": 399,
+                    "font": "font13",
+                    "color": "FF000000",
+                },
+                # top of the result rows
+                "results_y": 20,
+                # show the number of results after each row's heading
+                "row_counts": False,
             },
 
             # specific interface config
@@ -350,13 +377,36 @@ TEMPLATE_CONTEXTS = {
                     "position": "FFFFFFFF",
                 }
             },
+            # a page of its own: bare keys on the left, what was typed as a heading above the result rows
             "search": {
+                "backdrop": "FF101114",
+                # not 00000000: Kodi reads an all-zero colour as "no colour" and draws the texture as it is
+                "panel": {
+                    "top": "01000000",
+                    "body": "01000000",
+                    "bottom": "01000000",
+                },
                 "key_tiles": {
-                    "texture": "script.plex/white-square-rounded.png",
-                    "border": 10,
-                    "color": "26FFFFFF",
-                    "alt_color": "14FFFFFF",
-                }
+                    "texture": "script.plex/cinema/pill.png",
+                    # just under half the height of the lowest tile (60), or the slices overlap and leave a seam
+                    "border": 29,
+                    "color": "00FFFFFF",
+                    "alt_color": "00FFFFFF",
+                    "action_color": "1FFFFFFF",
+                    "selected_color": "40FFFFFF",
+                    "focus_color": "FFFFFFFF",
+                },
+                "entry": {
+                    "x": 624,
+                    "y": 44,
+                    "width": 1200,
+                    "height": 96,
+                    "text_width": 1140,
+                    "font": "font52_title",
+                    "color": "00FFFFFF",
+                },
+                "results_y": 150,
+                "row_counts": True,
             },
             "labels": {
                 "caps": {

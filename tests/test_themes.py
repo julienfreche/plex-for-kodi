@@ -421,12 +421,65 @@ class SearchKeyboardTest(RenderedThemesTestCase):
             # the text field, the editing keys and the selected type tab are flat as well
             self.assertNotIn('border="10">script.plex/white-square-rounded.png', search)
 
-    def test_cinema_rounds_them(self):
+    def test_cinemas_keys_are_bare_with_a_white_tile_under_the_focus(self):
         search = self.rendered["cinema"]["search"]
-        self.assertNotIn("script.plex/white-square.png</texture>\n            </control>\n            <control type=\"edit\"", search)
         self.assertNotIn('colordiffuse="FF1F1F1F"', search)
-        self.assertEqual(31, search.count('<texture colordiffuse="26FFFFFF" border="10">'
-                                          'script.plex/white-square-rounded.png</texture>'))
+        # the key tiles are still there (Python doesn't care, the layout does) but fully transparent
+        # 31 letter and type tiles, 10 digit tiles and the field's
+        self.assertEqual(42, search.count('<texture colordiffuse="00FFFFFF" border="29">script.plex/cinema/pill.png</texture>'))
+        # Delete, Space and Clear keep a faint pill
+        self.assertEqual(3, search.count('<texture colordiffuse="1FFFFFFF" border="29">script.plex/cinema/pill.png</texture>'))
+        self.assertNotIn('colordiffuse="FFE5A00D" border="50"', search)
+        self.assertEqual(39, search.count('<texturefocus colordiffuse="FFFFFFFF" border="50">'))
+
+    def test_cinema_covers_what_is_behind_the_search_screen(self):
+        search = self.rendered["cinema"]["search"]
+        first_image = ET.fromstring(search).find("controls").find("control").find("control")
+        self.assertEqual(("1920", "1080"), (first_image.findtext("width"), first_image.findtext("height")))
+        for theme in PLAIN_THEMES:
+            first_image = ET.fromstring(self.rendered[theme]["search"]).find("controls").find("control").find("control")
+            self.assertEqual("564", first_image.findtext("width"), theme)
+
+    def test_cinema_shows_the_query_as_a_heading_above_the_results(self):
+        data = theme_data("cinema")["search"]
+        controls = controls_by_id(self.rendered["cinema"]["search"])
+        results = controls["3000"]
+        # the field starts where the result rows' headings start (the rows are inset by 60)...
+        self.assertEqual(int(results.findtext("posx")) + 60, data["entry"]["x"])
+        # ...and ends above them
+        self.assertLessEqual(data["entry"]["y"] + data["entry"]["height"], data["results_y"])
+        self.assertEqual("font52_title", controls["650"].findtext("font"))
+        self.assertEqual("font52_title", controls["651"].findtext("font"))
+
+    def test_no_theme_value_is_an_all_zero_colour(self):
+        """Kodi reads colordiffuse 00000000 as "no colour" and draws the texture untinted - white, for our tiles."""
+        zeros = []
+
+        def walk(node, path):
+            for key, value in node.items():
+                if isinstance(value, dict):
+                    walk(value, path + [key])
+                elif value == "00000000":
+                    zeros.append(".".join(path + [key]))
+
+        for theme in THEMES:
+            walk(theme_data(theme), [theme])
+        self.assertEqual([], zeros)
+
+    def test_the_tile_border_fits_the_lowest_tile(self):
+        tiles = theme_data("cinema")["search"]["key_tiles"]
+        self.assertLess(tiles["border"] * 2, 60)
+
+    def test_plain_themes_keep_the_field_above_the_keyboard(self):
+        for theme in PLAIN_THEMES:
+            controls = controls_by_id(self.rendered[theme]["search"])
+            self.assertEqual(("459", "font13"), (controls["650"].findtext("width"), controls["650"].findtext("font")))
+            self.assertEqual("20", controls["3000"].findtext("posy"))
+
+    def test_only_cinema_counts_the_results_of_a_row(self):
+        self.assertIn("$INFO[Container(2100).NumItems]", self.rendered["cinema"]["search"])
+        for theme in PLAIN_THEMES:
+            self.assertNotIn("NumItems][/COLOR]", self.rendered[theme]["search"], theme)
 
 
 class ThemeValueTest(KodiTestCase):
