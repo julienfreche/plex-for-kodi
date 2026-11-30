@@ -98,7 +98,7 @@
                     <posy>0</posy>
                     <width>151</width>
                     <height>{{ vscale(60) }}</height>
-                    <texture colordiffuse="FFCC7B19">script.plex/white-square.png</texture>
+                    <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
                 </control>
                 <control type="label">
                     <scroll>false</scroll>
@@ -143,7 +143,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19">script.plex/white-square.png</texture>
+                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
         <control type="group">
@@ -162,7 +162,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19">script.plex/white-square.png</texture>
+                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
         <control type="group">
@@ -181,7 +181,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19">script.plex/white-square.png</texture>
+                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
         <control type="group">
@@ -200,7 +200,7 @@
                 <posy>0</posy>
                 <width>74</width>
                 <height>{{ vscale(60) }}</height>
-                <texture colordiffuse="FFCC7B19">script.plex/white-square.png</texture>
+                <texture colordiffuse="FFCC7B19"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
             </control>
         </control>
 
@@ -404,7 +404,7 @@
             <posy>0</posy>
             <width>459</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="FF000000">script.plex/white-square.png</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
         <control type="edit" id="650">
             <posx>0</posx>
@@ -1646,21 +1646,21 @@
             <posy>0</posy>
             <width>151</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="FF000000">script.plex/white-square.png</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
         <control type="image">
             <posx>154</posx>
             <posy>0</posy>
             <width>151</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="FF000000">script.plex/white-square.png</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
         <control type="image">
             <posx>308</posx>
             <posy>0</posy>
             <width>151</width>
             <height>{{ vscale(60) }}</height>
-            <texture colordiffuse="FF000000">script.plex/white-square.png</texture>
+            <texture colordiffuse="{{ theme.search.key_tiles.alt_color }}"{% if theme.search.key_tiles.border %} border="{{ theme.search.key_tiles.border }}"{% endif %}>{{ theme.search.key_tiles.texture }}</texture>
         </control>
 
         <control type="group">
