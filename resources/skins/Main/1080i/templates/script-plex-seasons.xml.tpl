@@ -24,8 +24,8 @@
             <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
             <visible>!String.IsEmpty(Window.Property(initialized))</visible>
             <defaultcontrol>302</defaultcontrol>
-            <posx>440</posx>
-            <posy>{{ vscale(445) }}</posy>
+            <posx>{{ theme.seasons.layout.buttons_x }}</posx>
+            <posy>{{ vscale(theme.seasons.layout.buttons_y) }}</posy>
             <width>1000</width>
             <height>{{ vscale(145) }}</height>
             <onup>200</onup>
@@ -53,28 +53,28 @@
         <width>1920</width>
         <height>{{ vscale(600) }}</height>
         <control type="image">
-            <posx>60</posx>
+            <posx>{{ theme.seasons.layout.art_x }}</posx>
             <posy>0</posy>
             <width>347</width>
             <height>{{ vscale(518) }}</height>
-            <texture background="true">script.plex/thumb_fallbacks/movie.png</texture>
+            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>script.plex/thumb_fallbacks/movie.png</texture>
             <animation effect="fade" start="0" end="100" time="0" delay="500">WindowOpen</animation>
             <aspectratio>scale</aspectratio>
         </control>
         <control type="image">
-            <posx>60</posx>
+            <posx>{{ theme.seasons.layout.art_x }}</posx>
             <posy>0</posy>
             <width>347</width>
             <height>{{ vscale(518) }}</height>
             <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
             <aspectratio>scale</aspectratio>
         </control>
-        {% include "includes/watched_indicator.xml.tpl" with itemref="Window" & xoff=347+60 & uw_size=48 & with_count=True & scale="large" %}
+        {% include "includes/watched_indicator.xml.tpl" with itemref="Window" & xoff=theme.seasons.layout.art_right & uw_size=48 & with_count=True & scale="large" %}
 
         <!-- same box and baseline as the clear logo below it, so the two variants line up -->
         <control type="label">
             <visible>String.IsEmpty(Window.Property(clear.logo))</visible>
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>0</posy>
             <width>1360</width>
             <height>{{ vscale(68) }}</height>
@@ -89,7 +89,7 @@
         <!-- see the pre_play template: same box on all three detail screens, top on the artwork's baseline -->
         <control type="image">
             <visible>!String.IsEmpty(Window.Property(clear.logo))</visible>
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(theme.clear_logo.top) }}</posy>
             <width>{{ theme.clear_logo.width }}</width>
             <height>{{ vscale(theme.clear_logo.height) }}</height>
@@ -97,7 +97,7 @@
             <texture background="true">$INFO[Window.Property(clear.logo)]</texture>
         </control>
         <control type="grouplist">
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(82) }}</posy>
             <width>1360</width>
             <height>{{ vscale(30) }}</height>
@@ -133,7 +133,7 @@
 
         <control type="grouplist">
             <visible>!String.IsEmpty(Window.Property(rating)) | !String.IsEmpty(Window.Property(rating2))</visible>
-            <posx>1560</posx>
+            <posx>{{ theme.seasons.layout.ratings_x }}</posx>
             <posy>{{ vscale(82) }}</posy>
             <width>300</width>
             <height>{{ vscale(32) }}</height>
@@ -180,7 +180,7 @@
 
         <control type="label">
             <visible>!String.IsEmpty(Window.Property(directors))</visible>
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(142) }}</posy>
             <width>1360</width>
             <height>{{ vscale(30) }}</height>
@@ -191,7 +191,7 @@
         </control>
         <control type="label">
             <visible>!String.IsEmpty(Window.Property(writers))</visible>
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(177) }}</posy>
             <width>1360</width>
             <height>{{ vscale(30) }}</height>
@@ -201,7 +201,7 @@
             <label>$INFO[Window.Property(writers)]</label>
         </control>
         <!-- <control type="grouplist">
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(237) }}</posy>
             <width>1360</width>
             <height>{{ vscale(30) }}</height>
@@ -260,7 +260,7 @@
             </control>
         </control>
         <control type="textbox">
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(300) }}</posy>
             <width>1360</width>
             <height>{{ vscale(113) }}</height>
@@ -274,7 +274,7 @@
             <!-- Without availability text, start at 237: 60 below CAST at 177, matching STUDIO at 142
                  below the length/genre row at 82. -->
             <animation effect="slide" end="0,{{ vscale(-49) }}" time="0" condition="String.IsEmpty(Window.Property(wl_server_availability_verbose))">Conditional</animation>
-            <posx>466</posx>
+            <posx>{{ theme.seasons.layout.info_x }}</posx>
             <posy>{{ vscale(286) }}</posy>
             <width>1360</width>
             <height>{{ vscale(179) }}</height>

@@ -74,7 +74,7 @@
                     <posy>0</posy>
                     <width>347</width>
                     <height>{{ vscale(518) }}</height>
-                    <texture background="true">script.plex/thumb_fallbacks/movie.png</texture>
+                    <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>script.plex/thumb_fallbacks/movie.png</texture>
                     <animation effect="fade" start="0" end="100" time="0" delay="500">WindowOpen</animation>
                     <aspectratio>scale</aspectratio>
                 </control>
@@ -99,7 +99,7 @@
                     <posy>0</posy>
                     <width>347</width>
                     <height>{{ vscale(315) }}</height>
-                    <texture background="true">script.plex/thumb_fallbacks/show.png</texture>
+                    <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>script.plex/thumb_fallbacks/show.png</texture>
                     <animation effect="fade" start="0" end="100" time="0" delay="500">WindowOpen</animation>
                     <aspectratio>scale</aspectratio>
                 </control>

@@ -21,7 +21,7 @@
                 <posy>0</posy>
                 <width>{{ wbg_w }}</width>
                 <height>{{ wbg_h|vscale }}</height>
-                <texture>{{ wbg|default("script.plex/white-square-bl-rounded_w.png") }}</texture>
+                <texture>{{ wbg|default(theme.indicators.background) }}</texture>
                 <colordiffuse>{{ indicators.watched_bg|default("CC000000") }}</colordiffuse>
             </control>
             {% endif %}
@@ -62,7 +62,7 @@
                 <posy>{{ yoff|vscale }}</posy>
                 <width>{{ wbg_w }}</width>
                 <height>{{ wbg_h|vscale }}</height>
-                <texture>{{ wbg|default("script.plex/white-square-bl-rounded_w.png") }}</texture>
+                <texture>{{ wbg|default(theme.indicators.background) }}</texture>
                 <colordiffuse>{{ indicators.unwatched_count_bg|default("FFCC7B19") }}</colordiffuse>
             </control>
             <control type="image">
@@ -71,7 +71,7 @@
                 <posy>{{ yoff|vscale }}</posy>
                 <width>{{ wbg_w + 16 }}</width>
                 <height>{{ wbg_h|vscale }}</height>
-                <texture>{{ wbg|default("script.plex/white-square-bl-rounded_w.png") }}</texture>
+                <texture>{{ wbg|default(theme.indicators.background) }}</texture>
                 <colordiffuse>{{ indicators.unwatched_count_bg|default("FFCC7B19") }}</colordiffuse>
             </control>
             {% endif %}

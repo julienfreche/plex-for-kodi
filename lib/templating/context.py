@@ -94,6 +94,11 @@ TEMPLATE_CONTEXTS = {
                 "min_ratio": 2.5,
             },
 
+            # texture behind the watched tick and the unwatched count, which sit in the artwork's top right corner
+            "indicators": {
+                "background": "script.plex/white-square-bl-rounded_w.png",
+            },
+
             # specific interface config
             "hubs": {
                 # optional diffuse textures rounding (or otherwise shaping) the artwork of hub items, per item shape
@@ -140,6 +145,15 @@ TEMPLATE_CONTEXTS = {
                 }
             },
             "seasons": {
+                # see pre_play.layout
+                "layout": {
+                    "art_x": 60,
+                    "art_right": 407,
+                    "info_x": 466,
+                    "ratings_x": 1560,
+                    "buttons_x": 440,
+                    "buttons_y": 445,
+                },
                 "buttongroup": {
                     "itemgap": -20
                 },
@@ -265,6 +279,9 @@ TEMPLATE_CONTEXTS = {
         "cinema": {
             "INHERIT": "modern",
             "template_dir": "cinema",
+            "indicators": {
+                "background": "script.plex/white-square-tr-bl-rounded.png",
+            },
             "labels": {
                 "caps": {
                     "open": "",
@@ -285,6 +302,16 @@ TEMPLATE_CONTEXTS = {
                     "badge_x": 1560,
                     "info_x": 60,
                     "ratings_x": 1006,
+                    "buttons_x": 22,
+                    "buttons_y": 440,
+                },
+            },
+            "seasons": {
+                "layout": {
+                    "art_x": 1513,
+                    "art_right": 1860,
+                    "info_x": 60,
+                    "ratings_x": 1140,
                     "buttons_x": 22,
                     "buttons_y": 440,
                 },
