@@ -102,6 +102,11 @@ TEMPLATE_CONTEXTS = {
             # colours of the player's seek bar: what is buffered, the position being chosen while seeking
             # and the playback position
             "player": {
+                # icon of the skip forward button; the skip back button mirrors it
+                "skip_icon": {
+                    "focus": "script.plex/buttons/skip-forward-focus.png",
+                    "nofocus": "script.plex/buttons/skip-forward.png",
+                },
                 # the bands behind the title at the top and the times at the bottom of the overlay;
                 # flip_top mirrors the texture for the top band (for a fade that should be darkest at the edge)
                 "bands": {
@@ -302,6 +307,12 @@ TEMPLATE_CONTEXTS = {
         },
         "modern": {
             "INHERIT": "base",
+            "player": {
+                "skip_icon": {
+                    "focus": "script.plex/buttons/player/modern/skip-forward.png",
+                    "nofocus": "script.plex/buttons/player/modern/skip-forward.png",
+                },
+            },
             "assets": {
                 "buttons": {
                     "base": "script.plex/buttons/player/modern/",
@@ -366,6 +377,11 @@ TEMPLATE_CONTEXTS = {
                 "background": "script.plex/cinema/indicator-bg.png",
             },
             "player": {
+                # a circular arrow: these buttons jump further with every press (Kodi's seek steps)
+                "skip_icon": {
+                    "focus": "script.plex/cinema/skip.png",
+                    "nofocus": "script.plex/cinema/skip.png",
+                },
                 "bands": {
                     "texture": "script.plex/cinema/fade-bottom.png",
                     "color": "E6000000",
@@ -508,6 +524,12 @@ TEMPLATE_CONTEXTS = {
         },
         "modern-dotted": {
             "INHERIT": "modern",
+            "player": {
+                "skip_icon": {
+                    "focus": "script.plex/buttons/player/modern-dotted/skip-forward-focus.png",
+                    "nofocus": "script.plex/buttons/player/modern-dotted/skip-forward.png",
+                },
+            },
             "assets": {
                 "buttons": {
                     "base": "script.plex/buttons/player/modern-dotted/",

@@ -368,6 +368,33 @@ class PlayerSeekBarTest(RenderedThemesTestCase):
         self.assertLess(int(colours["selection"][:2], 16), int(colours["position"][:2], 16))
 
 
+class PlayerSkipButtonsTest(RenderedThemesTestCase):
+    BACK, FORWARD = "405", "408"
+
+    def test_plain_themes_keep_their_own_icon(self):
+        for theme in PLAIN_THEMES:
+            data = theme_data(theme)
+            base = data["assets"]["buttons"]["base"]
+            self.assertEqual(base + "skip-forward" + data["assets"]["buttons"]["focusSuffix"] + ".png",
+                             data["player"]["skip_icon"]["focus"], theme)
+            self.assertEqual(base + "skip-forward.png", data["player"]["skip_icon"]["nofocus"], theme)
+
+    def test_cinema_uses_the_circular_arrow_mirrored_for_back(self):
+        controls = controls_by_id(self.rendered["cinema"]["seek_dialog"])
+        for control_id in (self.BACK, self.FORWARD):
+            for tag in ("texturefocus", "texturenofocus"):
+                self.assertEqual("script.plex/cinema/skip.png", controls[control_id].findtext(tag))
+        self.assertEqual("true", controls[self.BACK].find("texturenofocus").get("flipx"))
+        self.assertIsNone(controls[self.FORWARD].find("texturenofocus").get("flipx"))
+
+    def test_the_buttons_sit_between_the_chapter_buttons_and_play(self):
+        """previous, back, play/pause, stop, forward, next - in every theme."""
+        for theme in THEMES:
+            overlay = self.rendered[theme]["seek_dialog"]
+            order = [overlay.index('id="{0}"'.format(i)) for i in ("404", "405", "406", "407", "408", "409")]
+            self.assertEqual(sorted(order), order, theme)
+
+
 class PlayerBandsTest(RenderedThemesTestCase):
     def test_plain_themes_keep_the_flat_bands(self):
         for theme in PLAIN_THEMES:

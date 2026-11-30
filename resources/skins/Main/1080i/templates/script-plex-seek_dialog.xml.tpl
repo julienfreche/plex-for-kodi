@@ -642,8 +642,8 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus flipx="true" colordiffuse="FFE5A00D">{{ theme.assets.buttons.base }}skip-forward{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
-            <texturenofocus flipx="true"{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}skip-forward.png</texturenofocus>
+            <texturefocus flipx="true" colordiffuse="FFE5A00D">{{ theme.player.skip_icon.focus }}</texturefocus>
+            <texturenofocus flipx="true"{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.player.skip_icon.nofocus }}</texturenofocus>
             <label> </label>
         </control>
 
@@ -733,8 +733,8 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}skip-forward{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
-            <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}skip-forward.png</texturenofocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.player.skip_icon.focus }}</texturefocus>
+            <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.player.skip_icon.nofocus }}</texturenofocus>
             <label> </label>
         </control>
         <control type="button" id="409">
