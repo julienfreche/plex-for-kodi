@@ -36,8 +36,8 @@
             <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
             <visible>!String.IsEmpty(Window.Property(initialized))</visible>
             <defaultcontrol>302</defaultcontrol>
-            <posx>428</posx>
-            <posy>{{ vscale(410) }}</posy>
+            <posx>{{ theme.pre_play.layout.buttons_x }}</posx>
+            <posy>{{ vscale(theme.pre_play.layout.buttons_y) }}</posy>
             <width>1000</width>
             <height>{{ vscale(145) }}</height>
             <onup>200</onup>
@@ -70,7 +70,7 @@
             <control type="group">
                 <visible>!String.IsEmpty(Window.Property(preview.no))</visible>
                 <control type="image">
-                    <posx>60</posx>
+                    <posx>{{ theme.pre_play.layout.art_x }}</posx>
                     <posy>0</posy>
                     <width>347</width>
                     <height>{{ vscale(518) }}</height>
@@ -79,20 +79,20 @@
                     <aspectratio>scale</aspectratio>
                 </control>
                 <control type="image">
-                    <posx>60</posx>
+                    <posx>{{ theme.pre_play.layout.art_x }}</posx>
                     <posy>0</posy>
                     <width>347</width>
                     <height>{{ vscale(518) }}</height>
                     <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
                     <aspectratio>scale</aspectratio>
                 </control>
-                {% include "includes/watched_indicator.xml.tpl" with itemref="Window" & xoff=347+60 & uw_size=48 & scale="medium" %}
+                {% include "includes/watched_indicator.xml.tpl" with itemref="Window" & xoff=theme.pre_play.layout.art_right & uw_size=48 & scale="medium" %}
 
             </control>
 
             <control type="group">
                 <visible>!String.IsEmpty(Window.Property(preview.yes))</visible>
-                <posx>60</posx>
+                <posx>{{ theme.pre_play.layout.art_x }}</posx>
                 <posy>0</posy>
                 <control type="image">
                     <posx>0</posx>
@@ -134,7 +134,7 @@
                  resume pill moved to the poster, and a grouplist would clip the taller box. -->
             <control type="label">
                 <visible>String.IsEmpty(Window.Property(clear.logo))</visible>
-                <posx>466</posx>
+                <posx>{{ theme.pre_play.layout.info_x }}</posx>
                 <posy>0</posy>
                 <!-- 940, not the row's old 1226: this box reaches up into the ratings' band (x1426-1860,
                      y4-36) and at font45 a title gets there easily; 466+940 stops 20px short -->
@@ -156,7 +156,7 @@
                  off the title row is what lets that row be one label with no spacer for the logo's width. -->
             <control type="grouplist">
                 <visible>!String.IsEmpty(Window.Property(remainingTime))</visible>
-                <posx>107</posx>
+                <posx>{{ theme.pre_play.layout.badge_x }}</posx>
                 <posy>0</posy>
                 <width>300</width>
                 <height>{{ vscale(34) }}</height>
@@ -182,7 +182,7 @@
                  is as low as it can go before the meta row at 80 - the same box on all three detail screens. -->
             <control type="image">
                 <visible>!String.IsEmpty(Window.Property(clear.logo))</visible>
-                <posx>466</posx>
+                <posx>{{ theme.pre_play.layout.info_x }}</posx>
                 <posy>{{ vscale(theme.clear_logo.top) }}</posy>
                 <width>{{ theme.clear_logo.width }}</width>
                 <height>{{ vscale(theme.clear_logo.height) }}</height>
@@ -190,7 +190,7 @@
                 <texture background="true">$INFO[Window.Property(clear.logo)]</texture>
             </control>
             <control type="grouplist">
-                <posx>466</posx>
+                <posx>{{ theme.pre_play.layout.info_x }}</posx>
                 <posy>{{ vscale(80) }}</posy>
                 <width>1360</width>
                 <height>{{ vscale(34) }}</height>
@@ -240,7 +240,7 @@
 
             <control type="grouplist">
                 <visible>!String.IsEmpty(Window.Property(rating)) | !String.IsEmpty(Window.Property(rating2))</visible>
-                <posx>1426</posx>
+                <posx>{{ theme.pre_play.layout.ratings_x }}</posx>
                 <posy>4</posy>
                 <width>434</width>
                 <height>{{ vscale(32) }}</height>
@@ -293,7 +293,7 @@
             {% block cast_detail_and_streams %}
                 <control type="label">
                     <visible>!String.IsEmpty(Window.Property(directors)) | !String.IsEmpty(Window.Property(writers))</visible>
-                    <posx>466</posx>
+                    <posx>{{ theme.pre_play.layout.info_x }}</posx>
                     <posy>{{ vscale(142) }}</posy>
                     <width>1360</width>
                     <height>{{ vscale(30) }}</height>
@@ -304,7 +304,7 @@
                 </control>
                 <control type="label">
                     <visible>!String.IsEmpty(Window.Property(cast))</visible>
-                    <posx>466</posx>
+                    <posx>{{ theme.pre_play.layout.info_x }}</posx>
                     <posy>{{ vscale(177) }}</posy>
                     <width>1360</width>
                     <height>{{ vscale(30) }}</height>
@@ -315,7 +315,7 @@
                 </control>
                 {% block streams %}
                     <control type="grouplist">
-                        <posx>466</posx>
+                        <posx>{{ theme.pre_play.layout.info_x }}</posx>
                         <posy>{{ vscale(235) }}</posy>
                         <width>1360</width>
                         <height>{{ vscale(34) }}</height>
@@ -378,7 +378,7 @@
             {% endblock %}
             {% block summary %}
                 <control type="textbox">
-                    <posx>466</posx>
+                    <posx>{{ theme.pre_play.layout.info_x }}</posx>
                     <posy>{{ vscale(302) }}</posy>
                     <width>1360</width>
                     <height>{{ vscale(102) }}</height>

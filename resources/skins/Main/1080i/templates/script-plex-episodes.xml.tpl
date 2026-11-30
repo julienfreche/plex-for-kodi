@@ -40,13 +40,13 @@
         <control type="grouplist" id="300">
             <visible allowhiddenfocus="!String.IsEmpty(Container(400).ListItem.Property(media.multiple))">String.IsEmpty(Container(400).ListItem.Property(media.multiple)) + !String.IsEmpty(Window.Property(initialized)) + String.IsEmpty(Window.Property(disable_playback))</visible>
             <defaultcontrol always="true">301</defaultcontrol>
-            <posx>30</posx>
+            <posx>{{ theme.episodes.layout.buttons_x }}</posx>
             <posy>{{ theme.episodes.buttongroup.posy|vscale }}</posy>
             <width>717</width>
             <height>{{ vscale(200) }}</height>
             <onup>200</onup>
             <ondown>400</ondown>
-            <align>center</align>
+            <align>{{ theme.episodes.layout.buttons_align }}</align>
             <itemgap>{{ theme.episodes.buttongroup.itemgap }}</itemgap>
             <orientation>horizontal</orientation>
             <scrolltime tween="quadratic" easing="out">200</scrolltime>
@@ -69,13 +69,13 @@
         <control type="grouplist" id="1300">
             <visible>!String.IsEmpty(Container(400).ListItem.Property(media.multiple)) + !String.IsEmpty(Window.Property(initialized)) + String.IsEmpty(Window.Property(disable_playback))</visible>
             <defaultcontrol always="true">1301</defaultcontrol>
-            <posx>30</posx>
+            <posx>{{ theme.episodes.layout.buttons_x }}</posx>
             <posy>{{ theme.episodes.buttongroup_1300.posy|vscale }}</posy>
             <width>717</width>
             <height>{{ vscale(200) }}</height>
             <onup>200</onup>
             <ondown>400</ondown>
-            <align>center</align>
+            <align>{{ theme.episodes.layout.buttons_align }}</align>
             <itemgap>{{ theme.episodes.buttongroup_1300.itemgap }}</itemgap>
             <orientation>horizontal</orientation>
             <scrolltime tween="quadratic" easing="out">200</scrolltime>
@@ -107,7 +107,7 @@
         <control type="group">
             <control type="image">
                 <visible>false</visible>
-                <posx>60</posx>
+                <posx>{{ theme.episodes.layout.art_x }}</posx>
                 <posy>0</posy>
                 <width>656</width>
                 <height>{{ vscale(369) }}</height>
@@ -115,21 +115,21 @@
                 <aspectratio>scale</aspectratio>
             </control>
             <control type="image">
-                <posx>60</posx>
+                <posx>{{ theme.episodes.layout.art_x }}</posx>
                 <posy>0</posy>
                 <width>656</width>
                 <height>{{ vscale(369) }}</height>
-                <texture background="true" fallback="script.plex/thumb_fallbacks/show.png">$INFO[Container(400).ListItem.Thumb]</texture>
+                <texture background="true" fallback="script.plex/thumb_fallbacks/show.png"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[Container(400).ListItem.Thumb]</texture>
                 <aspectratio>scale</aspectratio>
             </control>
-            {% include "includes/watched_indicator.xml.tpl" with itemref="Container(400).ListItem" & xoff=656+60 & uw_size=35 & scale="large" %}
+            {% include "includes/watched_indicator.xml.tpl" with itemref="Container(400).ListItem" & xoff=theme.episodes.layout.art_right & uw_size=35 & scale="large" %}
         </control>
 
         <!-- One row step above the meta row: the column below runs 160 -> 206, so 46, and 160-46=114. Sits
              here in both modes, under whatever fills the top slot - the clear logo, or the show's title.
              1084 is the column's right margin: 776+1084 = 1860. -->
         <control type="grouplist">
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>{{ vscale(114) }}</posy>
             <width>1084</width>
             <!-- 46, the row step: at the inherited 60 this box ran to 174 and overlapped the meta row that
@@ -184,7 +184,7 @@
         </control>
         <control type="image">
             <visible>!String.IsEmpty(Container(400).ListItem.Property(rating.stars))</visible>
-            <posx>1726</posx>
+            <posx>{{ theme.episodes.layout.stars_x }}</posx>
             <posy>6</posy>
             <width>134</width>
             <height>{{ vscale(22) }}</height>
@@ -195,7 +195,7 @@
              where the logo's bottom edge is. -->
         <control type="label">
             <visible>String.IsEmpty(Window.Property(clear.logo))</visible>
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>0</posy>
             <!-- 714, not the heading's 950: this box overlaps the ratings' y range, and 776+714 stops short
                  of them at 1560. The heading below clears them and can run wider. -->
@@ -219,7 +219,7 @@
              keeping it out of the heading is what lets that row be a single label with no width juggling. -->
         <control type="grouplist">
             <visible>!String.IsEmpty(Container(400).ListItem.Property(remainingTime))</visible>
-            <posx>416</posx>
+            <posx>{{ theme.episodes.layout.badge_x }}</posx>
             <posy>0</posy>
             <width>300</width>
             <height>{{ vscale(35) }}</height>
@@ -250,7 +250,7 @@
              equal position; position won. -->
         <control type="image">
             <visible>!String.IsEmpty(Window.Property(clear.logo))</visible>
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>{{ vscale(theme.clear_logo.top) }}</posy>
             <width>{{ theme.clear_logo.width }}</width>
             <height>{{ vscale(theme.clear_logo.height) }}</height>
@@ -260,7 +260,7 @@
 
         <control type="grouplist">
             <visible>!String.IsEmpty(Container(400).ListItem.Property(rating)) | !String.IsEmpty(Container(400).ListItem.Property(rating2))</visible>
-            <posx>1560</posx>
+            <posx>{{ theme.episodes.layout.ratings_x }}</posx>
             <posy>{{ vscale(50) }}</posy>
             <width>300</width>
             <height>{{ vscale(32) }}</height>
@@ -305,7 +305,7 @@
         </control>
 
         <control type="grouplist">
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>{{ vscale(160) }}</posy>
             <width>1084</width>
             <height>{{ vscale(34) }}</height>
@@ -342,7 +342,7 @@
 
         <control type="label">
             <visible>!String.IsEmpty(Container(400).ListItem.Property(directors)) | !String.IsEmpty(Container(400).ListItem.Property(writers))</visible>
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>{{ vscale(206) }}</posy>
             <width>1084</width>
             <height>{{ vscale(30) }}</height>
@@ -355,7 +355,7 @@
         </control>
 
         <control type="grouplist">
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>{{ vscale(275) }}</posy>
             <width>1084</width>
             <height>{{ vscale(34) }}</height>
@@ -417,10 +417,10 @@
             </control>
         </control>
         <control type="textbox">
-            <posx>776</posx>
+            <posx>{{ theme.episodes.layout.info_x }}</posx>
             <posy>{{ vscale(352) }}</posy>
             <width>1084</width>
-            <height>{{ vscale(172) }}</height>
+            <height>{{ vscale(theme.episodes.layout.summary_height) }}</height>
             <font>font12</font>
             <align>left</align>
             <textcolor>FFFFFFFF</textcolor>

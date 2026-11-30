@@ -109,6 +109,19 @@ TEMPLATE_CONTEXTS = {
                 }
             },
             "episodes": {
+                # horizontal positions of the header's columns: the episode's artwork (656 wide, art_right is
+                # its right edge), the text column next to it, and what is pinned to their corners
+                "layout": {
+                    "art_x": 60,
+                    "art_right": 716,
+                    "badge_x": 416,
+                    "info_x": 776,
+                    "stars_x": 1726,
+                    "ratings_x": 1560,
+                    "summary_height": 172,
+                    "buttons_x": 30,
+                    "buttons_align": "center",
+                },
                 "use_button_bg": False,
                 "button_bg_color": None,
                 "buttongroup": {
@@ -136,6 +149,17 @@ TEMPLATE_CONTEXTS = {
                 }
             },
             "pre_play": {
+                # horizontal positions of the header's columns: the poster (347 wide, art_right is its right
+                # edge), the text column next to it, and what is pinned to their corners
+                "layout": {
+                    "art_x": 60,
+                    "art_right": 407,
+                    "badge_x": 107,
+                    "info_x": 466,
+                    "ratings_x": 1426,
+                    "buttons_x": 428,
+                    "buttons_y": 410,
+                },
                 "buttongroup": {
                     "itemgap": -20
                 },
@@ -252,6 +276,46 @@ TEMPLATE_CONTEXTS = {
                 "width": 600,
                 "height": 118,
                 "min_ratio": 1.6,
+            },
+            # text on the left, artwork on the right, and the buttons in the same place on every detail screen
+            "pre_play": {
+                "layout": {
+                    "art_x": 1513,
+                    "art_right": 1860,
+                    "badge_x": 1560,
+                    "info_x": 60,
+                    "ratings_x": 1006,
+                    "buttons_x": 22,
+                    "buttons_y": 440,
+                },
+            },
+            "episodes": {
+                "layout": {
+                    "art_x": 1204,
+                    "art_right": 1860,
+                    "badge_x": 1560,
+                    "info_x": 60,
+                    "stars_x": 1010,
+                    "ratings_x": 844,
+                    "summary_height": 80,
+                    "buttons_x": 22,
+                    "buttons_align": "left",
+                },
+                "use_button_bg": False,
+                "buttongroup": {
+                    "posy": 440,
+                },
+                "buttongroup_1300": {
+                    "posy": 440,
+                },
+                "buttons": {
+                    "width": 152,
+                    "height": 121,
+                },
+                "buttons_1300": {
+                    "width": 152,
+                    "height": 121,
+                },
             },
             "hubs": {
                 "masks": {
