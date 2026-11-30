@@ -58,6 +58,9 @@ TEMPLATE_CONTEXTS = {
     },
     "themes": {
         "base": {
+            # name of a directory below templates/themes/ whose templates and includes replace the default ones
+            "template_dir": None,
+
             # general config
             "assets": {
                 "buttons": {

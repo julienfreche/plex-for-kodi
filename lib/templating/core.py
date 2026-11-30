@@ -84,11 +84,22 @@ class TemplateEngine(object):
         self.template_dir = template_dir
         self.custom_template_dir = custom_template_dir
         self.get_available_templates()
-        paths = [custom_template_dir, self.template_dir]
-
-        LOG("Looking for templates in: {}", paths)
-        self.prepare_loader(paths)
+        self.prepare_loader(self.get_template_paths())
         self.initialized = True
+
+    def get_template_paths(self, theme_template_dir=None):
+        """
+        Lookup order: user templates, the theme's own templates, the default templates.
+
+        A theme can ship a directory below templates/themes/ holding templates and includes of the same name as the
+        default ones, which then take precedence. The parent of the default template directory comes last, so such a
+        template can still extend the default it replaces, e.g. {% extends "templates/script-plex-home.xml.tpl" %}.
+        """
+        paths = [self.custom_template_dir]
+        if theme_template_dir:
+            paths.append(os.path.join(self.template_dir, "themes", theme_template_dir))
+        paths += [self.template_dir, os.path.dirname(self.template_dir)]
+        return paths
 
     def get_available_templates(self):
         tpls = []
@@ -97,6 +108,7 @@ class TemplateEngine(object):
         self.TEMPLATES = tpls
 
     def prepare_loader(self, fns):
+        LOG("Looking for templates in: {}", fns)
         self.loader = ibis.loaders.FileLoader(*fns)
         ibis.loader = self.loader
 
@@ -146,6 +158,7 @@ class TemplateEngine(object):
         templates = self.TEMPLATES if templates is None else templates
         template_context = prepare_template_data(theme, self.context)
         self.debug_log("Final template context: {}".format(pformat(template_context)))
+        self.prepare_loader(self.get_template_paths(template_context["theme"].get("template_dir")))
 
         progress = {"at": 0, "steps": len(templates)}
 
