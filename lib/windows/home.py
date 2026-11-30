@@ -3597,6 +3597,44 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
         if item.dataSource != self.lastSection or force:
             self.sectionChanged(force=force)
 
+    def updateBackgroundFrom(self, ds):
+        self.updateFocusedItemInfo(ds)
+        return super(HomeWindow, self).updateBackgroundFrom(ds)
+
+    def updateFocusedItemInfo(self, ds):
+        """
+        Exposes the focused hub item as window properties (focused.title, .subtitle, .meta, .summary), for themes
+        that describe it outside of its hub.
+        """
+        if not ds:
+            return
+
+        subtitle = ''
+        if ds.type == 'episode':
+            title = ds.grandparentTitle or ds.title
+            if ds.index:
+                subtitle = u'{0} \u2022 {1} \u2022 {2}'.format(T(32310, 'S').format(ds.parentIndex),
+                                                             T(32311, 'E').format(ds.index), ds.title)
+            else:
+                subtitle = ds.title
+        elif ds.type == 'season':
+            title = ds.parentTitle or ds.title
+            subtitle = ds.title
+        else:
+            title = ds.title
+
+        meta = []
+        if ds.type != 'episode' and ds.get('year'):
+            meta.append(u'{0}'.format(ds.year))
+        duration = ds.get('duration')
+        if duration and duration.asInt():
+            meta.append(util.durationToShortText(duration.asInt(), shortHourMins=True))
+        if ds.get('contentRating'):
+            meta.append(u'{0}'.format(ds.contentRating))
+
+        self.setProperties(('focused.title', 'focused.subtitle', 'focused.meta', 'focused.summary'),
+                           (title or '', subtitle or '', u' \u2022 '.join(meta), (ds.get('summary') or '').strip()))
+
     def checkHubItem(self, controlID, action=None):
         control = self.hubControls[controlID - 400]
         mli = control.getSelectedItem()
@@ -3614,7 +3652,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                 return
             return True
 
-        if util.addonSettings.dynamicBackgrounds and is_valid_mli:
+        if is_valid_mli:
             self.updateBackgroundFrom(mli.dataSource)
 
         if not mli or not mli.getProperty('is.end') or mli.getProperty('is.updating') == '1':
