@@ -70,6 +70,53 @@ class ClearLogoGateTest(KodiTestCase):
         self.assertEqual('', util.clearLogoFrom(NoLogo(), 380, 68))
 
 
+class ClearLogoThemeTest(KodiTestCase):
+    """
+    Without a box or ratio of its own, a caller gets the theme's - the detail screens' templates draw the logo
+    into that box, and a logo requested at another size is scaled by Kodi and looks soft or jagged.
+    """
+
+    def setUp(self):
+        super(ClearLogoThemeTest, self).setUp()
+        from lib.templating.core import engine
+        self.engine = engine
+        self._theme = engine.theme
+        self.item = FakeItem()
+
+    def tearDown(self):
+        self.engine.theme = self._theme
+        super(ClearLogoThemeTest, self).tearDown()
+
+    def logoFor(self, ratio, **kwargs):
+        with mock.patch.object(util, 'clearLogoAspect', return_value=ratio), \
+                mock.patch.object(util, 'scaleResolution', side_effect=lambda w, h: (w, h)):
+            return util.clearLogoFrom(self.item, **kwargs)
+
+    def test_the_themes_box_is_requested(self):
+        self.engine.theme = {'clear_logo': {'width': 600, 'height': 118, 'min_ratio': 1.6}}
+        self.assertEqual('http://server/photo/:/transcode?width=600&height=118', self.logoFor(7.0))
+
+    def test_the_themes_ratio_decides(self):
+        self.engine.theme = {'clear_logo': {'width': 600, 'height': 118, 'min_ratio': 1.6}}
+        self.assertTrue(self.logoFor(2.0))
+        self.assertEqual('', self.logoFor(1.5))
+
+    def test_without_a_theme_the_shipped_box_and_ratio_apply(self):
+        self.engine.theme = None
+        self.assertEqual('http://server/photo/:/transcode?width=560&height=68', self.logoFor(7.0))
+        self.assertEqual('', self.logoFor(util.CLEAR_LOGO_MIN_RATIO - 0.1))
+
+    def test_a_callers_own_ratio_wins_over_the_themes(self):
+        self.engine.theme = {'clear_logo': {'width': 600, 'height': 118, 'min_ratio': 1.6}}
+        self.assertEqual('', self.logoFor(2.0, min_ratio=2.5))
+
+    def test_a_callers_own_box_wins_over_the_themes(self):
+        self.engine.theme = {'clear_logo': {'width': 600, 'height': 118, 'min_ratio': 1.6}}
+        with mock.patch.object(util, 'clearLogoAspect', return_value=7.0):
+            self.assertEqual('http://server/photo/:/transcode?width=380&height=68',
+                             util.clearLogoFrom(self.item, 380, 68))
+
+
 class ClearLogoMeasureTest(KodiTestCase):
     def measure(self, content):
         from lib import data_cache

@@ -1,0 +1,342 @@
+# coding=utf-8
+"""
+Themes that bring their own templates and values.
+
+A theme can do two things beyond the colours and sizes it always could: point at a directory of templates
+that replace or extend the default ones ("template_dir"), and set values the default templates read (artwork
+masks, the focus frame, the title logo box, the columns of the detail screens). The rule for both is the same
+- a theme that doesn't use them renders exactly what it rendered before - and that is what is pinned here,
+together with what the first such theme, Cinema, relies on.
+
+Everything renders into a temp directory. Nothing in the working tree is written to.
+"""
+
+from __future__ import absolute_import
+
+import copy
+import os
+import re
+import shutil
+import tempfile
+import xml.etree.ElementTree as ET
+
+from lib import util
+from lib.templating.context import TEMPLATE_CONTEXTS
+from lib.templating.core import engine as shared_engine, prepare_template_data
+
+from .base import KodiTestCase, TEMPLATE_DIR, make_engine
+from .test_templates import render_theme
+
+THEMES = sorted(TEMPLATE_CONTEXTS["themes"])
+
+
+def theme_data(theme):
+    return prepare_template_data(theme, copy.deepcopy(TEMPLATE_CONTEXTS))["theme"]
+
+
+THEMES_WITH_TEMPLATES = sorted(name for name in THEMES if theme_data(name).get("template_dir"))
+PLAIN_THEMES = [name for name in THEMES if name not in THEMES_WITH_TEMPLATES]
+
+
+def controls_by_id(xml):
+    """{control id: element} of a rendered window."""
+    return {el.get("id"): el for el in ET.fromstring(xml).iter("control") if el.get("id")}
+
+
+def position(control):
+    return control.findtext("posx"), control.findtext("posy")
+
+
+class RenderedThemesTestCase(KodiTestCase):
+    """Renders every theme once for the whole class; rendering is the slow part."""
+
+    @classmethod
+    def setUpClass(cls):
+        super(RenderedThemesTestCase, cls).setUpClass()
+        cls._render_dirs = []
+        cls.rendered = {}
+        for theme in THEMES:
+            target = tempfile.mkdtemp(prefix="pm4k-themes-")
+            cls._render_dirs.append(target)
+            cls.rendered[theme] = render_theme(make_engine(target), theme)
+
+    @classmethod
+    def tearDownClass(cls):
+        for path in cls._render_dirs:
+            shutil.rmtree(path, ignore_errors=True)
+        super(RenderedThemesTestCase, cls).tearDownClass()
+
+
+class ThemeTemplateDirTest(KodiTestCase):
+    def test_a_themes_directory_is_searched_before_the_default_templates(self):
+        engine = make_engine(self.mktemp())
+        paths = engine.get_template_paths("cinema")
+        theme_dir = os.path.join(TEMPLATE_DIR, "themes", "cinema")
+        self.assertIn(theme_dir, paths)
+        self.assertLess(paths.index(theme_dir), paths.index(TEMPLATE_DIR))
+        # the user's own templates still win over a theme's
+        self.assertLess(paths.index(engine.custom_template_dir), paths.index(theme_dir))
+
+    def test_without_one_the_search_path_is_the_old_one(self):
+        engine = make_engine(self.mktemp())
+        self.assertEqual([engine.custom_template_dir, TEMPLATE_DIR, os.path.dirname(TEMPLATE_DIR)],
+                         engine.get_template_paths())
+        self.assertEqual(engine.get_template_paths(), engine.get_template_paths(None))
+
+    def test_the_default_templates_stay_reachable_for_a_theme_to_extend(self):
+        """
+        A theme's template has the same name as the one it replaces, so it reaches the original through the
+        parent directory: {% extends "templates/script-plex-home.xml.tpl" %}.
+        """
+        engine = make_engine(self.mktemp())
+        self.assertEqual(os.path.dirname(TEMPLATE_DIR), engine.get_template_paths("cinema")[-1])
+        self.assertEqual("templates", os.path.basename(TEMPLATE_DIR))
+
+    def test_a_themes_variants_are_not_counted_as_windows(self):
+        """
+        themes/<name>/script-plex-home.xml.tpl is a variant of the home window, not a second one. Counting it
+        made the engine render "home" twice and, on a device, re-render every template at every start,
+        because the number of templates never matched the number of rendered windows.
+        """
+        engine = make_engine(self.mktemp())
+        self.assertEqual(len(engine.TEMPLATES), len(set(engine.TEMPLATES)))
+        variants = []
+        for theme in THEMES_WITH_TEMPLATES:
+            variants += [fn for fn in os.listdir(os.path.join(TEMPLATE_DIR, "themes", theme_data(theme)["template_dir"]))
+                         if fn.startswith("script-plex-")]
+        self.assertTrue(variants, "no theme ships a window variant any more - is this test still needed?")
+        on_disk = [fn for fn in os.listdir(TEMPLATE_DIR) if fn.startswith("script-plex-") and fn.endswith(".xml.tpl")]
+        self.assertEqual(len(on_disk), len(engine.TEMPLATES))
+
+    def test_every_theme_directory_named_in_the_context_exists(self):
+        self.assertTrue(THEMES_WITH_TEMPLATES)
+        for theme in THEMES_WITH_TEMPLATES:
+            path = os.path.join(TEMPLATE_DIR, "themes", theme_data(theme)["template_dir"])
+            self.assertTrue(os.path.isdir(path), "{0}: {1} is missing".format(theme, path))
+
+    def test_a_theme_variant_only_overrides_blocks_the_default_template_has(self):
+        """A block the default template lost or renamed would leave the theme's version silently unused."""
+        block_re = re.compile(r"\{%\s*block\s+(\w+)\s*%\}")
+        extends_re = re.compile(r"\{%\s*extends\s+\"templates/([^\"]+)\"\s*%\}")
+
+        def blocks_of(name, seen=None):
+            with open(os.path.join(TEMPLATE_DIR, name), "r", encoding="utf-8") as fp:
+                text = fp.read()
+            found = set(block_re.findall(text))
+            parent = re.search(r"\{%\s*extends\s+\"([^\"]+)\"\s*%\}", text)
+            if parent:
+                found |= blocks_of(parent.group(1))
+            return found
+
+        checked = 0
+        for theme in THEMES_WITH_TEMPLATES:
+            theme_dir = os.path.join(TEMPLATE_DIR, "themes", theme_data(theme)["template_dir"])
+            for fn in os.listdir(theme_dir):
+                if not fn.startswith("script-plex-"):
+                    continue
+                with open(os.path.join(theme_dir, fn), "r", encoding="utf-8") as fp:
+                    text = fp.read()
+                base = extends_re.search(text)
+                self.assertTrue(base, "{0}/{1} doesn't extend its default template".format(theme, fn))
+                unknown = set(block_re.findall(text)) - blocks_of(base.group(1))
+                self.assertEqual(set(), unknown, "{0}/{1} overrides blocks that don't exist".format(theme, fn))
+                checked += 1
+        self.assertTrue(checked)
+
+
+class PlainThemesAreUntouchedTest(RenderedThemesTestCase):
+    """What the themes without a template directory must not pick up from the ones with."""
+
+    def test_they_reference_no_other_themes_assets(self):
+        for theme in PLAIN_THEMES:
+            for name, xml in self.rendered[theme].items():
+                self.assertNotIn("script.plex/cinema/", xml, "{0}/{1}".format(theme, name))
+
+    def test_artwork_carries_no_mask(self):
+        for theme in PLAIN_THEMES:
+            self.assertEqual({None}, set(theme_data(theme)["hubs"]["masks"].values()), theme)
+            for name, xml in self.rendered[theme].items():
+                self.assertNotIn("mask-poster", xml, "{0}/{1}".format(theme, name))
+
+    def test_the_focus_frame_is_the_shipped_one(self):
+        for theme in PLAIN_THEMES:
+            home = self.rendered[theme]["home"]
+            self.assertIn('<texture border="10">script.plex/home/selected.png</texture>', home)
+
+    def test_capitalised_labels_stay_capitalised(self):
+        for theme in PLAIN_THEMES:
+            self.assertIn("[UPPERCASE]", self.rendered[theme]["pre_play"])
+            self.assertIn("[/UPPERCASE]", self.rendered[theme]["pre_play"])
+
+    def test_the_detail_screens_keep_their_columns(self):
+        """Artwork left, text right, and the buttons where each screen always had them."""
+        for theme in PLAIN_THEMES:
+            data = theme_data(theme)
+            for window, layout in (("pre_play", data["pre_play"]["layout"]), ("seasons", data["seasons"]["layout"]),
+                                   ("episodes", data["episodes"]["layout"])):
+                self.assertLess(layout["art_x"], layout["info_x"], "{0}/{1}".format(theme, window))
+            buttons = controls_by_id(self.rendered[theme]["pre_play"])["300"]
+            self.assertEqual("428", buttons.findtext("posx"))
+            buttons = controls_by_id(self.rendered[theme]["seasons"])["300"]
+            self.assertEqual("440", buttons.findtext("posx"))
+            buttons = controls_by_id(self.rendered[theme]["episodes"])["300"]
+            self.assertEqual("30", buttons.findtext("posx"))
+
+    def test_the_title_logo_box_is_the_one_python_asks_the_server_for(self):
+        for theme in PLAIN_THEMES:
+            logo = theme_data(theme)["clear_logo"]
+            self.assertEqual((560, 68, util.CLEAR_LOGO_MIN_RATIO), (logo["width"], logo["height"], logo["min_ratio"]))
+
+
+class RenderedOutputTest(RenderedThemesTestCase):
+    def test_every_rendered_window_is_plain_ascii(self):
+        """
+        The engine checks a written file by comparing its size on disk with the length of the text, which only
+        holds for ASCII. A single typographic character in a template makes the write "time out" and the addon
+        fall back to Kodi's home screen. Use XML entities (&#8226;) instead.
+        """
+        for theme in THEMES:
+            for name, xml in self.rendered[theme].items():
+                try:
+                    xml.encode("ascii")
+                except UnicodeEncodeError as e:
+                    self.fail("{0}/{1}: non-ASCII character {2!r} at offset {3}".format(
+                        theme, name, xml[e.start:e.end], e.start))
+
+    def test_a_theme_with_templates_keeps_every_control_python_talks_to(self):
+        """
+        Python addresses controls by id. A theme may restyle and move them, and add display-only ones, but a
+        window that lost an id would break navigation or raise at runtime.
+        """
+        for theme in THEMES_WITH_TEMPLATES:
+            parent = TEMPLATE_CONTEXTS["themes"][theme]["INHERIT"]
+            for name in self.rendered[theme]:
+                expected = set(controls_by_id(self.rendered[parent][name]))
+                actual = set(controls_by_id(self.rendered[theme][name]))
+                self.assertEqual(set(), expected - actual, "{0}/{1} lost control ids".format(theme, name))
+
+
+class CinemaThemeTest(RenderedThemesTestCase):
+    def setUp(self):
+        super(CinemaThemeTest, self).setUp()
+        self.cinema = self.rendered["cinema"]
+        self.data = theme_data("cinema")
+
+    def test_it_inherits_from_modern(self):
+        modern = theme_data("modern")
+        self.assertEqual(modern["assets"], self.data["assets"])
+        self.assertEqual(modern["buttons"], self.data["buttons"])
+
+    def test_artwork_is_masked_on_every_screen_that_shows_it(self):
+        for name in ("home", "pre_play", "seasons", "episodes", "posters", "person"):
+            self.assertIn('diffuse="script.plex/cinema/mask-', self.cinema[name], name)
+
+    def test_the_old_focus_frame_is_gone_from_item_layouts(self):
+        for name, xml in self.cinema.items():
+            self.assertNotIn('<texture border="10">script.plex/home/selected.png</texture>', xml, name)
+
+    def test_headings_are_not_capitalised(self):
+        for name in ("pre_play", "seasons", "episodes", "home"):
+            self.assertNotIn("[UPPERCASE]", self.cinema[name], name)
+
+    def test_every_screen_gets_the_scrim(self):
+        for name in ("home", "pre_play", "seasons", "episodes", "posters"):
+            self.assertIn("script.plex/cinema/fade-left.png", self.cinema[name], name)
+            self.assertIn("script.plex/cinema/fade-bottom.png", self.cinema[name], name)
+
+    def test_the_action_buttons_sit_in_one_place_on_all_detail_screens(self):
+        film = controls_by_id(self.cinema["pre_play"])["300"]
+        show = controls_by_id(self.cinema["seasons"])["300"]
+        episodes = controls_by_id(self.cinema["episodes"])
+        self.assertEqual(position(film), position(show))
+        self.assertEqual(position(film), position(episodes["300"]))
+        # the variant shown for episodes with several media files
+        self.assertEqual(position(film), position(episodes["1300"]))
+        self.assertEqual("left", episodes["300"].findtext("align"))
+
+    def test_the_buttons_have_one_size_on_all_detail_screens(self):
+        self.assertEqual(self.data["pre_play"]["buttons"], self.data["seasons"]["buttons"])
+        self.assertEqual(self.data["pre_play"]["buttons"], self.data["episodes"]["buttons"])
+        self.assertEqual(self.data["pre_play"]["buttons"], self.data["episodes"]["buttons_1300"])
+
+    def test_text_is_on_the_left_and_artwork_on_the_right(self):
+        for window, art_width in (("pre_play", 347), ("seasons", 347), ("episodes", 656)):
+            layout = self.data[window]["layout"]
+            self.assertEqual(60, layout["info_x"], window)
+            self.assertEqual(layout["art_right"], layout["art_x"] + art_width, window)
+            self.assertEqual(1860, layout["art_right"], window)
+            # ratings end before the artwork starts
+            self.assertLess(layout["ratings_x"], layout["art_x"], window)
+
+    def test_the_title_logo_box_keeps_the_title_rows_baseline(self):
+        """The row's baseline is 68 below its top; a taller box has to start that much higher."""
+        logo = self.data["clear_logo"]
+        self.assertEqual(68, logo["top"] + logo["height"])
+        base = theme_data("base")["clear_logo"]
+        self.assertEqual(68, base["top"] + base["height"])
+
+    def test_the_section_bar_mirrors_the_section_list(self):
+        home = self.cinema["home"]
+        # the list itself keeps the focus and the selection...
+        self.assertIn("101", controls_by_id(home))
+        # ...and every pill reads its label and state from it
+        for i in range(12):
+            self.assertIn("Container(101).ListItemAbsolute({0}).Label".format(i), home)
+            self.assertIn("Integer.IsEqual(Container(101).CurrentItem,{0})".format(i + 1), home)
+        self.assertNotIn("ListItemAbsolute(12)", home)
+
+    def test_the_hero_reads_the_focused_items_properties(self):
+        home = self.cinema["home"]
+        for prop in ("focused.title", "focused.subtitle", "focused.meta", "focused.summary", "focused.logo"):
+            self.assertIn("Window.Property({0})".format(prop), home)
+        # logo and written title never show together
+        self.assertIn("<visible>String.IsEmpty(Window.Property(focused.logo))</visible>", home)
+        self.assertIn("<visible>!String.IsEmpty(Window.Property(focused.logo))</visible>", home)
+
+    def test_hub_items_use_the_themes_progress_bar(self):
+        with open(os.path.join(TEMPLATE_DIR, "includes", "hub_progress.xml.tpl"), "r", encoding="utf-8") as fp:
+            self.assertIn("FFCC7B19", fp.read())
+        # the default strip is orange and as wide as the artwork; Cinema's is white and inset
+        hub_list = self.cinema["home"].split('<control type="list" id="400">')[1].split('<control type="list" id="401">')[0]
+        self.assertNotIn("FFCC7B19", hub_list)
+        self.assertIn("<width>216</width>", hub_list)  # 244 - 2 * 14
+
+    def test_the_watched_indicator_follows_the_rounded_corner(self):
+        """Rendered with the indicator style most people have; the bare default style draws no backing."""
+        context = copy.deepcopy(TEMPLATE_CONTEXTS)
+        context["indicators"]["START"] = {"INHERIT": "modern_2024", "style": "modern_2024"}
+        for theme, texture in (("cinema", "script.plex/cinema/indicator-bg.png"),
+                               ("modern", "script.plex/white-square-bl-rounded_w.png")):
+            rendered = render_theme(make_engine(self.mktemp(), context=context), theme)
+            for name in ("posters", "pre_play", "home"):
+                self.assertIn(texture, rendered[name], "{0}/{1}".format(theme, name))
+
+
+class ThemeValueTest(KodiTestCase):
+    """util.themeValue: what Python reads when it has to agree with what the templates draw."""
+
+    def setUp(self):
+        super(ThemeValueTest, self).setUp()
+        self._theme = shared_engine.theme
+        shared_engine.theme = theme_data("cinema")
+
+    def tearDown(self):
+        shared_engine.theme = self._theme
+        super(ThemeValueTest, self).tearDown()
+
+    def test_a_dotted_path_is_followed(self):
+        self.assertEqual(600, util.themeValue("clear_logo.width"))
+        self.assertEqual(22, util.themeValue("pre_play.layout.buttons_x"))
+
+    def test_an_unknown_path_yields_the_default(self):
+        self.assertIsNone(util.themeValue("no.such.value"))
+        self.assertEqual(5, util.themeValue("clear_logo.depth", 5))
+        self.assertEqual(5, util.themeValue("clear_logo.width.deeper", 5))
+
+    def test_a_value_the_theme_leaves_empty_yields_the_default(self):
+        shared_engine.theme = theme_data("base")
+        self.assertEqual("fallback", util.themeValue("template_dir", "fallback"))
+
+    def test_before_the_templates_are_set_up_the_default_is_used(self):
+        shared_engine.theme = None
+        self.assertEqual(560, util.themeValue("clear_logo.width", 560))

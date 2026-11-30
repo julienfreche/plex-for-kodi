@@ -130,6 +130,24 @@ class CrossSectionAttributionTest(KodiTestCase):
         hub = self.crossHub("Top Rated", "3")
         self.assertEqual("Top Rated — Movies", self.displayTitle(hub, self.other))
 
+    def test_a_title_that_already_ends_with_its_library_stays_bare(self):
+        # "Recently Added in Movies - Movies" says the same thing twice
+        hub = self.crossHub("Recently Added in Movies", "3")
+        self.assertIsNone(self.displayTitle(hub, HOME, is_home=True))
+        hub = self.crossHub("Recently added in other videos", "7")
+        self.assertIsNone(self.displayTitle(hub, HOME, is_home=True))
+
+    def test_a_title_naming_another_library_is_still_attributed(self):
+        hub = self.crossHub("Recently Added in Movies", "7")
+        self.assertEqual(u"Recently Added in Movies \u2014 Other Videos", self.displayTitle(hub, HOME, is_home=True))
+
+    def test_only_the_in_phrasing_counts_as_naming_the_library(self):
+        self.assertTrue(HomeWindow.hubTitleNamesSection("Recently Added in Movies", "Movies"))
+        # ends with the library's name without naming it
+        self.assertFalse(HomeWindow.hubTitleNamesSection("Recently Released Movies", "Movies"))
+        self.assertFalse(HomeWindow.hubTitleNamesSection("Top in Movies this week", "Movies"))
+        self.assertFalse(HomeWindow.hubTitleNamesSection("Movies", "Movies"))
+
     def test_a_hub_in_its_own_section_stays_bare(self):
         hub = self.crossHub("Recently Released Movies", "3")
         self.assertIsNone(self.displayTitle(hub, self.movies))
