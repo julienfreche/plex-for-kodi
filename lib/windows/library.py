@@ -1481,7 +1481,8 @@ class LibraryWindow(PlaybackBtnMixin, kodigui.MultiWindow, windowutils.UtilMixin
         mli.setProperty('progress', util.getProgressImage(mli.dataSource))
 
     def setTitle(self):
-        self.setProperty('screen.title', self.section.title.upper())
+        # capitalised by the template, where the theme decides
+        self.setProperty('screen.title', self.section.title)
 
         self.updateFilterDisplay()
 
