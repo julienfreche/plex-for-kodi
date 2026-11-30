@@ -207,6 +207,10 @@ TEMPLATE_CONTEXTS = {
                 "zoomPlayButton": False,
             }
         },
+        "cinema": {
+            "INHERIT": "modern",
+            "template_dir": "cinema",
+        },
         "modern-dotted": {
             "INHERIT": "modern",
             "assets": {

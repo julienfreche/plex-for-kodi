@@ -678,6 +678,7 @@ class Settings(object):
                         ('modern-dotted', T(32986, 'Modern (dotted)')),
                         ('modern-colored', T(32989, 'Modern (colored)')),
                         ('classic', T(32987, 'Classic')),
+                        ('cinema', T(35051, 'Cinema')),
                         #('custom', T(32988, 'Custom')),
                     ), theme_relevant=True
                 ).description(
