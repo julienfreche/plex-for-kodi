@@ -198,6 +198,8 @@ TEMPLATE_CONTEXTS = {
                     "poster": None,
                     "square": None,
                     "ar16x9": None,
+                    # the large square cover of the artist and album screens
+                    "cover": None,
                 },
                 # 9-slice texture drawn around the focused hub item
                 "focus_frame": {
@@ -244,6 +246,21 @@ TEMPLATE_CONTEXTS = {
                     "width": None,
                     "height": None,
                 }
+            },
+            # the artist screen's header: cover (519 wide), text column and buttons, relative to the screen's
+            # left margin except for the buttons
+            "artist": {
+                "layout": {
+                    "art_x": 0,
+                    "info_x": 579,
+                    "buttons_x": 594,
+                    "buttons_y": 418,
+                    "buttons_align": "center",
+                },
+                "buttons": {
+                    "width": 174,
+                    "height": 139,
+                },
             },
             "seasons": {
                 # the line showing how far the item has been watched. Python sets its width as a share of the
@@ -506,6 +523,19 @@ TEMPLATE_CONTEXTS = {
                     "buttons_y": 440,
                 },
             },
+            "artist": {
+                "layout": {
+                    "art_x": 1281,
+                    "info_x": 0,
+                    "buttons_x": 22,
+                    "buttons_y": 460,
+                    "buttons_align": "left",
+                },
+                "buttons": {
+                    "width": 152,
+                    "height": 121,
+                },
+            },
             "seasons": {
                 # a thin white bar under the artwork, as wide as the artwork when fully watched
                 "progress": {
@@ -565,6 +595,7 @@ TEMPLATE_CONTEXTS = {
                     "poster": "script.plex/cinema/mask-poster.png",
                     "square": "script.plex/cinema/mask-square.png",
                     "ar16x9": "script.plex/cinema/mask-16x9.png",
+                    "cover": "script.plex/cinema/mask-cover.png",
                 },
                 "focus_frame": {
                     "texture": "script.plex/cinema/focus-frame.png",

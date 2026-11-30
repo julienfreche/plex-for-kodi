@@ -36,7 +36,7 @@
                 <posy>{{ vscale(142) }}</posy>
                 <width>630</width>
                 <height>{{ vscale(630) }}</height>
-                <texture>$INFO[Window.Property(album.thumb)]</texture>
+                <texture{% if theme.hubs.masks.cover %} diffuse="{{ theme.hubs.masks.cover }}"{% endif %}>$INFO[Window.Property(album.thumb)]</texture>
                 <aspectratio>scale</aspectratio>
             </control>
         </control>

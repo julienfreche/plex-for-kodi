@@ -476,6 +476,36 @@ class ThemeColoursTest(RenderedThemesTestCase):
             self.assertNotIn(">script.plex/home/background-fallback.png<", xml, name)
 
 
+class ArtistScreenTest(RenderedThemesTestCase):
+    def test_plain_themes_keep_the_cover_on_the_left(self):
+        for theme in PLAIN_THEMES:
+            data = theme_data(theme)["artist"]
+            self.assertLess(data["layout"]["art_x"], data["layout"]["info_x"], theme)
+            buttons = controls_by_id(self.rendered[theme]["artist"])["300"]
+            self.assertEqual(("594", "center"), (buttons.findtext("posx"), buttons.findtext("align")), theme)
+            self.assertEqual({"width": 174, "height": 139}, dict(data["buttons"]), theme)
+
+    def test_cinemas_buttons_sit_where_the_film_screens_buttons_sit(self):
+        """Same x, same size, and the same height on screen: the two page groups start 20 apart."""
+        film = controls_by_id(self.rendered["cinema"]["pre_play"])
+        artist = controls_by_id(self.rendered["cinema"]["artist"])
+        self.assertEqual(film["300"].findtext("posx"), artist["300"].findtext("posx"))
+        self.assertEqual("left", artist["300"].findtext("align"))
+        film_y = int(film["50"].findtext("posy")) + int(film["300"].findtext("posy"))
+        artist_y = int(artist["50"].findtext("posy")) + int(artist["300"].findtext("posy"))
+        self.assertEqual(film_y, artist_y)
+        self.assertEqual(theme_data("cinema")["pre_play"]["buttons"], theme_data("cinema")["artist"]["buttons"])
+
+    def test_cinemas_cover_is_on_the_right_and_rounded(self):
+        layout = theme_data("cinema")["artist"]["layout"]
+        # the header group starts at the screen's left margin (60) and the cover is 519 wide
+        self.assertEqual(1860, 60 + layout["art_x"] + 519)
+        self.assertIn("script.plex/cinema/mask-cover.png", self.rendered["cinema"]["artist"])
+        self.assertIn("script.plex/cinema/mask-cover.png", self.rendered["cinema"]["album"])
+        for theme in PLAIN_THEMES:
+            self.assertNotIn("mask-cover", self.rendered[theme]["album"], theme)
+
+
 class ThemeKeyNamesTest(KodiTestCase):
     def test_no_theme_key_is_named_like_a_dict_method(self):
         """

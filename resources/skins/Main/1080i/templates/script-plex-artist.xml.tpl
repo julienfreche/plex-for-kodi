@@ -16,19 +16,19 @@
         <control type="grouplist" id="300">
             <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
             <defaultcontrol>301</defaultcontrol>
-            <posx>594</posx>
-            <posy>{{ vscale(418) }}</posy>
+            <posx>{{ theme.artist.layout.buttons_x }}</posx>
+            <posy>{{ vscale(theme.artist.layout.buttons_y) }}</posy>
             <width>600</width>
             <height>{{ vscale(145) }}</height>
             <onup>200</onup>
             <ondown>400</ondown>
             <itemgap>-50</itemgap>
             <orientation>horizontal</orientation>
-            <align>center</align>
+            <align>{{ theme.artist.layout.buttons_align }}</align>
             <scrolltime tween="quadratic" easing="out">200</scrolltime>
             <usecontrolcoords>true</usecontrolcoords>
 
-            {% with attr = {"width": 174, "height": 139} & template = "includes/themed_button.xml.tpl" & hitrect = {"w": 94, "h": 59} %}
+            {% with attr = theme.artist.buttons & template = "includes/themed_button.xml.tpl" & hitrect = {"w": 94, "h": 59} %}
                 {% include template with name="info" & id=301 %}
                 {% include template with name="play" & id=302 %}
                 {% include template with name="shuffle" & id=303 %}
@@ -44,15 +44,15 @@
         <width>1920</width>
         <height>{{ vscale(200) }}</height>
         <control type="image">
-            <posx>0</posx>
+            <posx>{{ theme.artist.layout.art_x }}</posx>
             <posy>0</posy>
             <width>519</width>
             <height>{{ vscale(519) }}</height>
-            <texture background="true" fallback="script.plex/thumb_fallbacks/music.png"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
+            <texture background="true" fallback="script.plex/thumb_fallbacks/music.png"{% if theme.hubs.masks.cover %} diffuse="{{ theme.hubs.masks.cover }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
             <aspectratio>scale</aspectratio>
         </control>
         <control type="label">
-            <posx>579</posx>
+            <posx>{{ theme.artist.layout.info_x }}</posx>
             <posy>5</posy>
             <width>1190</width>
             <height>{{ vscale(40) }}</height>
@@ -63,7 +63,7 @@
             <label>$INFO[Window.Property(artist.title)]</label>
         </control>
         <control type="label">
-            <posx>579</posx>
+            <posx>{{ theme.artist.layout.info_x }}</posx>
             <posy>{{ vscale(55) }}</posy>
             <width>1190</width>
             <height>{{ vscale(40) }}</height>
@@ -74,7 +74,7 @@
             <label>$INFO[Window.Property(artist.genre)]</label>
         </control>
         <control type="textbox">
-            <posx>579</posx>
+            <posx>{{ theme.artist.layout.info_x }}</posx>
             <posy>{{ vscale(158) }}</posy>
             <width>1221</width>
             <height>{{ vscale(250) }}</height>
