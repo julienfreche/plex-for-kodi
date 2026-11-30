@@ -15,6 +15,7 @@
         <effect type="slide" end="0,{{ vscale(-555) }}" time="200" tween="sine" easing="inout"/>
     </animation>
     {% endfor %}
+    {% block hub_list_animations %}{% endblock hub_list_animations %}
 
     <defaultcontrol>101</defaultcontrol>
     <posx>0</posx>
@@ -28,6 +29,7 @@
     <usecontrolcoords>true</usecontrolcoords>
     <scrolltime tween="quadratic" easing="out">200</scrolltime>
     <control type="group" id="100">
+        {% block section_group_animations %}{% endblock section_group_animations %}
         <width>2130</width>
         <height>{{ vscale(200) }}</height>
         <control type="fixedlist" id="101">
@@ -268,6 +270,7 @@
     {% with group_id = i + 500 & hub_id = i + 400 %}
     <control type="group" id="{{ group_id }}">
         <visible>Integer.IsGreater(Container({{ hub_id }}).NumItems,0) + String.IsEmpty(Window.Property(drawing))</visible>
+        {% block hub_group_animations %}{% endblock hub_group_animations %}
         <defaultcontrol>{{ hub_id }}</defaultcontrol>
         <width>1920</width>
         <height>{{ vscale(535) }}</height>
