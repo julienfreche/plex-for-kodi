@@ -126,6 +126,7 @@
         <colordiffuse>E6000000</colordiffuse>
     </control>
     <control type="label">
+        <visible>String.IsEmpty(Window.Property(focused.logo))</visible>
         <posx>60</posx>
         <posy>{{ vscale(150) }}</posy>
         <width>1100</width>
@@ -135,6 +136,16 @@
         <aligny>center</aligny>
         <textcolor>FFFFFFFF</textcolor>
         <label>$INFO[Window.Property(focused.title)]</label>
+    </control>
+    <control type="image">
+        <visible>!String.IsEmpty(Window.Property(focused.logo))</visible>
+        <posx>60</posx>
+        <posy>{{ vscale(112) }}</posy>
+        <width>600</width>
+        <height>{{ vscale(118) }}</height>
+        <aspectratio align="left" aligny="bottom">keep</aspectratio>
+        <fadetime>150</fadetime>
+        <texture background="true">$INFO[Window.Property(focused.logo)]</texture>
     </control>
     <control type="label">
         <posx>60</posx>
