@@ -312,6 +312,40 @@ class CinemaThemeTest(RenderedThemesTestCase):
                 self.assertIn(texture, rendered[name], "{0}/{1}".format(theme, name))
 
 
+class DetailProgressLineTest(RenderedThemesTestCase):
+    """Control 250: Python sets its width to the watched share of the screen's width."""
+
+    def line(self, theme, window):
+        root = ET.fromstring(self.rendered[theme][window])
+        parents = {child: parent for parent in root.iter() for child in parent}
+        control = next(el for el in root.iter("control") if el.get("id") == "250")
+        return control, parents[control]
+
+    def test_plain_themes_keep_the_full_width_line(self):
+        for theme in PLAIN_THEMES:
+            for window in ("pre_play", "seasons", "episodes"):
+                control, parent = self.line(theme, window)
+                self.assertEqual(("-1", "FFCC7B19"), (control.findtext("posx"), control.findtext("colordiffuse")))
+                # no scaling group around it
+                self.assertFalse([a for a in parent.findall("animation") if 'condition="true"' in ET.tostring(a).decode()],
+                                 "{0}/{1}".format(theme, window))
+
+    def test_cinema_scales_it_to_the_artworks_width(self):
+        for window, art_width in (("pre_play", 347), ("seasons", 347), ("episodes", 656)):
+            data = theme_data("cinema")[window]
+            control, parent = self.line("cinema", window)
+            # starts at the artwork's left edge...
+            self.assertEqual(str(data["layout"]["art_x"]), control.findtext("posx"), window)
+            # ...and a fully watched item (width = the screen's 1920) ends at its right edge
+            zoom = parent.find("animation")
+            self.assertEqual("zoom", zoom.get("effect"), window)
+            self.assertEqual(zoom.get("start"), zoom.get("end"))
+            scale = float(zoom.get("start").split(",")[0])
+            self.assertAlmostEqual(art_width, 1920 * scale / 100.0, delta=1.0, msg=window)
+            # scaled from its own left edge, so it doesn't move
+            self.assertEqual(control.findtext("posx"), zoom.get("center").split(",")[0], window)
+
+
 class ThemeKeyNamesTest(KodiTestCase):
     def test_no_theme_key_is_named_like_a_dict_method(self):
         """

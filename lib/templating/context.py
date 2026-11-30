@@ -126,6 +126,15 @@ TEMPLATE_CONTEXTS = {
                 }
             },
             "episodes": {
+                # the line showing how far the item has been watched. Python sets its width as a share of the
+                # screen's width; scale (a percentage) shrinks that to the width the theme wants
+                "progress": {
+                    "x": -1,
+                    "y": 557,
+                    "height": 8,
+                    "color": "FFCC7B19",
+                    "scale": None,
+                },
                 # horizontal positions of the header's columns: the episode's artwork (656 wide, art_right is
                 # its right edge), the text column next to it, and what is pinned to their corners
                 "layout": {
@@ -157,6 +166,15 @@ TEMPLATE_CONTEXTS = {
                 }
             },
             "seasons": {
+                # the line showing how far the item has been watched. Python sets its width as a share of the
+                # screen's width; scale (a percentage) shrinks that to the width the theme wants
+                "progress": {
+                    "x": -1,
+                    "y": 557,
+                    "height": 8,
+                    "color": "FFCC7B19",
+                    "scale": None,
+                },
                 # see pre_play.layout
                 "layout": {
                     "art_x": 60,
@@ -175,6 +193,15 @@ TEMPLATE_CONTEXTS = {
                 }
             },
             "pre_play": {
+                # the line showing how far the item has been watched. Python sets its width as a share of the
+                # screen's width; scale (a percentage) shrinks that to the width the theme wants
+                "progress": {
+                    "x": -1,
+                    "y": 557,
+                    "height": 8,
+                    "color": "FFCC7B19",
+                    "scale": None,
+                },
                 # horizontal positions of the header's columns: the poster (347 wide, art_right is its right
                 # edge), the text column next to it, and what is pinned to their corners
                 "layout": {
@@ -316,6 +343,14 @@ TEMPLATE_CONTEXTS = {
             },
             # text on the left, artwork on the right, and the buttons in the same place on every detail screen
             "pre_play": {
+                # a thin white bar under the artwork, as wide as the artwork when fully watched
+                "progress": {
+                    "x": 1513,
+                    "y": 530,
+                    "height": 6,
+                    "color": "FFFFFFFF",
+                    "scale": 18.07,
+                },
                 "layout": {
                     "art_x": 1513,
                     "art_right": 1860,
@@ -327,6 +362,14 @@ TEMPLATE_CONTEXTS = {
                 },
             },
             "seasons": {
+                # a thin white bar under the artwork, as wide as the artwork when fully watched
+                "progress": {
+                    "x": 1513,
+                    "y": 530,
+                    "height": 6,
+                    "color": "FFFFFFFF",
+                    "scale": 18.07,
+                },
                 "layout": {
                     "art_x": 1513,
                     "art_right": 1860,
@@ -337,6 +380,14 @@ TEMPLATE_CONTEXTS = {
                 },
             },
             "episodes": {
+                # a thin white bar under the artwork, as wide as the artwork when fully watched
+                "progress": {
+                    "x": 1204,
+                    "y": 381,
+                    "height": 6,
+                    "color": "FFFFFFFF",
+                    "scale": 34.17,
+                },
                 "layout": {
                     "art_x": 1204,
                     "art_right": 1860,

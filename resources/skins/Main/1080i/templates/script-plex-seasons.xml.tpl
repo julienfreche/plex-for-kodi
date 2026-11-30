@@ -283,15 +283,22 @@
             <textcolor>FFFFFFFF</textcolor>
             <label>$INFO[Window.Property(summary)]</label>
         </control>
+        {% with bar = theme.seasons.progress %}
+        {% if bar.scale %}
+        <control type="group">
+            <animation effect="zoom" start="{{ bar.scale }},100" end="{{ bar.scale }},100" center="{{ bar.x }},0" time="0" condition="true">Conditional</animation>
+        {% endif %}
         <control type="image" id="250">
-            <animation effect="zoom" start="0,100" end="100,100" time="1000" center="-1,561" reversible="false" tween="circle" easing="out">WindowOpen</animation>
-            <posx>-1</posx>
-            <posy>{{ vscale(557) }}</posy>
+            <animation effect="zoom" start="0,100" end="100,100" time="1000" center="{{ bar.x }},561" reversible="false" tween="circle" easing="out">WindowOpen</animation>
+            <posx>{{ bar.x }}</posx>
+            <posy>{{ vscale(bar.y) }}</posy>
             <width>1</width>
-            <height>{{ vscale(8) }}</height>
+            <height>{{ vscale(bar.height) }}</height>
             <texture>script.plex/white-square.png</texture>
-            <colordiffuse>FFCC7B19</colordiffuse>
+            <colordiffuse>{{ bar.color }}</colordiffuse>
         </control>
+        {% if bar.scale %}</control>{% endif %}
+        {% endwith %}
     </control>
 
     <control type="grouplist" id="60">
