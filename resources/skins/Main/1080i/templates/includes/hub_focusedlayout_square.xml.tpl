@@ -111,7 +111,7 @@
                 <posy>0</posy>
                 <width>254</width>
                 <height>{{ vscale(254) }}</height>
-                <texture border="10">script.plex/home/selected.png</texture>
+                <texture border="{{ theme.hubs.focus_frame.border }}">{{ theme.hubs.focus_frame.texture }}</texture>
             </control>
         </control>
     </control>

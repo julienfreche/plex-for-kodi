@@ -83,6 +83,11 @@ TEMPLATE_CONTEXTS = {
                     "poster": None,
                     "square": None,
                     "ar16x9": None,
+                },
+                # 9-slice texture drawn around the focused hub item
+                "focus_frame": {
+                    "texture": "script.plex/home/selected.png",
+                    "border": 10,
                 }
             },
             "episodes": {
@@ -223,6 +228,10 @@ TEMPLATE_CONTEXTS = {
                     "poster": "script.plex/cinema/mask-poster.png",
                     "square": "script.plex/cinema/mask-square.png",
                     "ar16x9": "script.plex/cinema/mask-16x9.png",
+                },
+                "focus_frame": {
+                    "texture": "script.plex/cinema/focus-frame.png",
+                    "border": 24,
                 }
             },
         },
