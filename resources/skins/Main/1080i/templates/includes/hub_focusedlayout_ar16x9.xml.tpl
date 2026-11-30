@@ -60,27 +60,7 @@
                     <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                     <aspectratio>scale</aspectratio>
                 </control>
-                <control type="group">
-                    <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
-                    <posx>0</posx>
-                    <posy>{{ vscale(289) }}</posy>
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>532</width>
-                        <height>{{ vscale(10) }}</height>
-                        <texture>script.plex/white-square.png</texture>
-                        <colordiffuse>C0000000</colordiffuse>
-                    </control>
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>1</posy>
-                        <width>532</width>
-                        <height>{{ vscale(8) }}</height>
-                        <texture>$INFO[ListItem.Property(progress)]</texture>
-                        <colordiffuse>FFCC7B19</colordiffuse>
-                    </control>
-                </control>
+                {% include "includes/hub_progress.xml.tpl" with w=532 & y=289 %}
                 <control type="label">
                     <scroll>Control.HasFocus({{ hub_id }})</scroll>
                     <posx>0</posx>
