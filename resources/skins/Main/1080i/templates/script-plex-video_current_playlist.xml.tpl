@@ -99,7 +99,7 @@
                             <posy>{{ vscale(11) }}</posy>
                             <width>132</width>
                             <height>{{ vscale(74) }}</height>
-                            <texture>$INFO[ListItem.Thumb]</texture>
+                            <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio>scale</aspectratio>
                         </control>
                         <control type="group">
@@ -250,7 +250,7 @@
                                 <posy>{{ vscale(11) }}</posy>
                                 <width>132</width>
                                 <height>{{ vscale(74) }}</height>
-                                <texture>$INFO[ListItem.Thumb]</texture>
+                                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             {% include "includes/watched_indicator.xml.tpl" with xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & scale="tiny" %}
@@ -370,7 +370,7 @@
                                 <posy>0</posy>
                                 <width>100</width>
                                 <height>{{ vscale(100) }}</height>
-                                <texture>$INFO[ListItem.Thumb]</texture>
+                                <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             <control type="group">
@@ -409,7 +409,7 @@
                                 <posy>0</posy>
                                 <width>178</width>
                                 <height>{{ vscale(100) }}</height>
-                                <texture>$INFO[ListItem.Thumb]</texture>
+                                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             <control type="group">

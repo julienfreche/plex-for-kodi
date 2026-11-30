@@ -96,7 +96,7 @@
                             <posy>0</posy>
                             <width>238</width>
                             <height>{{ vscale(238) }}</height>
-                            <texture>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                            <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                             <aspectratio>scale</aspectratio>
                         </control>
                         <control type="image">
@@ -104,7 +104,7 @@
                             <posy>0</posy>
                             <width>238</width>
                             <height>{{ vscale(238) }}</height>
-                            <texture background="true">$INFO[ListItem.Thumb]</texture>
+                            <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio>scale</aspectratio>
                         </control>
                         <control type="label">
@@ -157,7 +157,7 @@
                                 <posy>0</posy>
                                 <width>238</width>
                                 <height>{{ vscale(238) }}</height>
-                                <texture>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                                <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             <control type="image">
@@ -165,7 +165,7 @@
                                 <posy>0</posy>
                                 <width>238</width>
                                 <height>{{ vscale(238) }}</height>
-                                <texture background="true">$INFO[ListItem.Thumb]</texture>
+                                <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             <control type="label">
@@ -195,7 +195,7 @@
                             <posy>{{ vscale(16) }}</posy>
                             <width>248</width>
                             <height>{{ vscale(248) }}</height>
-                            <texture border="10">script.plex/home/selected.png</texture>
+                            <texture border="{{ theme.hubs.focus_frame.border }}">{{ theme.hubs.focus_frame.texture }}</texture>
                         </control>
                     </control>
                 </control>
@@ -253,7 +253,7 @@
                             <posy>0</posy>
                             <width>537</width>
                             <height>{{ vscale(303) }}</height>
-                            <texture>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                            <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                             <aspectratio>scale</aspectratio>
                         </control>
                         <control type="image">
@@ -261,7 +261,7 @@
                             <posy>0</posy>
                             <width>537</width>
                             <height>{{ vscale(303) }}</height>
-                            <texture background="true">$INFO[ListItem.Thumb]</texture>
+                            <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio>scale</aspectratio>
                         </control>
                         <control type="label">
@@ -314,7 +314,7 @@
                                 <posy>0</posy>
                                 <width>537</width>
                                 <height>{{ vscale(303) }}</height>
-                                <texture>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             <control type="image">
@@ -322,7 +322,7 @@
                                 <posy>0</posy>
                                 <width>537</width>
                                 <height>{{ vscale(303) }}</height>
-                                <texture background="true">$INFO[ListItem.Thumb]</texture>
+                                <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio>scale</aspectratio>
                             </control>
                             <control type="label">
@@ -352,7 +352,7 @@
                             <posy>{{ vscale(20.5) }}</posy>
                             <width>547</width>
                             <height>{{ vscale(313) }}</height>
-                            <texture border="10">script.plex/home/selected.png</texture>
+                            <texture border="{{ theme.hubs.focus_frame.border }}">{{ theme.hubs.focus_frame.texture }}</texture>
                         </control>
                     </control>
                 </control>

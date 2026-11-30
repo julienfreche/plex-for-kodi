@@ -12,7 +12,7 @@
 		<texture background="true"></texture>
 		<aspectratio>keep</aspectratio>
 		<fadetime>1000</fadetime>
-		<texture>$INFO[Window.Property(thumb)]</texture>
+		<texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
 	</control>
 	<control type="group" id="100">
 		<posx>20</posx>

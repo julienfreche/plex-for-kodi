@@ -61,7 +61,7 @@
                 <posy>0</posy>
                 <width>519</width>
                 <height>{{ vscale(769) }}</height>
-                <texture>$INFO[Window.Property(thumb)]</texture>
+                <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
                 <aspectratio aligny="top">scale</aspectratio>
             </control>
         </control>
@@ -80,7 +80,7 @@
                 <posy>0</posy>
                 <width>519</width>
                 <height>{{ vscale(519) }}</height>
-                <texture>$INFO[Window.Property(thumb)]</texture>
+                <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
                 <aspectratio aligny="top">scale</aspectratio>
             </control>
         </control>
@@ -99,7 +99,7 @@
                 <posy>0</posy>
                 <width>519</width>
                 <height>{{ vscale(292) }}</height>
-                <texture>$INFO[Window.Property(thumb)]</texture>
+                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
                 <aspectratio aligny="top">scale</aspectratio>
             </control>
         </control>

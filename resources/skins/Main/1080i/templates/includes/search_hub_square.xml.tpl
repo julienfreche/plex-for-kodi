@@ -10,7 +10,7 @@
                 <posy>0</posy>
                 <width>270</width>
                 <height>{{ vscale(270) }}</height>
-                <texture>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                 <aspectratio>scale</aspectratio>
             </control>
             <control type="image">
@@ -18,7 +18,7 @@
                 <posy>0</posy>
                 <width>270</width>
                 <height>{{ vscale(270) }}</height>
-                <texture background="true">$INFO[ListItem.Thumb]</texture>
+                <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                 <aspectratio>scale</aspectratio>
             </control>
             <control type="label">
@@ -62,7 +62,7 @@
                     <posy>0</posy>
                     <width>270</width>
                     <height>{{ vscale(270) }}</height>
-                    <texture>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                    <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                     <aspectratio>scale</aspectratio>
                 </control>
                 <control type="image">
@@ -70,7 +70,7 @@
                     <posy>0</posy>
                     <width>270</width>
                     <height>{{ vscale(270) }}</height>
-                    <texture background="true">$INFO[ListItem.Thumb]</texture>
+                    <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                     <aspectratio>scale</aspectratio>
                 </control>
                 <control type="label">
@@ -92,7 +92,7 @@
                 <posy>0</posy>
                 <width>280</width>
                 <height>{{ vscale(280) }}</height>
-                <texture border="10">script.plex/home/selected.png</texture>
+                <texture border="{{ theme.hubs.focus_frame.border }}">{{ theme.hubs.focus_frame.texture }}</texture>
             </control>
         </control>
     </control>

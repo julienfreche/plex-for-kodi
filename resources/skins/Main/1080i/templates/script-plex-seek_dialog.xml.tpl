@@ -956,7 +956,7 @@
                         <posy>0</posy>
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
-                        <texture>$INFO[ListItem.Thumb]</texture>
+                        <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
                         <colordiffuse>DDAAAAAA</colordiffuse>
                         <visible>!Control.HasFocus(501)</visible>
@@ -976,7 +976,7 @@
                         <posy>0</posy>
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
-                        <texture>$INFO[ListItem.Thumb]</texture>
+                        <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
                         <colordiffuse>FFAAAAAA</colordiffuse>
                         <visible>Control.HasFocus(501)</visible>
@@ -1027,7 +1027,7 @@
                         <posy>0</posy>
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
-                        <texture>$INFO[ListItem.Thumb]</texture>
+                        <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
                         <colordiffuse>FF666666</colordiffuse>
                         <visible>!Control.HasFocus(501)</visible>
@@ -1047,7 +1047,7 @@
                         <posy>0</posy>
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
-                        <texture>$INFO[ListItem.Thumb]</texture>
+                        <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
 <!--                                <colordiffuse>FFFFFFFF</colordiffuse>-->
                         <visible>Control.HasFocus(501)</visible>

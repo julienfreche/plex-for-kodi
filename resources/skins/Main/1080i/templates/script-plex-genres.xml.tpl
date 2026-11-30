@@ -30,7 +30,7 @@
                     <posy>0</posy>
                     <width>450</width>
                     <height>{{ vscale(253) }}</height>
-                    <texture background="true">$INFO[ListItem.Thumb]</texture>
+                    <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                     <aspectratio>scale</aspectratio>
                 </control>
                 <!-- Dark overlay to make label readable -->
@@ -72,7 +72,7 @@
                         <posy>0</posy>
                         <width>450</width>
                         <height>{{ vscale(253) }}</height>
-                        <texture background="true">$INFO[ListItem.Thumb]</texture>
+                        <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
                     </control>
                     <!-- Dark overlay -->
@@ -106,7 +106,7 @@
                             <posy>0</posy>
                             <width>460</width>
                             <height>{{ vscale(263) }}</height>
-                            <texture border="10">script.plex/home/selected.png</texture>
+                            <texture border="{{ theme.hubs.focus_frame.border }}">{{ theme.hubs.focus_frame.texture }}</texture>
                         </control>
                     </control>
                 </control>

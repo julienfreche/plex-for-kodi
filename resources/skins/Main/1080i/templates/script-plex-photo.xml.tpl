@@ -355,7 +355,7 @@
                         <posy>0</posy>
                         <width>123</width>
                         <height>{{ vscale(123) }}</height>
-                        <texture fallback="script.plex/thumb_fallbacks/broken-photo-thumb.png" background="true">$INFO[ListItem.Thumb]</texture>
+                        <texture fallback="script.plex/thumb_fallbacks/broken-photo-thumb.png" background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
                     </control>
                 </control>
@@ -382,7 +382,7 @@
                         <posy>0</posy>
                         <width>123</width>
                         <height>{{ vscale(123) }}</height>
-                        <texture fallback="script.plex/thumb_fallbacks/broken-photo-thumb.png" background="true">$INFO[ListItem.Thumb]</texture>
+                        <texture fallback="script.plex/thumb_fallbacks/broken-photo-thumb.png" background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                         <aspectratio>scale</aspectratio>
                     </control>
                 </control>
@@ -394,7 +394,7 @@
         <posy>1080</posy>
         <width>135</width>
         <height>{{ vscale(135) }}</height>
-        <texture border="10">script.plex/home/selected.png</texture>
+        <texture border="{{ theme.hubs.focus_frame.border }}">{{ theme.hubs.focus_frame.texture }}</texture>
     </control>
 
 </control>
