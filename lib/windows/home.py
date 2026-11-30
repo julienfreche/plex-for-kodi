@@ -3654,7 +3654,13 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             meta.append(u'{0}'.format(ds.year))
         duration = ds.get('duration')
         if duration and duration.asInt():
-            meta.append(util.durationToShortText(duration.asInt(), shortHourMins=True))
+            offset = ds.get('viewOffset')
+            left = duration.asInt() - (offset.asInt() if offset else 0)
+            if 0 < left < duration.asInt():
+                # in progress: what is left to watch says more than the full length
+                meta.append(T(33615, '{time} left').format(time=util.durationToShortText(left, shortHourMins=True)))
+            else:
+                meta.append(util.durationToShortText(duration.asInt(), shortHourMins=True))
         if ds.get('contentRating'):
             meta.append(u'{0}'.format(ds.contentRating))
 
