@@ -42,6 +42,10 @@ class SearchDialog(kodigui.BaseDialog, windowutils.UtilMixin):
         905: 'photo'
     }
 
+    # optional row of buttons, one per section of the home screen, for themes that show them on this screen
+    SECTION_BAR_FIRST_ID = 3901
+    SECTION_BAR_MAX = 12
+
     EDIT_CONTROL_ID = 650
     BUTTON_A_ID = 1001
     SEARCH_HUB_COUNT = 12  # must match core.search_hub_count in lib/templating/context.py
@@ -100,7 +104,35 @@ class SearchDialog(kodigui.BaseDialog, windowutils.UtilMixin):
         else:
             self.setFocusId(self.BUTTON_A_ID)
         self.setProperty('search.section', 'all')
+        self.setupSectionBar()
         self.showSearchHistory()
+
+    def setupSectionBar(self):
+        """
+        Publishes what a theme needs to show where the search is running and to offer the home screen's sections
+        from here: search.scope ("Searching <server>") and section.bar.<n>, the sections' titles in the order
+        and selection of the home screen. Clicking the n-th button goes home to that section.
+        """
+        server = plexapp.SERVERMANAGER.selectedServer
+        self.setProperty('search.scope', T(35052, 'Searching {}').format(server.name) if server else '')
+
+        self.barSections = []
+        home = windowutils.HOME
+        for mli in (getattr(home, 'sectionList', None) or []):
+            if mli.dataSource is not None and mli.getProperty('item'):
+                self.barSections.append((mli.label, mli.dataSource))
+
+        for i in range(self.SECTION_BAR_MAX):
+            self.setProperty('section.bar.{0}'.format(i), self.barSections[i][0] if i < len(self.barSections) else '')
+
+    def sectionBarClicked(self, controlID):
+        idx = controlID - self.SECTION_BAR_FIRST_ID
+        if idx >= len(self.barSections):
+            return
+
+        section = self.barSections[idx][1]
+        self.isActive = False
+        self.goHome(section=getattr(section, 'key', None))
 
     def onReInit(self):
         # Re-displayed (e.g. returning from an opened result): re-evaluate the view.
@@ -143,6 +175,8 @@ class SearchDialog(kodigui.BaseDialog, windowutils.UtilMixin):
             self.letterClicked(controlID)
         elif controlID in self.SECTION_BUTTONS:
             self.sectionClicked(controlID)
+        elif self.SECTION_BAR_FIRST_ID <= controlID < self.SECTION_BAR_FIRST_ID + self.SECTION_BAR_MAX:
+            self.sectionBarClicked(controlID)
         elif controlID == 951:
             self.deleteClicked()
         elif controlID == 952:

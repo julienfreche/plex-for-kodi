@@ -526,6 +526,31 @@ class SearchKeyboardTest(RenderedThemesTestCase):
         tiles = theme_data("cinema")["search"]["key_tiles"]
         self.assertLess(tiles["border"] * 2, 60)
 
+    def test_only_cinema_shows_the_section_bar_and_the_server_line(self):
+        for theme in PLAIN_THEMES:
+            search = self.rendered[theme]["search"]
+            self.assertNotIn('id="3900"', search, theme)
+            self.assertNotIn("search.scope", search, theme)
+            self.assertNotIn("<onright>3900</onright>", search, theme)
+        controls = controls_by_id(self.rendered["cinema"]["search"])
+        self.assertIn("search.scope", self.rendered["cinema"]["search"])
+        # one button per slot the dialog fills, with the ids it listens to
+        from lib.windows.search import SearchDialog
+        for i in range(SearchDialog.SECTION_BAR_MAX):
+            button = controls[str(SearchDialog.SECTION_BAR_FIRST_ID + i)]
+            self.assertEqual("$INFO[Window.Property(section.bar.{0})]".format(i), button.findtext("label"))
+        self.assertNotIn(str(SearchDialog.SECTION_BAR_FIRST_ID + SearchDialog.SECTION_BAR_MAX), controls)
+        # reachable from the search button, and leading back down to the keyboard side
+        self.assertEqual("3900", controls["999"].findtext("onright"))
+        self.assertEqual(("999", "900"), (controls["3900"].findtext("onleft"), controls["3900"].findtext("ondown")))
+
+    def test_cinemas_search_stacks_bar_heading_server_line_and_results(self):
+        data = theme_data("cinema")["search"]
+        bar_bottom = data["section_bar"]["y"] + 64
+        self.assertLessEqual(bar_bottom, data["entry"]["y"])
+        self.assertLessEqual(data["entry"]["y"] + data["entry"]["height"], data["scope_line"]["y"] + 8)
+        self.assertLessEqual(data["scope_line"]["y"] + 34, data["results_y"])
+
     def test_plain_themes_keep_the_field_above_the_keyboard(self):
         for theme in PLAIN_THEMES:
             controls = controls_by_id(self.rendered[theme]["search"])

@@ -3364,3 +3364,7 @@ msgstr ""
 msgctxt "#35051"
 msgid "Cinema"
 msgstr ""
+
+msgctxt "#35052"
+msgid "Searching {}"
+msgstr ""

@@ -169,6 +169,20 @@ TEMPLATE_CONTEXTS = {
                 "results_y": 20,
                 # show the number of results after each row's heading
                 "row_counts": False,
+                # a row of buttons for the home screen's sections, off by default
+                "section_bar": {
+                    "show": False,
+                    "x": 60,
+                    "y": 40,
+                    "width": 1800,
+                    "texture": "script.plex/white-square-rounded.png",
+                },
+                # a line saying which server is being searched, off by default
+                "scope_line": {
+                    "show": False,
+                    "x": 90,
+                    "y": 340,
+                },
             },
 
             # specific interface config
@@ -432,15 +446,24 @@ TEMPLATE_CONTEXTS = {
                 },
                 "entry": {
                     "x": 624,
-                    "y": 44,
+                    "y": 116,
                     "width": 1200,
                     "height": 96,
                     "text_width": 1140,
                     "font": "font52_title",
                     "color": "00FFFFFF",
                 },
-                "results_y": 150,
+                "results_y": 252,
                 "row_counts": True,
+                "section_bar": {
+                    "show": True,
+                    "texture": "script.plex/cinema/pill.png",
+                },
+                "scope_line": {
+                    "show": True,
+                    "x": 654,
+                    "y": 208,
+                },
             },
             "labels": {
                 "caps": {

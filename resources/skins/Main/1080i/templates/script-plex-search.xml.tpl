@@ -62,6 +62,7 @@
     <width>40</width>
     <height>{{ vscale(40) }}</height>
     <ondown>900</ondown>
+    {% if theme.search.section_bar.show %}<onright>3900</onright>{% endif %}
     <font>font12</font>
     <focusedcolor>FF000000</focusedcolor>
     <texturefocus colordiffuse="{{ theme.colors.focus }}">script.plex/buttons/search-focus.png</texturefocus>
@@ -1793,6 +1794,50 @@
         </control>
     </control>
 </control>
+
+{% if theme.search.section_bar.show %}
+{# the home screen's sections, as on the home screen; choosing one leaves the search for that section #}
+<control type="grouplist" id="3900">
+    <posx>{{ theme.search.section_bar.x }}</posx>
+    <posy>{{ vscale(theme.search.section_bar.y) }}</posy>
+    <width>{{ theme.search.section_bar.width }}</width>
+    <height>{{ vscale(64) }}</height>
+    <orientation>horizontal</orientation>
+    <align>center</align>
+    <itemgap>8</itemgap>
+    <onleft>999</onleft>
+    <ondown>900</ondown>
+    {% for i in range(12) %}
+    <control type="button" id="{{ i + 3901 }}">
+        <visible>!String.IsEmpty(Window.Property(section.bar.{{ i }}))</visible>
+        <width min="96" max="420">auto</width>
+        <height>{{ vscale(64) }}</height>
+        <font>font12</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>30</textoffsetx>
+        <textcolor>B3FFFFFF</textcolor>
+        <focusedcolor>FF1F1F1F</focusedcolor>
+        <texturefocus border="31" colordiffuse="{{ theme.colors.focus }}">{{ theme.search.section_bar.texture }}</texturefocus>
+        <texturenofocus>-</texturenofocus>
+        <label>$INFO[Window.Property(section.bar.{{ i }})]</label>
+    </control>
+    {% endfor %}
+</control>
+{% endif %}
+{% if theme.search.scope_line.show %}
+<control type="label">
+    <posx>{{ theme.search.scope_line.x }}</posx>
+    <posy>{{ vscale(theme.search.scope_line.y) }}</posy>
+    <width>1200</width>
+    <height>{{ vscale(34) }}</height>
+    <font>font12</font>
+    <align>left</align>
+    <aligny>center</aligny>
+    <textcolor>99FFFFFF</textcolor>
+    <label>$INFO[Window.Property(search.scope)]</label>
+</control>
+{% endif %}
 
 <control type="grouplist" id="3000">
     <!-- First search hub: slide once focus passes it -->
