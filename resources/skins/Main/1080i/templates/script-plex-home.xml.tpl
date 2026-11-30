@@ -165,7 +165,7 @@
                                     <width>238</width>
                                     <height>{{ vscale(117) }}</height>
                                     <texture border="10">script.plex/white-square-rounded.png</texture>
-                                    <colordiffuse>FFE5A00D</colordiffuse>
+                                    <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                                 </control>
                                 <control type="image">
                                     <visible>!String.IsEmpty(ListItem.Property(moving))</visible>
@@ -195,7 +195,7 @@
                                 <width>238</width>
                                 <height>{{ vscale(117) }}</height>
                                 <texture border="10">script.plex/white-square-rounded.png</texture>
-                                <colordiffuse>FFCC7B19</colordiffuse>
+                                <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                             <control type="image">
                                 <posx>84</posx>
@@ -365,7 +365,7 @@
             <ondown>50</ondown>
             <font>font12</font>
             <focusedcolor>FF000000</focusedcolor>
-            <texturefocus colordiffuse="FFE5A00D">script.plex/buttons/search-focus.png</texturefocus>
+            <texturefocus colordiffuse="{{ theme.colors.focus }}">script.plex/buttons/search-focus.png</texturefocus>
             <texturenofocus colordiffuse="99FFFFFF">script.plex/buttons/search.png</texturenofocus>
             <label> </label>
         </control>
@@ -398,7 +398,7 @@
             <focusedcolor>FF000000</focusedcolor>
             <align>right</align>
             <aligny>center</aligny>
-            <texturefocus colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texturefocus>
+            <texturefocus colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texturefocus>
             <texturenofocus>-</texturenofocus>
             <textoffsetx>100</textoffsetx>
             <textoffsety>0</textoffsety>
@@ -471,7 +471,7 @@
             <height>{{ vscale(1) }}</height>
             <texturebg colordiffuse="9AFFFFFF">script.plex/white-square-1px.png</texturebg>
             <lefttexture>-</lefttexture>
-            <midtexture colordiffuse="FFCC7B19">script.plex/white-square-1px.png</midtexture>
+            <midtexture colordiffuse="{{ theme.colors.selected }}">script.plex/white-square-1px.png</midtexture>
             <righttexture>-</righttexture>
             <overlaytexture>-</overlaytexture>
             <info>Player.Progress</info>
@@ -521,7 +521,7 @@
                 <disabledcolor>FFFFFFFF</disabledcolor>
                 <align>right</align>
                 <aligny>center</aligny>
-                <texturefocus colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texturefocus>
+                <texturefocus colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texturefocus>
                 <texturenofocus>-</texturenofocus>
                 <textoffsetx>100</textoffsetx>
                 <textoffsety>0</textoffsety>
@@ -759,7 +759,7 @@
                                 <posy>0</posy>
                                 <width>500</width>
                                 <height>{{ vscale(100) }}</height>
-                                <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-top-rounded.png</texture>
+                                <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-top-rounded.png</texture>
                             </control>
                             <control type="image">
                                 <visible>String.IsEmpty(ListItem.Property(first)) + String.IsEmpty(ListItem.Property(last)) + String.IsEmpty(ListItem.Property(only))</visible>
@@ -767,7 +767,7 @@
                                 <posy>0</posy>
                                 <width>500</width>
                                 <height>{{ vscale(100) }}</height>
-                                <texture colordiffuse="FFE5A00D">script.plex/white-square.png</texture>
+                                <texture colordiffuse="{{ theme.colors.focus }}">script.plex/white-square.png</texture>
                             </control>
                             <control type="image">
                                 <visible>!String.IsEmpty(ListItem.Property(last))</visible>
@@ -775,7 +775,7 @@
                                 <posy>0</posy>
                                 <width>500</width>
                                 <height>{{ vscale(100) }}</height>
-                                <texture flipy="true" colordiffuse="FFE5A00D" border="10">script.plex/white-square-top-rounded.png</texture>
+                                <texture flipy="true" colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-top-rounded.png</texture>
                             </control>
                             <control type="image">
                                 <visible>!String.IsEmpty(ListItem.Property(only))</visible>
@@ -783,7 +783,7 @@
                                 <posy>0</posy>
                                 <width>500</width>
                                 <height>{{ vscale(100) }}</height>
-                                <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-top-rounded.png</texture>
+                                <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-top-rounded.png</texture>
                             </control>
                             <control type="group">
                                 <visible>!String.IsEmpty(ListItem.Label2)</visible>
@@ -913,7 +913,7 @@
                 <focusedcolor>FF000000</focusedcolor>
                 <align>right</align>
                 <aligny>center</aligny>
-                <texturefocus colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texturefocus>
+                <texturefocus colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texturefocus>
                 <texturenofocus>-</texturenofocus>
                 <textoffsetx>100</textoffsetx>
                 <textoffsety>0</textoffsety>
@@ -1052,7 +1052,7 @@
                                 <posy>0</posy>
                                 <width>300</width>
                                 <height>{{ vscale(66) }}</height>
-                                <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-top-rounded.png</texture>
+                                <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-top-rounded.png</texture>
                             </control>
                             <control type="image">
                                 <visible>String.IsEmpty(ListItem.Property(first)) + String.IsEmpty(ListItem.Property(last)) + String.IsEmpty(ListItem.Property(only))</visible>
@@ -1060,7 +1060,7 @@
                                 <posy>0</posy>
                                 <width>300</width>
                                 <height>{{ vscale(66) }}</height>
-                                <texture colordiffuse="FFE5A00D">script.plex/white-square.png</texture>
+                                <texture colordiffuse="{{ theme.colors.focus }}">script.plex/white-square.png</texture>
                             </control>
                             <control type="image">
                                 <visible>!String.IsEmpty(ListItem.Property(last))</visible>
@@ -1068,7 +1068,7 @@
                                 <posy>0</posy>
                                 <width>300</width>
                                 <height>{{ vscale(66) }}</height>
-                                <texture flipy="true" colordiffuse="FFE5A00D" border="10">script.plex/white-square-top-rounded.png</texture>
+                                <texture flipy="true" colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-top-rounded.png</texture>
                             </control>
                             <control type="image">
                                 <visible>!String.IsEmpty(ListItem.Property(only))</visible>
@@ -1076,7 +1076,7 @@
                                 <posy>0</posy>
                                 <width>300</width>
                                 <height>{{ vscale(66) }}</height>
-                                <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texture>
+                                <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texture>
                             </control>
                             <control type="label">
                                 <posx>0</posx>
@@ -1112,7 +1112,7 @@
             <posy>0</posy>
             <width>1920</width>
             <height>1080</height>
-            <texture>script.plex/home/background-fallback.png</texture>
+            <texture>{{ theme.background.fallback }}</texture>
             {% include "includes/scale_background.xml.tpl" %}
         </control>
         <control type="image">

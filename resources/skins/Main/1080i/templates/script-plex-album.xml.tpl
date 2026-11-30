@@ -119,7 +119,7 @@
                             <width>35</width>
                             <height>{{ vscale(35) }}</height>
                             <texture>script.plex/indicators/playing-circle.png</texture>
-                            <colordiffuse>FFE5A00D</colordiffuse>
+                            <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                         </control>
                         <control type="group">
                             <posx>90</posx>
@@ -200,7 +200,7 @@
                                 <width>35</width>
                                 <height>{{ vscale(35) }}</height>
                                 <texture>script.plex/indicators/playing-circle.png</texture>
-                                <colordiffuse>FFE5A00D</colordiffuse>
+                                <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                             </control>
                             <control type="group">
                                 <posx>90</posx>
@@ -256,7 +256,7 @@
                                 <width>1044</width>
                                 <height>{{ vscale(76) }}</height>
                                 <texture border="12">script.plex/white-square-rounded.png</texture>
-                                <colordiffuse>FFE5A00D</colordiffuse>
+                                <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                             </control>
                             <control type="label">
                                 <visible>!String.IsEqual(ListItem.Property(track.ID),Window(10000).Property(script.plex.track.ID))</visible>
@@ -333,7 +333,7 @@
                 <visible>true</visible>
                 <texturesliderbackground colordiffuse="40000000" border="5">script.plex/white-square-rounded.png</texturesliderbackground>
                 <texturesliderbar colordiffuse="77FFFFFF" border="5">script.plex/white-square-rounded.png</texturesliderbar>
-                <texturesliderbarfocus colordiffuse="FFE5A00D" border="5">script.plex/white-square-rounded.png</texturesliderbarfocus>
+                <texturesliderbarfocus colordiffuse="{{ theme.colors.focus }}" border="5">script.plex/white-square-rounded.png</texturesliderbarfocus>
                 <textureslidernib>-</textureslidernib>
                 <textureslidernibfocus>-</textureslidernibfocus>
                 <pulseonselect>false</pulseonselect>

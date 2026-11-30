@@ -29,7 +29,7 @@
         <posy>0</posy>
         <width>1920</width>
         <height>1080</height>
-        <texture background="true">script.plex/home/background-fallback.png</texture>
+        <texture background="true">{{ theme.background.fallback }}</texture>
     </control>
     <control type="image">
         <visible>String.IsEmpty(Window.Property(use_bg_fallback))</visible>

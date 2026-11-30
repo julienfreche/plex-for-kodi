@@ -76,6 +76,17 @@ TEMPLATE_CONTEXTS = {
                 "noFocusColor": None
             },
 
+            # the fill behind whatever has the focus, and the one marking what is selected or in progress
+            # while the focus is elsewhere (the text on both is dark)
+            "colors": {
+                "focus": "FFE5A00D",
+                "selected": "FFCC7B19",
+            },
+            # the backdrop of screens that have no artwork of their own
+            "background": {
+                "fallback": "script.plex/home/background-fallback.png",
+            },
+
             # Kodi label markup wrapped around headings and badges that are set in capitals
             "labels": {
                 "caps": {
@@ -373,6 +384,13 @@ TEMPLATE_CONTEXTS = {
         "cinema": {
             "INHERIT": "modern",
             "template_dir": "cinema",
+            "colors": {
+                "focus": "FFFFFFFF",
+                "selected": "B3FFFFFF",
+            },
+            "background": {
+                "fallback": "script.plex/home/background-fallback_black.png",
+            },
             "indicators": {
                 "background": "script.plex/cinema/indicator-bg.png",
             },

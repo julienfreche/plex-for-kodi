@@ -6,7 +6,7 @@
     <posy>0</posy>
     <width>1920</width>
     <height>1080</height>
-    <texture>script.plex/home/background-fallback.png</texture>
+    <texture>{{ theme.background.fallback }}</texture>
 </control>
 
 <control type="group">
@@ -124,7 +124,7 @@
                         <posy>{{ vscale(40) }}</posy>
                         <width>510</width>
                         <height>{{ vscale(75) }}</height>
-                        <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texture>
+                        <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texture>
                     </control>
                     <control type="image">
                         <visible>!Control.HasFocus(75)</visible>
@@ -132,7 +132,7 @@
                         <posy>{{ vscale(40) }}</posy>
                         <width>510</width>
                         <height>{{ vscale(75) }}</height>
-                        <texture colordiffuse="FFCC7B19" border="10">script.plex/white-square-rounded.png</texture>
+                        <texture colordiffuse="{{ theme.colors.selected }}" border="10">script.plex/white-square-rounded.png</texture>
                     </control>
                     <control type="image">
                         <visible>!Control.HasFocus(75)</visible>
@@ -258,7 +258,7 @@
                         <posy>{{ vscale(40) }}</posy>
                         <width>696</width>
                         <height>{{ vscale(75) }}</height>
-                        <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texture>
+                        <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texture>
                     </control>
                     <control type="image">
                         <visible>Control.HasFocus(125)</visible>
@@ -266,7 +266,7 @@
                         <posy>{{ vscale(40) }}</posy>
                         <width>696</width>
                         <height>{{ vscale(75) }}</height>
-                        <texture colordiffuse="FFCC7B19" border="10">script.plex/white-square-rounded.png</texture>
+                        <texture colordiffuse="{{ theme.colors.selected }}" border="10">script.plex/white-square-rounded.png</texture>
                     </control>
                     <control type="image">
                         <visible>Control.HasFocus(125)</visible>
@@ -375,7 +375,7 @@
             <visible>true</visible>
             <texturesliderbackground colordiffuse="66000000" border="4">script.plex/white-square-rounded-4r.png</texturesliderbackground>
             <texturesliderbar colordiffuse="66FFFFFF" border="4">script.plex/white-square-rounded-4r.png</texturesliderbar>
-            <texturesliderbarfocus colordiffuse="FFE5A00D" border="4">script.plex/white-square-rounded-4r.png</texturesliderbarfocus>
+            <texturesliderbarfocus colordiffuse="{{ theme.colors.focus }}" border="4">script.plex/white-square-rounded-4r.png</texturesliderbarfocus>
             <textureslidernib>-</textureslidernib>
             <textureslidernibfocus>-</textureslidernibfocus>
             <pulseonselect>false</pulseonselect>
@@ -447,7 +447,7 @@
                     <posy>{{ vscale(40) }}</posy>
                     <width>690</width>
                     <height>{{ vscale(75) }}</height>
-                    <texture colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texture>
+                    <texture colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texture>
                 </control>
                 <control type="group">
                     <posx>88</posx>
@@ -488,7 +488,7 @@
             <visible>true</visible>
             <texturesliderbackground colordiffuse="66000000" border="4">script.plex/white-square-rounded-4r.png</texturesliderbackground>
             <texturesliderbar colordiffuse="66FFFFFF" border="4">script.plex/white-square-rounded-4r.png</texturesliderbar>
-            <texturesliderbarfocus colordiffuse="FFE5A00D" border="4">script.plex/white-square-rounded-4r.png</texturesliderbarfocus>
+            <texturesliderbarfocus colordiffuse="{{ theme.colors.focus }}" border="4">script.plex/white-square-rounded-4r.png</texturesliderbarfocus>
             <textureslidernib>-</textureslidernib>
             <textureslidernibfocus>-</textureslidernibfocus>
             <pulseonselect>false</pulseonselect>
@@ -536,7 +536,7 @@
                 <ondown>50</ondown>
                 <font>font12</font>
                 <focusedcolor>FF000000</focusedcolor>
-                <texturefocus colordiffuse="FFE5A00D">script.plex/buttons/home-focus.png</texturefocus>
+                <texturefocus colordiffuse="{{ theme.colors.focus }}">script.plex/buttons/home-focus.png</texturefocus>
                 <texturenofocus colordiffuse="99FFFFFF">script.plex/buttons/home.png</texturenofocus>
                 <label> </label>
             </control>
@@ -568,7 +568,7 @@
             <focusedcolor>FF000000</focusedcolor>
             <align>right</align>
             <aligny>center</aligny>
-            <texturefocus colordiffuse="FFE5A00D" border="10">script.plex/white-square-rounded.png</texturefocus>
+            <texturefocus colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texturefocus>
             <texturenofocus>-</texturenofocus>
             <textoffsetx>100</textoffsetx>
             <textoffsety>0</textoffsety>
@@ -641,7 +641,7 @@
             <height>{{ vscale(1) }}</height>
             <texturebg colordiffuse="9AFFFFFF">script.plex/white-square-1px.png</texturebg>
             <lefttexture>-</lefttexture>
-            <midtexture colordiffuse="FFCC7B19">script.plex/white-square-1px.png</midtexture>
+            <midtexture colordiffuse="{{ theme.colors.selected }}">script.plex/white-square-1px.png</midtexture>
             <righttexture>-</righttexture>
             <overlaytexture>-</overlaytexture>
             <info>Player.Progress</info>

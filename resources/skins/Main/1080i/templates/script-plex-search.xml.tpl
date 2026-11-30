@@ -64,8 +64,8 @@
     <ondown>900</ondown>
     <font>font12</font>
     <focusedcolor>FF000000</focusedcolor>
-    <texturefocus colordiffuse="FFE5A00D">script.plex/buttons/search-focus.png</texturefocus>
-    <texturenofocus colordiffuse="FFCC7B19">script.plex/buttons/search.png</texturenofocus>
+    <texturefocus colordiffuse="{{ theme.colors.focus }}">script.plex/buttons/search-focus.png</texturefocus>
+    <texturenofocus colordiffuse="{{ theme.colors.selected }}">script.plex/buttons/search.png</texturenofocus>
     <onclick>Close</onclick>
     <label> </label>
 </control>
@@ -1771,7 +1771,7 @@
                 <posy>0</posy>
                 <width>39</width>
                 <height>{{ vscale(39) }}</height>
-                <texture colordiffuse="FFE5A00D">script.plex/indicators/spinner.png</texture>
+                <texture colordiffuse="{{ theme.colors.focus }}">script.plex/indicators/spinner.png</texture>
             </control>
         </control>
     </control>

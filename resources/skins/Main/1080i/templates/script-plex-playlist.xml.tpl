@@ -117,7 +117,7 @@
                         <width>35</width>
                         <height>{{ vscale(35) }}</height>
                         <texture>script.plex/indicators/playing-circle.png</texture>
-                        <colordiffuse>FFE5A00D</colordiffuse>
+                        <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                     </control>
                     <control type="group">
                         <visible>String.IsEmpty(ListItem.Property(video))</visible>
@@ -224,7 +224,7 @@
                             <width>74</width>
                             <height>{{ vscale(4) }}</height>
                             <texture>$INFO[ListItem.Property(progress)]</texture>
-                            <colordiffuse>FFCC7B19</colordiffuse>
+                            <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                         </control>
                     </control>
                     <control type="image">
@@ -265,7 +265,7 @@
                             <width>35</width>
                             <height>{{ vscale(35) }}</height>
                             <texture>script.plex/indicators/playing-circle.png</texture>
-                            <colordiffuse>FFE5A00D</colordiffuse>
+                            <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                         </control>
                         <control type="group">
                             <visible>String.IsEmpty(ListItem.Property(video))</visible>
@@ -371,7 +371,7 @@
                                 <width>74</width>
                                 <height>{{ vscale(4) }}</height>
                                 <texture>$INFO[ListItem.Property(progress)]</texture>
-                                <colordiffuse>FFCC7B19</colordiffuse>
+                                <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
                         <control type="image">
@@ -402,7 +402,7 @@
                             <width>1044</width>
                             <height>{{ vscale(100) }}</height>
                             <texture border="12">script.plex/white-square-rounded.png</texture>
-                            <colordiffuse>FFE5A00D</colordiffuse>
+                            <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                         </control>
                         <!-- comment the previous and uncomment the following for re-enabling options button -->
                         <!--<control type="image">
@@ -411,7 +411,7 @@
                             <width>999</width>
                             <height>{{ vscale(100) }}</height>
                             <texture border="12">script.plex/white-square-left-rounded.png</texture>
-                            <colordiffuse>FFE5A00D</colordiffuse>
+                            <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                         </control>
                         <control type="image">
                             <posx>999</posx>
@@ -548,7 +548,7 @@
                                 <width>178</width>
                                 <height>{{ vscale(4) }}</height>
                                 <texture>$INFO[ListItem.Property(progress)]</texture>
-                                <colordiffuse>FFCC7B19</colordiffuse>
+                                <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
                     </control>
@@ -567,7 +567,7 @@
             <visible>true</visible>
             <texturesliderbackground colordiffuse="40000000" border="5">script.plex/white-square-rounded.png</texturesliderbackground>
             <texturesliderbar colordiffuse="77FFFFFF" border="5">script.plex/white-square-rounded.png</texturesliderbar>
-            <texturesliderbarfocus colordiffuse="FFE5A00D" border="5">script.plex/white-square-rounded.png</texturesliderbarfocus>
+            <texturesliderbarfocus colordiffuse="{{ theme.colors.focus }}" border="5">script.plex/white-square-rounded.png</texturesliderbarfocus>
             <textureslidernib>-</textureslidernib>
             <textureslidernibfocus>-</textureslidernibfocus>
             <pulseonselect>false</pulseonselect>

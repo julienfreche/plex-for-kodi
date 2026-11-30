@@ -197,7 +197,7 @@
         <width>1</width>
         <height>{{ vscale(8) }}</height>
         <texture>script.plex/white-square.png</texture>
-        <colordiffuse>FFE5A00D</colordiffuse>
+        <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
     </control>
     <control type="progress">
         <visible>!Control.HasFocus(500)</visible>
@@ -208,7 +208,7 @@
         <height>{{ vscale(6) }}</height>
         <texturebg>script.plex/transparent-6px.png</texturebg>
         <lefttexture>-</lefttexture>
-        <midtexture colordiffuse="FFCC7B19">script.plex/white-square-6px.png</midtexture>
+        <midtexture colordiffuse="{{ theme.colors.selected }}">script.plex/white-square-6px.png</midtexture>
         <righttexture>-</righttexture>
         <overlaytexture>-</overlaytexture>
         <info>Player.Progress</info>
@@ -236,7 +236,7 @@
     <height>{{ vscale(6) }}</height>
     <visible>true</visible>
     <texturesliderbar>-</texturesliderbar>
-    <textureslidernib colordiffuse="FFE5A00D">script.plex/white-square-6px.png</textureslidernib>
+    <textureslidernib colordiffuse="{{ theme.colors.focus }}">script.plex/white-square-6px.png</textureslidernib>
     <textureslidernibfocus>-</textureslidernibfocus>
     <action>seek</action>
 </control> -->
@@ -249,7 +249,7 @@
     <width>1</width>
     <height>{{ vscale(6) }}</height>
     <texture>script.plex/white-square.png</texture>
-    <colordiffuse>FFCC7B19</colordiffuse>
+    <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
 </control> -->
 
 <control type="group" id="202">

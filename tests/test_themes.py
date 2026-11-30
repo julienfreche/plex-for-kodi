@@ -295,8 +295,8 @@ class CinemaThemeTest(RenderedThemesTestCase):
         self.assertIn("<visible>!String.IsEmpty(Window.Property(focused.logo))</visible>", home)
 
     def test_hub_items_use_the_themes_progress_bar(self):
-        with open(os.path.join(TEMPLATE_DIR, "includes", "hub_progress.xml.tpl"), "r", encoding="utf-8") as fp:
-            self.assertIn("FFCC7B19", fp.read())
+        self.assertIn("FFCC7B19", self.rendered["modern"]["home"].split('<control type="list" id="400">')[1]
+                      .split('<control type="list" id="401">')[0])
         # the default strip is orange and as wide as the artwork; Cinema's is white and inset
         hub_list = self.cinema["home"].split('<control type="list" id="400">')[1].split('<control type="list" id="401">')[0]
         self.assertNotIn("FFCC7B19", hub_list)
@@ -418,6 +418,35 @@ class LibraryTitleTest(KodiTestCase):
         with open(os.path.join(TEMPLATE_DIR, "library.xml.tpl"), "r", encoding="utf-8") as fp:
             self.assertIn("{{ theme.labels.caps.open }}$INFO[Window.Property(screen.title)]{{ theme.labels.caps.close }}",
                           fp.read())
+
+
+class ThemeColoursTest(RenderedThemesTestCase):
+    FOCUS, SELECTED = "FFE5A00D", "FFCC7B19"
+
+    def test_plain_themes_keep_plex_orange_for_focus_and_selection(self):
+        for theme in PLAIN_THEMES:
+            colours = theme_data(theme)["colors"]
+            self.assertEqual((self.FOCUS, self.SELECTED), (colours["focus"], colours["selected"]), theme)
+            self.assertIn('colordiffuse="{0}"'.format(self.FOCUS), self.rendered[theme]["settings"], theme)
+
+    def test_cinema_draws_no_orange_fill_anywhere(self):
+        """Text may still be orange (the selected episode's label, debug overlays); fills are not."""
+        for name, xml in self.rendered["cinema"].items():
+            for colour in (self.FOCUS, self.SELECTED):
+                self.assertNotIn('colordiffuse="{0}"'.format(colour), xml, name)
+                self.assertNotIn("<colordiffuse>{0}</colordiffuse>".format(colour), xml, name)
+
+    def test_cinemas_selection_is_a_dimmer_white_than_its_focus(self):
+        colours = theme_data("cinema")["colors"]
+        self.assertEqual("FFFFFFFF", colours["focus"])
+        self.assertEqual("FFFFFF", colours["selected"][2:])
+        self.assertLess(int(colours["selected"][:2], 16), 0xFF)
+        # dark text sits on both, so the selection must stay light enough to read it
+        self.assertGreaterEqual(int(colours["selected"][:2], 16), 0x99)
+
+    def test_cinema_has_no_orange_fallback_backdrop(self):
+        for name, xml in self.rendered["cinema"].items():
+            self.assertNotIn(">script.plex/home/background-fallback.png<", xml, name)
 
 
 class ThemeKeyNamesTest(KodiTestCase):

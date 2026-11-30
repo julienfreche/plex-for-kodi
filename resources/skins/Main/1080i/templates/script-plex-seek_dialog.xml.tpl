@@ -522,7 +522,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture colordiffuse="FFCC7B19">{{ theme.assets.buttons.base }}repeat.png</texture>
+                    <texture colordiffuse="{{ theme.colors.selected }}">{{ theme.assets.buttons.base }}repeat.png</texture>
                 </control>
                 <control type="image">
                     <visible>Playlist.IsRepeatOne | !String.IsEmpty(Window.Property(pq.repeat.one))</visible>
@@ -530,7 +530,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture colordiffuse="FFCC7B19">{{ theme.assets.buttons.base }}repeat-one.png</texture>
+                    <texture colordiffuse="{{ theme.colors.selected }}">{{ theme.assets.buttons.base }}repeat-one.png</texture>
                 </control>
             </control>
             <control type="group">
@@ -542,7 +542,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}repeat{{ theme.assets.buttons.focusSuffix }}.png</texture>
+                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}repeat{{ theme.assets.buttons.focusSuffix }}.png</texture>
                 </control>
                 <control type="image">
                     <visible>Playlist.IsRepeat | !String.IsEmpty(Window.Property(pq.repeat))</visible>
@@ -550,7 +550,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}repeat{{ theme.assets.buttons.focusSuffix }}.png</texture>
+                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}repeat{{ theme.assets.buttons.focusSuffix }}.png</texture>
                 </control>
                 <control type="image">
                     <visible>Playlist.IsRepeatOne | !String.IsEmpty(Window.Property(pq.repeat.one))</visible>
@@ -558,7 +558,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}repeat-one{{ theme.assets.buttons.focusSuffix }}.png</texture>
+                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}repeat-one{{ theme.assets.buttons.focusSuffix }}.png</texture>
                 </control>
             </control>
         </control>
@@ -572,11 +572,11 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}shuffle{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}shuffle{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}shuffle.png</texturenofocus>
             <usealttexture>!String.IsEmpty(Window.Property(pq.shuffled))</usealttexture>
-            <alttexturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}shuffle{{ theme.assets.buttons.focusSuffix }}.png</alttexturefocus>
-            <alttexturenofocus colordiffuse="FFCC7B19">{{ theme.assets.buttons.base }}shuffle.png</alttexturenofocus>
+            <alttexturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}shuffle{{ theme.assets.buttons.focusSuffix }}.png</alttexturefocus>
+            <alttexturenofocus colordiffuse="{{ theme.colors.selected }}">{{ theme.assets.buttons.base }}shuffle.png</alttexturenofocus>
             <label> </label>
         </control>
         <control type="button" id="422">
@@ -601,7 +601,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}settings{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}settings{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}settings.png</texturenofocus>
             <label> </label>
         </control>
@@ -616,7 +616,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus flipx="true"{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}next{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus flipx="true"{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}next{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus flipx="true"{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}next.png</texturenofocus>
             <label> </label>
         </control>
@@ -642,7 +642,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus flipx="true" colordiffuse="FFE5A00D">{{ theme.player.skip_icon.focus }}</texturefocus>
+            <texturefocus flipx="true" colordiffuse="{{ theme.colors.focus }}">{{ theme.player.skip_icon.focus }}</texturefocus>
             <texturenofocus flipx="true"{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.player.skip_icon.nofocus }}</texturenofocus>
             <label> </label>
         </control>
@@ -699,7 +699,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}pause{{ theme.assets.buttons.focusSuffix }}.png</texture>
+                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}pause{{ theme.assets.buttons.focusSuffix }}.png</texture>
                 </control>
                 <control type="image">
                     <visible>Player.Paused | Player.Forwarding | Player.Rewinding</visible>
@@ -707,7 +707,7 @@
                     <posy>0</posy>
                     <width>125</width>
                     <height>{{ vscale(101) }}</height>
-                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}play{{ theme.assets.buttons.focusSuffix }}.png</texture>
+                    <texture{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}play{{ theme.assets.buttons.focusSuffix }}.png</texture>
                 </control>
             </control>
         </control>
@@ -720,7 +720,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}stop{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}stop{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}stop.png</texturenofocus>
             <label> </label>
         </control>
@@ -733,7 +733,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.player.skip_icon.focus }}</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.player.skip_icon.focus }}</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.player.skip_icon.nofocus }}</texturenofocus>
             <label> </label>
         </control>
@@ -746,7 +746,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}next{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}next{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}next.png</texturenofocus>
             <label> </label>
         </control>
@@ -773,7 +773,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}pqueue{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}pqueue{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}pqueue.png</texturenofocus>
             <label> </label>
         </control>
@@ -800,7 +800,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>{{ theme.assets.buttons.base }}subtitle{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>{{ theme.assets.buttons.base }}subtitle{{ theme.assets.buttons.focusSuffix }}.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>{{ theme.assets.buttons.base }}subtitle.png</texturenofocus>
             <label> </label>
         </control>
@@ -817,7 +817,7 @@
             <height>{{ vscale(101) }}</height>
             <font>font12</font>
             <ondown>501</ondown>
-            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default("FFE5A00D") }}"{% endif %}>script.plex/buttons/player/modern/vs10.png</texturefocus>
+            <texturefocus{% if theme.buttons.useFocusColor %} colordiffuse="{{ theme.buttons.focusColor|default(theme.colors.focus) }}"{% endif %}>script.plex/buttons/player/modern/vs10.png</texturefocus>
             <texturenofocus{% if theme.buttons.useNoFocusColor %} colordiffuse="{{ theme.buttons.noFocusColor|default('99FFFFFF') }}"{% endif %}>script.plex/buttons/player/modern/vs10.png</texturenofocus>
             <label> </label>
         </control>
@@ -934,7 +934,7 @@
                     <width>16</width>
                     <height>{{ vscale(16) }}</height>
                     <texture>script.plex/indicators/seek-selection-marker.png</texture>
-                    <colordiffuse>FFE5A00D</colordiffuse>
+                    <colordiffuse>{{ theme.colors.focus }}</colordiffuse>
                 </control>
             </focusedlayout>
 
@@ -1141,7 +1141,7 @@
         <align>center</align>
         <right>0</right>
         <top>0</top>
-        <texturefocus colordiffuse="FFE5A00D" border="50">script.plex/buttons/blank-focus.png</texturefocus>
+        <texturefocus colordiffuse="{{ theme.colors.focus }}" border="50">script.plex/buttons/blank-focus.png</texturefocus>
         <texturenofocus colordiffuse="99FFFFFF" border="50">script.plex/buttons/blank.png</texturenofocus>
         <textoffsetx>70</textoffsetx>
         <textcolor>FF000000</textcolor>

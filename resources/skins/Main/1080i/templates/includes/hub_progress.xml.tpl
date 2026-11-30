@@ -17,6 +17,6 @@
         <width>{{ w }}</width>
         <height>{{ vscale(8) }}</height>
         <texture>$INFO[ListItem.Property(progress)]</texture>
-        <colordiffuse>FFCC7B19</colordiffuse>
+        <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
     </control>
 </control>

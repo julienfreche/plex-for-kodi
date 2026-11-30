@@ -14,7 +14,7 @@
         <posy>0</posy>
         <width>1920</width>
         <height>1080</height>
-        <texture background="true">script.plex/home/background-fallback.png</texture>
+        <texture background="true">{{ theme.background.fallback }}</texture>
         {% include "includes/scale_background.xml.tpl" %}
     </control>
     <control type="image">

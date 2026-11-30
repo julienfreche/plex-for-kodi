@@ -18,7 +18,7 @@
         <posy>0</posy>
         <width>1920</width>
         <height>1080</height>
-        <texture background="true">script.plex/home/background-fallback.png</texture>
+        <texture background="true">{{ theme.background.fallback }}</texture>
     </control>
     <control type="image">
         <visible>String.IsEmpty(Window.Property(use_bg_fallback))</visible>
@@ -145,7 +145,7 @@
             <visible>true</visible>
             <texturesliderbackground colordiffuse="40000000" border="5">script.plex/white-square.png</texturesliderbackground>
             <texturesliderbar colordiffuse="77FFFFFF" border="5">script.plex/white-square.png</texturesliderbar>
-            <texturesliderbarfocus colordiffuse="FFE5A00D" border="5">script.plex/white-square.png</texturesliderbarfocus>
+            <texturesliderbarfocus colordiffuse="{{ theme.colors.focus }}" border="5">script.plex/white-square.png</texturesliderbarfocus>
             <textureslidernib>-</textureslidernib>
             <textureslidernibfocus>-</textureslidernibfocus>
             <pulseonselect>false</pulseonselect>

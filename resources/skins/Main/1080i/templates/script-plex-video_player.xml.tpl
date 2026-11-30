@@ -208,7 +208,7 @@
                                         <posy>8</posy>
                                         <width>136</width>
                                         <height>{{ vscale(136) }}</height>
-                                        <texture colordiffuse="FFCC7B19">script.plex/circle-progress/$INFO[Window.Property(countdown)].png</texture>
+                                        <texture colordiffuse="{{ theme.colors.selected }}">script.plex/circle-progress/$INFO[Window.Property(countdown)].png</texture>
                                     </control>
                                     <control type="image">
                                         <posx>59.5</posx>
@@ -422,7 +422,7 @@
                                         <width>299</width>
                                         <height>{{ vscale(8) }}</height>
                                         <texture>$INFO[ListItem.Property(progress)]</texture>
-                                        <colordiffuse>FFCC7B19</colordiffuse>
+                                        <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
                                 {% include "includes/watched_indicator.xml.tpl" with xoff=299 & uw_size=35 & wbg_w=40 & wbg_h=32 %}
@@ -542,7 +542,7 @@
                                             <width>299</width>
                                             <height>{{ vscale(8) }}</height>
                                             <texture>$INFO[ListItem.Property(progress)]</texture>
-                                            <colordiffuse>FFCC7B19</colordiffuse>
+                                            <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                         </control>
                                     </control>
                                     {% include "includes/watched_indicator.xml.tpl" with xoff=299 & uw_size=35 & wbg_w=40 & wbg_h=32 %}
@@ -720,7 +720,7 @@
                                         <width>244</width>
                                         <height>{{ vscale(8) }}</height>
                                         <texture>$INFO[ListItem.Property(progress)]</texture>
-                                        <colordiffuse>FFCC7B19</colordiffuse>
+                                        <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
                                 {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
@@ -828,7 +828,7 @@
                                             <width>244</width>
                                             <height>{{ vscale(8) }}</height>
                                             <texture>$INFO[ListItem.Property(progress)]</texture>
-                                            <colordiffuse>FFCC7B19</colordiffuse>
+                                            <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                         </control>
                                     </control>
                                     {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
