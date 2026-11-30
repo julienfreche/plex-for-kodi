@@ -9,7 +9,6 @@ from ibis.context import ContextDict
 from lib.logging import log as LOG, log_error as ERROR
 from .util import deep_update
 from ..util import PROFILE
-from lib.os_utils import fast_iglob
 from .filters import *
 
 
@@ -103,9 +102,12 @@ class TemplateEngine(object):
         return paths
 
     def get_available_templates(self):
+        # the template directory itself only: its themes/ subdirectory holds per-theme variants of the same
+        # windows (fast_iglob walks subdirectories, which would list those windows twice)
         tpls = []
-        for f in fast_iglob(os.path.join(self.template_dir, "script-plex-*.xml.tpl")):
-            tpls.append(f.split("script-plex-")[1].split(".xml.tpl")[0])
+        for f in sorted(os.listdir(self.template_dir)):
+            if f.startswith("script-plex-") and f.endswith(".xml.tpl"):
+                tpls.append(f[len("script-plex-"):-len(".xml.tpl")])
         self.TEMPLATES = tpls
 
     def prepare_loader(self, fns):
