@@ -280,6 +280,7 @@
             <texture>script.plex/white-square.png</texture>
             <colordiffuse>A0000000</colordiffuse>
         </control>
+        {% block hub_title %}
         <control type="label">
             <posx>60</posx>
             <posy>0</posy>
@@ -291,6 +292,7 @@
             <textcolor>FFFFFFFF</textcolor>
             <label>[UPPERCASE]$INFO[Window.Property(hub.{{ hub_id }})][/UPPERCASE]</label>
         </control>
+        {% endblock hub_title %}
         <control type="list" id="{{ hub_id }}">
             <posx>0</posx>
             <posy>{{ vscale(29) }}</posy>

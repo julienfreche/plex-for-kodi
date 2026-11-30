@@ -84,3 +84,18 @@
                 </control>
             </focusedlayout>
 {% endblock section_layouts %}
+
+{# hub titles in sentence case and a size up #}
+{% block hub_title %}
+        <control type="label">
+            <posx>60</posx>
+            <posy>0</posy>
+            <width>1000</width>
+            <height>{{ vscale(87) }}</height>
+            <font>font13</font>
+            <align>left</align>
+            <aligny>center</aligny>
+            <textcolor>FFFFFFFF</textcolor>
+            <label>[B]$INFO[Window.Property(hub.{{ hub_id }})][/B]</label>
+        </control>
+{% endblock hub_title %}
