@@ -99,6 +99,18 @@ TEMPLATE_CONTEXTS = {
                 "background": "script.plex/white-square-bl-rounded_w.png",
             },
 
+            # the on-screen keyboard of the search screen: the tile behind each key (9-slice when border is
+            # set), its colour for letters and the darker one for digits and editing keys.
+            # (not "keys": templates resolve theme.search.keys to the dict method of that name)
+            "search": {
+                "key_tiles": {
+                    "texture": "script.plex/white-square.png",
+                    "border": None,
+                    "color": "FF1F1F1F",
+                    "alt_color": "FF000000",
+                }
+            },
+
             # specific interface config
             "hubs": {
                 # optional diffuse textures rounding (or otherwise shaping) the artwork of hub items, per item shape
@@ -281,6 +293,14 @@ TEMPLATE_CONTEXTS = {
             "template_dir": "cinema",
             "indicators": {
                 "background": "script.plex/cinema/indicator-bg.png",
+            },
+            "search": {
+                "key_tiles": {
+                    "texture": "script.plex/white-square-rounded.png",
+                    "border": 10,
+                    "color": "26FFFFFF",
+                    "alt_color": "14FFFFFF",
+                }
             },
             "labels": {
                 "caps": {

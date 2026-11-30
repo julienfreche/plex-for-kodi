@@ -312,6 +312,39 @@ class CinemaThemeTest(RenderedThemesTestCase):
                 self.assertIn(texture, rendered[name], "{0}/{1}".format(theme, name))
 
 
+class ThemeKeyNamesTest(KodiTestCase):
+    def test_no_theme_key_is_named_like_a_dict_method(self):
+        """
+        Templates resolve theme.a.b by attribute first, so a key called "keys", "items", "values", "get"...
+        yields the dict's method instead of the theme's value and renders as nothing.
+        """
+        clashes = []
+
+        def walk(node, path):
+            for key, value in node.items():
+                if hasattr(dict, key):
+                    clashes.append(".".join(path + [key]))
+                if isinstance(value, dict):
+                    walk(value, path + [key])
+
+        for theme in THEMES:
+            walk(theme_data(theme), [theme])
+        self.assertEqual([], clashes)
+
+
+class SearchKeyboardTest(RenderedThemesTestCase):
+    def test_plain_themes_keep_the_square_key_tiles(self):
+        for theme in PLAIN_THEMES:
+            search = self.rendered[theme]["search"]
+            self.assertEqual(31, search.count('<texture colordiffuse="FF1F1F1F">script.plex/white-square.png</texture>'))
+
+    def test_cinema_rounds_them(self):
+        search = self.rendered["cinema"]["search"]
+        self.assertNotIn('colordiffuse="FF1F1F1F"', search)
+        self.assertEqual(31, search.count('<texture colordiffuse="26FFFFFF" border="10">'
+                                          'script.plex/white-square-rounded.png</texture>'))
+
+
 class ThemeValueTest(KodiTestCase):
     """util.themeValue: what Python reads when it has to agree with what the templates draw."""
 
