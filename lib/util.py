@@ -851,7 +851,23 @@ def clearLogoAspect(item, logo):
     return ratio
 
 
-def clearLogoFrom(item, width, height, min_ratio=CLEAR_LOGO_MIN_RATIO):
+def themeValue(path, default=None):
+    """
+    A value of the active theme by its dotted path, e.g. "clear_logo.width", or default when the theme has
+    none or the templates haven't been set up yet.
+    """
+    from lib.templating.core import engine
+
+    value = engine.theme
+    for key in path.split('.'):
+        try:
+            value = value[key]
+        except (KeyError, TypeError):
+            return default
+    return default if value is None else value
+
+
+def clearLogoFrom(item, width=None, height=None, min_ratio=None):
     """
     The item's clear logo scaled to its control, or '' when it has none or the user doesn't want them.
 
@@ -864,7 +880,13 @@ def clearLogoFrom(item, width, height, min_ratio=CLEAR_LOGO_MIN_RATIO):
     until its height filled the box and then have its sides cut off. Off means fit inside the box instead.
 
     min_ratio is the narrowest logo (width/height) worth showing; a taller box can afford a lower one.
+    Without arguments the box and ratio are the theme's, which is what the detail screens draw.
     """
+    if width is None or height is None:
+        width, height = scaleResolution(themeValue('clear_logo.width', 560), themeValue('clear_logo.height', 68))
+    if min_ratio is None:
+        min_ratio = themeValue('clear_logo.min_ratio', CLEAR_LOGO_MIN_RATIO)
+
     if not getSetting('clear_logos', True):
         return ''
 

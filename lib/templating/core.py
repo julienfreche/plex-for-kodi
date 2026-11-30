@@ -57,6 +57,7 @@ class TemplateEngine(object):
     custom_template_dir = None
     initialized = False
     context = None
+    theme = None
     debug_log = None
     TEMPLATES = None
 

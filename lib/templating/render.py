@@ -4,7 +4,7 @@ import os
 import time
 import copy
 
-from .core import engine
+from .core import engine, prepare_template_data
 # noinspection PyUnresolvedReferences
 from lib.util import (DEF_THEME, ADDON, PROFILE, getSetting, translatePath, THEME_VERSION, setSetting, DEBUG_LOG, LOG,
                       T, MONITOR, xbmcvfs, addonSettings, DISPLAY_RESOLUTION, NEEDS_SCALING)
@@ -49,6 +49,8 @@ def render_templates(theme=None, templates=None, force=False):
 
     engine.context = context
     engine.debug_log = DEBUG_LOG
+    # the theme's values, for code that has to agree with what the templates draw (see lib.util.themeValue)
+    engine.theme = prepare_template_data(theme, copy.deepcopy(context))["theme"]
 
     def apply():
         LOG("Rendering templates")
