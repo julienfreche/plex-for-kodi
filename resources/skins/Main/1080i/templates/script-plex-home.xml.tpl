@@ -31,12 +31,14 @@
         <width>2130</width>
         <height>{{ vscale(200) }}</height>
         <control type="fixedlist" id="101">
+            {% block section_list_position %}
             <animation effect="slide" end="-110,0" time="200" tween="sine" easing="inout" condition="Integer.IsGreater(Container(101).Position,3)">Conditional</animation>
             <animation effect="slide" end="-110,0" time="200" tween="sine" easing="inout" condition="Integer.IsGreater(Container(101).Position,4)">Conditional</animation>
             <posx>-300</posx>
             <posy>0</posy>
             <width>2430</width>
             <height>{{ vscale(240) }}</height>
+            {% endblock section_list_position %}
             <onup condition="!Player.HasAudio">203</onup>
             <onup condition="Player.HasAudio">204</onup>
             <ondown>400</ondown>
@@ -45,6 +47,7 @@
             <focusposition>4</focusposition>
             <movement>3</movement>
             <pagecontrol>102</pagecontrol>
+            {% block section_layouts %}
             <!-- ITEM LAYOUT ########################################## -->
             <itemlayout width="298">
                 <control type="group">
@@ -256,6 +259,7 @@
                     </control>
                 </control>
             </focusedlayout>
+            {% endblock section_layouts %}
         </control>
     </control>
 
