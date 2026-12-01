@@ -3569,3 +3569,7 @@ msgctxt "#34043"
 msgid "Album"
 msgstr ""
 
+
+msgctxt "#35052"
+msgid "Searching {}"
+msgstr "Recherche sur {}"
