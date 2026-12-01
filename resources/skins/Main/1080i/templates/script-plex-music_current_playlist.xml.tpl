@@ -446,7 +446,7 @@
         <height>{{ vscale(6) }}</height>
         <texturebg>script.plex/transparent-6px.png</texturebg>
         <lefttexture>-</lefttexture>
-        <midtexture colordiffuse="FFAC5B00">script.plex/white-square-6px.png</midtexture>
+        <midtexture colordiffuse="{{ theme.colors.music_progress }}">script.plex/white-square-6px.png</midtexture>
         <righttexture>-</righttexture>
         <overlaytexture>-</overlaytexture>
         <info>Player.Progress</info>

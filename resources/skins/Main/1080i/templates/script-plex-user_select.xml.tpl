@@ -488,7 +488,7 @@
                     <font>font13</font>
                     <align>center</align>
                     <aligny>center</aligny>
-                    <textcolor>FFCC7B19</textcolor>
+                    <textcolor>{{ theme.colors.selected_text }}</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                 </control>
             </control>
@@ -539,7 +539,7 @@
             <font>font13</font>
             <align>center</align>
             <aligny>center</aligny>
-            <textcolor>FFCC7B19</textcolor>
+            <textcolor>{{ theme.colors.selected_text }}</textcolor>
             <label>$INFO[Container(101).ListItem.Label]</label>
         </control>
         <control type="label">
@@ -551,7 +551,7 @@
             <font>font13</font>
             <align>center</align>
             <aligny>center</aligny>
-            <textcolor>FFCC7B19</textcolor>
+            <textcolor>{{ theme.colors.selected_text }}</textcolor>
             <label>[B]$INFO[Container(101).ListItem.Property(pin)][/B]</label>
         </control>
         <control type="image">

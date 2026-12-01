@@ -343,7 +343,7 @@
                         <font>font10</font>
                         <align>center</align>
                         <aligny>center</aligny>
-                        <textcolor>FFE5A00D</textcolor>
+                        <textcolor>{{ theme.colors.accent_text }}</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                 </control>
@@ -379,7 +379,7 @@
                         <font>font10</font>
                         <align>center</align>
                         <aligny>center</aligny>
-                        <textcolor>FFE5A00D</textcolor>
+                        <textcolor>{{ theme.colors.accent_text }}</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                 </control>

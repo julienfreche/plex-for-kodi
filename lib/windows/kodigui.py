@@ -1232,7 +1232,12 @@ class SafeControlEdit(object):
     CHARS_LOWER = 'abcdefghijklmnopqrstuvwxyz'
     CHARS_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     CHARS_NUMBERS = '0123456789'
-    CURSOR = '[COLOR FFCC7B19]|[/COLOR]'
+    CURSOR_COLOR = 'FFCC7B19'
+
+    @property
+    def CURSOR(self):
+        # the theme's colour for selected text, Plex orange where the theme (or the templates) has none
+        return '[COLOR {0}]|[/COLOR]'.format(util.themeValue('colors.selected_text') or self.CURSOR_COLOR)
 
     def __init__(self, control_id, label_id, window, key_callback=None, grab_focus=False):
         self.controlID = control_id

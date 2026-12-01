@@ -929,7 +929,7 @@
                         <height>{{ vscale(860) }}</height>
                         <texturesliderbackground>-</texturesliderbackground>
                         <texturesliderbar colordiffuse="20FFFFFF" border="4">script.plex/white-square.png</texturesliderbar>
-                        <texturesliderbarfocus colordiffuse="20E5A00D" border="4">script.plex/white-square.png</texturesliderbarfocus>
+                        <texturesliderbarfocus colordiffuse="{{ theme.colors.scrollbar_focus }}" border="4">script.plex/white-square.png</texturesliderbarfocus>
                         <textureslidernib>-</textureslidernib>
                         <textureslidernibfocus>-</textureslidernibfocus>
                         <pulseonselect>false</pulseonselect>

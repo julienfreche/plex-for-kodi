@@ -169,8 +169,8 @@
                     <font>font12</font>
                     <align>center</align>
                     <aligny>center</aligny>
-                    <focusedcolor>FFE5A00D</focusedcolor>
-                    <textcolor>FFE5A00D</textcolor>
+                    <focusedcolor>{{ theme.colors.accent_text }}</focusedcolor>
+                    <textcolor>{{ theme.colors.accent_text }}</textcolor>
                     <textoffsetx>15</textoffsetx>
                     <texturefocus colordiffuse="CC000000" border="4">script.plex/white-square-bl-rounded.png</texturefocus>
                     <texturenofocus colordiffuse="CC000000" border="4">script.plex/white-square-bl-rounded.png</texturenofocus>

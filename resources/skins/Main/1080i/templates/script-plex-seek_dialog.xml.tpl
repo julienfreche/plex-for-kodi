@@ -216,7 +216,7 @@
             <font>font13</font>
             <align>center</align>
             <aligny>center</aligny>
-            <textcolor>FFCC7B19</textcolor>
+            <textcolor>{{ theme.colors.selected_text }}</textcolor>
             <label>{{ theme.labels.caps.open }}$ADDON[script.plexmod 32436]{{ theme.labels.caps.close }}</label>
         </control>-->
     </control>
@@ -303,7 +303,7 @@
                 <width>793</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>$INFO[Player.Process(videodecoder),[COLOR FFE5A00D]$LOCALIZE[31139]:[/COLOR] ]$VAR[VideoHWDecoder, (,)]</label>
+                <label>$INFO[Player.Process(videodecoder),[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[31139]:[/COLOR] ]$VAR[VideoHWDecoder, (,)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo</visible>
@@ -312,7 +312,7 @@
                 <width>793</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>$INFO[Player.Process(pixformat),[COLOR FFE5A00D]$LOCALIZE[31140]:[/COLOR] ]</label>
+                <label>$INFO[Player.Process(pixformat),[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[31140]:[/COLOR] ]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo</visible>
@@ -321,7 +321,7 @@
                 <width>793</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>$INFO[Player.Process(deintmethod),[COLOR FFE5A00D]$LOCALIZE[16038]:[/COLOR] ]</label>
+                <label>$INFO[Player.Process(deintmethod),[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[16038]:[/COLOR] ]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo</visible>
@@ -330,7 +330,7 @@
                 <width>793</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>$INFO[Player.Process(videowidth),[COLOR FFE5A00D]$LOCALIZE[38031]:[/COLOR] ,x]$INFO[Player.Process(videoheight),, px]$INFO[Player.Process(videodar),$COMMA , AR]$INFO[Player.Process(videofps),$COMMA , FPS]</label>
+                <label>$INFO[Player.Process(videowidth),[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[38031]:[/COLOR] ,x]$INFO[Player.Process(videoheight),, px]$INFO[Player.Process(videodar),$COMMA , AR]$INFO[Player.Process(videofps),$COMMA , FPS]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo</visible>
@@ -340,7 +340,7 @@
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
                 <autoscroll delay="1000" time="1000" repeat="2000"></autoscroll>
-                <label>[COLOR FFE5A00D]$LOCALIZE[460]:[/COLOR] $INFO[Player.Process(audiochannels),,$COMMA ]$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiobitspersample),$COMMA , bits]$INFO[Player.Process(audiosamplerate),$COMMA , Hz]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[460]:[/COLOR] $INFO[Player.Process(audiochannels),,$COMMA ]$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiobitspersample),$COMMA , bits]$INFO[Player.Process(audiosamplerate),$COMMA , Hz]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
             </control>
@@ -348,7 +348,7 @@
                 <width>793</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>$INFO[System.Memory(used.percent),[COLOR FFE5A00D]$LOCALIZE[31030]:[/COLOR] ,]</label>
+                <label>$INFO[System.Memory(used.percent),[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[31030]:[/COLOR] ,]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
             </control>
@@ -371,7 +371,7 @@
                 <width>963</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>[COLOR FFE5A00D]Mode:[/COLOR] $INFO[Window.Property(ppi.Mode)]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]Mode:[/COLOR] $INFO[Window.Property(ppi.Mode)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + !String.IsEmpty(Window.Property(ppi.Mode))</visible>
@@ -380,7 +380,7 @@
                 <width>963</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>[COLOR FFE5A00D]Container:[/COLOR] $INFO[Window.Property(ppi.Container)]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]Container:[/COLOR] $INFO[Window.Property(ppi.Container)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + !String.IsEmpty(Window.Property(ppi.Container))</visible>
@@ -390,7 +390,7 @@
                 <autoscroll delay="1000" time="1000" repeat="2000"></autoscroll>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>[COLOR FFE5A00D]Video:[/COLOR] $INFO[Window.Property(ppi.Video)]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]Video:[/COLOR] $INFO[Window.Property(ppi.Video)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + !String.IsEmpty(Window.Property(ppi.Video))</visible>
@@ -400,7 +400,7 @@
                 <autoscroll delay="1000" time="1000" repeat="2000"></autoscroll>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>$INFO[Window.Property(ppi.Audio),[COLOR FFE5A00D]Audio:[/COLOR] ]$INFO[Window.Property(ppi.Subtitles),   [COLOR FFE5A00D]Subtitle:[/COLOR] ]</label>
+                <label>$INFO[Window.Property(ppi.Audio),[COLOR {{ theme.colors.accent_text }}]Audio:[/COLOR] ]$INFO[Window.Property(ppi.Subtitles),   [COLOR {{ theme.colors.accent_text }}]Subtitle:[/COLOR] ]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + [!String.IsEmpty(Window.Property(ppi.Audio)) | !String.IsEmpty(Window.Property(ppi.Subtitles))]</visible>
@@ -410,7 +410,7 @@
                 <autoscroll delay="1000" time="1000" repeat="2000"></autoscroll>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>[COLOR FFE5A00D]Server:[/COLOR] $INFO[Window.Property(ppi.User)]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]Server:[/COLOR] $INFO[Window.Property(ppi.User)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + !String.IsEmpty(Window.Property(ppi.User))</visible>
@@ -419,7 +419,7 @@
                 <width>963</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>[COLOR FFE5A00D]Buffer:[/COLOR] $INFO[Player.CacheLevel]%$INFO[Window.Property(ppi.BufferMB), (of ~, MB]$INFO[Window.Property(ppi.ReadFactor),$COMMA Readfactor: ,x)]$INFO[Window.Property(ppi.AReadFactor),$COMMA Readfactor: ,)]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]Buffer:[/COLOR] $INFO[Player.CacheLevel]%$INFO[Window.Property(ppi.BufferMB), (of ~, MB]$INFO[Window.Property(ppi.ReadFactor),$COMMA Readfactor: ,x)]$INFO[Window.Property(ppi.AReadFactor),$COMMA Readfactor: ,)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + String.IsEmpty(Window.Property(ppi.Buffered))</visible>
@@ -428,7 +428,7 @@
                 <width>963</width>
                 <height>{{ vscale(50) }}</height>
                 <aligny>bottom</aligny>
-                <label>[COLOR FFE5A00D]Buffer:[/COLOR] $INFO[Window.Property(ppi.Buffered)]% (% of Video cached)$INFO[Window.Property(ppi.BufferMB), (of ~, MB]$INFO[Window.Property(ppi.ReadFactor),$COMMA Readfactor:,x)]$INFO[Window.Property(ppi.AReadFactor),$COMMA Readfactor: ,)]</label>
+                <label>[COLOR {{ theme.colors.accent_text }}]Buffer:[/COLOR] $INFO[Window.Property(ppi.Buffered)]% (% of Video cached)$INFO[Window.Property(ppi.BufferMB), (of ~, MB]$INFO[Window.Property(ppi.ReadFactor),$COMMA Readfactor:,x)]$INFO[Window.Property(ppi.AReadFactor),$COMMA Readfactor: ,)]</label>
                 <font>font14</font>
                 <shadowcolor>black</shadowcolor>
                 <visible>Player.HasVideo + !String.IsEmpty(Window.Property(ppi.Buffered))</visible>
@@ -441,7 +441,7 @@
         <width>1786</width>
         <height>{{ vscale(50) }}</height>
         <aligny>bottom</aligny>
-        <label>$INFO[System.CpuUsage,[COLOR FFE5A00D]$LOCALIZE[13271][/COLOR] ]</label>
+        <label>$INFO[System.CpuUsage,[COLOR {{ theme.colors.accent_text }}]$LOCALIZE[13271][/COLOR] ]</label>
         <font>font14</font>
         <shadowcolor>black</shadowcolor>
     </control>

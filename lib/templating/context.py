@@ -81,6 +81,13 @@ TEMPLATE_CONTEXTS = {
             "colors": {
                 "focus": "FFE5A00D",
                 "selected": "FFCC7B19",
+                # text: tags and labels that stand out, and the selected item's label while the focus is elsewhere
+                "accent_text": "FFE5A00D",
+                "selected_text": "FFCC7B19",
+                # the focused row of a menu with a header, the scrollbar of the user menu, the music seek bar
+                "menu_focus": "F3E5A00D",
+                "scrollbar_focus": "20E5A00D",
+                "music_progress": "FFAC5B00",
             },
             # the backdrop of screens that have no artwork of their own
             "background": {
@@ -440,6 +447,11 @@ TEMPLATE_CONTEXTS = {
             "colors": {
                 "focus": "FFFFFFFF",
                 "selected": "B3FFFFFF",
+                "accent_text": "FFFFFFFF",
+                "selected_text": "FFFFFFFF",
+                "menu_focus": "F3FFFFFF",
+                "scrollbar_focus": "33FFFFFF",
+                "music_progress": "B3FFFFFF",
             },
             "background": {
                 "fallback": "script.plex/home/background-fallback_black.png",

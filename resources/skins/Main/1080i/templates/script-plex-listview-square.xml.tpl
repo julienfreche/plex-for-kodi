@@ -190,7 +190,7 @@
                                     <align>left</align>
                                     <aligny>center</aligny>
                                     <textcolor>FFFFFFFF</textcolor>
-                                    <label>[B]$INFO[ListItem.Label][COLOR FFE5A00D]/[/COLOR][/B]</label>
+                                    <label>[B]$INFO[ListItem.Label][COLOR {{ theme.colors.accent_text }}]/[/COLOR][/B]</label>
                                 </control>
                             </control>
                         </control>
@@ -243,7 +243,7 @@
                                             <align>left</align>
                                             <aligny>center</aligny>
                                             <textcolor>FFFFFFFF</textcolor>
-                                            <label>[B]$INFO[ListItem.Label][COLOR FFE5A00D]/[/COLOR][/B]</label>
+                                            <label>[B]$INFO[ListItem.Label][COLOR {{ theme.colors.accent_text }}]/[/COLOR][/B]</label>
                                         </control>
                                     </control>
                                 </control>
@@ -379,7 +379,7 @@
                             <font>font10</font>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <textcolor>FFE5A00D</textcolor>
+                            <textcolor>{{ theme.colors.accent_text }}</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                     </control>
@@ -415,7 +415,7 @@
                             <font>font10</font>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <textcolor>FFE5A00D</textcolor>
+                            <textcolor>{{ theme.colors.accent_text }}</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                     </control>

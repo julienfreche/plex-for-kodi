@@ -51,7 +51,7 @@
         <font>font12</font>
         <align>left</align>
         <aligny>center</aligny>
-        <textcolor>FFE5A00D</textcolor>
+        <textcolor>{{ theme.colors.accent_text }}</textcolor>
         <label>$INFO[Window.Property(header)]</label>
     </control>
 

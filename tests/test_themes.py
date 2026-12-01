@@ -18,6 +18,11 @@ import os
 import re
 import shutil
 import tempfile
+
+try:
+    from unittest import mock
+except ImportError:  # py2
+    import mock
 import xml.etree.ElementTree as ET
 
 from lib import util
@@ -516,11 +521,29 @@ class ThemeColoursTest(RenderedThemesTestCase):
             self.assertIn('colordiffuse="{0}"'.format(self.FOCUS), self.rendered[theme]["settings"], theme)
 
     def test_cinema_draws_no_orange_fill_anywhere(self):
-        """Text may still be orange (the selected episode's label, debug overlays); fills are not."""
         for name, xml in self.rendered["cinema"].items():
             for colour in (self.FOCUS, self.SELECTED):
                 self.assertNotIn('colordiffuse="{0}"'.format(colour), xml, name)
                 self.assertNotIn("<colordiffuse>{0}</colordiffuse>".format(colour), xml, name)
+
+    def test_cinema_has_no_orange_text_either(self):
+        for name, xml in self.rendered["cinema"].items():
+            for colour in ("E5A00D", "CC7B19", "AC5B00"):
+                self.assertNotIn(colour, xml, name)
+
+    def test_plain_themes_keep_their_orange_text(self):
+        for theme in PLAIN_THEMES:
+            self.assertIn("<textcolor>FFE5A00D</textcolor>", self.rendered[theme]["episodes"], theme)
+            self.assertIn("<textcolor>FFCC7B19</textcolor>", self.rendered[theme]["episodes"], theme)
+            self.assertIn('colordiffuse="F3E5A00D"', self.rendered[theme]["dropdown_header"], theme)
+
+    def test_the_text_cursor_takes_the_themes_colour(self):
+        from lib.windows import kodigui
+        edit = kodigui.SafeControlEdit.__new__(kodigui.SafeControlEdit)
+        with mock.patch.object(util, "themeValue", lambda path, default=None: "FFFFFFFF"):
+            self.assertEqual("[COLOR FFFFFFFF]|[/COLOR]", edit.CURSOR)
+        with mock.patch.object(util, "themeValue", lambda path, default=None: None):
+            self.assertEqual("[COLOR FFCC7B19]|[/COLOR]", edit.CURSOR)
 
     def test_cinemas_selection_is_a_dimmer_white_than_its_focus(self):
         colours = theme_data("cinema")["colors"]

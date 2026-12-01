@@ -232,8 +232,8 @@
                 <font>font12</font>
                 <align>center</align>
                 <aligny>center</aligny>
-                <focusedcolor>FFE5A00D</focusedcolor>
-                <textcolor>FFE5A00D</textcolor>
+                <focusedcolor>{{ theme.colors.accent_text }}</focusedcolor>
+                <textcolor>{{ theme.colors.accent_text }}</textcolor>
                 <textoffsetx>15</textoffsetx>
                 <!-- The tight-radius twin of the _w texture the indicator uses (4px curve against its 12), and
                      9-sliced at exactly that: without a border the 100x100 source stretches to the pill's
@@ -692,7 +692,7 @@
                                         <height>{{ vscale(60) }}</height>
                                         <font>font12</font>
                                         <align>center</align>
-                                        <textcolor>FFCC7B19</textcolor>
+                                        <textcolor>{{ theme.colors.selected_text }}</textcolor>
                                         <label>$INFO[ListItem.Label]</label>
                                     </control>
                                     <control type="label">
@@ -703,7 +703,7 @@
                                         <height>{{ vscale(60) }}</height>
                                         <font>font12</font>
                                         <align>center</align>
-                                        <textcolor>FFCC7B19</textcolor>
+                                        <textcolor>{{ theme.colors.selected_text }}</textcolor>
                                         <label>$INFO[ListItem.Label2]</label>
                                     </control>
                                 </control>
