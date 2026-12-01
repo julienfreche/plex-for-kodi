@@ -512,6 +512,41 @@
             <orientation>horizontal</orientation>
             <scrolltime tween="quadratic" easing="out">200</scrolltime>
             <usecontrolcoords>true</usecontrolcoords>
+            {% if theme.home.refresh_button.show %}
+            <control type="button" id="205">
+                <width>66</width>
+                <height>{{ vscale(66) }}</height>
+                <texturefocus colordiffuse="{{ theme.colors.focus }}" border="10">script.plex/white-square-rounded.png</texturefocus>
+                <texturenofocus>-</texturenofocus>
+                <label> </label>
+                <onleft condition="Player.HasAudio">204</onleft>
+                <onleft condition="!Player.HasAudio">203</onleft>
+                <ondown>50</ondown>
+            </control>
+            <control type="group">
+                <posx>-66</posx>
+                <width>86</width>
+                <height>{{ vscale(66) }}</height>
+                <control type="image">
+                    <visible>!Control.HasFocus(205)</visible>
+                    <posx>18</posx>
+                    <posy>{{ vscale(18) }}</posy>
+                    <width>30</width>
+                    <height>{{ vscale(30) }}</height>
+                    <texture>{{ theme.home.refresh_button.icon }}</texture>
+                    <colordiffuse>99FFFFFF</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>Control.HasFocus(205)</visible>
+                    <posx>18</posx>
+                    <posy>{{ vscale(18) }}</posy>
+                    <width>30</width>
+                    <height>{{ vscale(30) }}</height>
+                    <texture>{{ theme.home.refresh_button.icon }}</texture>
+                    <colordiffuse>FF222222</colordiffuse>
+                </control>
+            </control>
+            {% endif %}
             <control type="button" id="201">
                 <width max="500">auto</width>
                 <height>{{ vscale(66) }}</height>

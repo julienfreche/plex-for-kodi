@@ -545,6 +545,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
     USER_MENU_GROUP_ID = 901
 
     PLAYER_STATUS_BUTTON_ID = 204
+    REFRESH_BUTTON_ID = 205
 
     # Hub base ID - hubs are dynamically generated starting from this ID
     HUB_BASE_ID = 400
@@ -2620,13 +2621,18 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                 self.setFocusId(self.USER_BUTTON_ID)
             elif controlID == self.USER_BUTTON_ID and action == xbmcgui.ACTION_MOVE_LEFT:
                 self.setFocusId(self.SERVER_BUTTON_ID)
+            elif controlID == self.SERVER_BUTTON_ID and action == xbmcgui.ACTION_MOVE_LEFT \
+                    and self.firstServerBarButtonID == self.REFRESH_BUTTON_ID:
+                self.setFocusId(self.REFRESH_BUTTON_ID)
+            elif controlID == self.REFRESH_BUTTON_ID and action == xbmcgui.ACTION_MOVE_RIGHT:
+                self.setFocusId(self.SERVER_BUTTON_ID)
             elif controlID == self.SEARCH_BUTTON_ID and action == xbmcgui.ACTION_MOVE_RIGHT:
                 if xbmc.getCondVisibility('Player.HasMedia + Control.IsVisible({0})'.format(self.PLAYER_STATUS_BUTTON_ID)):
                     self.setFocusId(self.PLAYER_STATUS_BUTTON_ID)
                 else:
-                    self.setFocusId(self.SERVER_BUTTON_ID)
+                    self.setFocusId(self.firstServerBarButtonID)
             elif controlID == self.PLAYER_STATUS_BUTTON_ID and action == xbmcgui.ACTION_MOVE_RIGHT:
-                self.setFocusId(self.SERVER_BUTTON_ID)
+                self.setFocusId(self.firstServerBarButtonID)
             elif 399 < controlID < 500:
                 if action.getId() in MOVE_SET or action in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU):
                     _continue = self.checkHubItem(controlID, action=action)
@@ -2745,6 +2751,8 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             self.setFocusId(self.USER_BUTTON_ID)
         elif controlID == self.PLAYER_STATUS_BUTTON_ID:
             self.showAudioPlayer()
+        elif controlID == self.REFRESH_BUTTON_ID:
+            self.refreshButtonClicked()
         elif 399 < controlID < 500:
             self.hubItemClicked(controlID)
         elif controlID == self.SEARCH_BUTTON_ID:
@@ -2990,6 +2998,18 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                 self._ignoreInput = False
 
         self.refreshLastSection(*args, **kwargs)
+
+    @property
+    def firstServerBarButtonID(self):
+        """The leftmost button of the server/user group: the refresh button where the theme has one."""
+        if util.themeValue('home.refresh_button.show'):
+            return self.REFRESH_BUTTON_ID
+        return self.SERVER_BUTTON_ID
+
+    def refreshButtonClicked(self):
+        """Reload the libraries and their hubs from the server, staying on the current library."""
+        if self.serverRefresh(section=self.lastSection):
+            self.setFocusId(self.REFRESH_BUTTON_ID)
 
     @busy.dialog()
     def serverRefresh(self, section=None):
@@ -3869,7 +3889,11 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             on_home = self.lastSection and self.lastSection.key is None
             has_cross = self.hasCrossSectionHubs(None) if on_home else False
 
-            if is_home:
+            if is_home and not on_home:
+                # Home's hubs arrived while a library is selected (a refresh that stays on that library):
+                # they are stored above and drawn when Home is selected, not over the library's hubs
+                pass
+            elif is_home:
                 if has_cross:
                     # Cross-section hubs need library data — defer drawing until all sources complete
                     pending_libs = getattr(self, '_pendingLibrarySections', -1)

@@ -217,6 +217,31 @@ class RenderedOutputTest(RenderedThemesTestCase):
                 self.assertEqual(set(), expected - actual, "{0}/{1} lost control ids".format(theme, name))
 
 
+class HomeRefreshButtonTest(RenderedThemesTestCase):
+    def test_plain_themes_have_none(self):
+        for theme in PLAIN_THEMES:
+            self.assertNotIn("205", controls_by_id(self.rendered[theme]["home"]), theme)
+
+    def test_cinema_has_one_left_of_the_server_name(self):
+        home = self.rendered["cinema"]["home"]
+        self.assertIn("205", controls_by_id(home))
+        self.assertLess(home.index('id="205"'), home.index('id="201"'))
+        self.assertIn(theme_data("cinema")["home"]["refresh_button"]["icon"], home)
+
+
+class PlayButtonSizeTest(RenderedThemesTestCase):
+    GROWS = 'effect="zoom" start="100" end="124"'
+
+    def test_modern_still_grows_the_focused_play_button(self):
+        self.assertIn(self.GROWS, self.rendered["modern"]["pre_play"])
+
+    def test_cinema_keeps_every_button_the_same_size(self):
+        for name, xml in self.rendered["cinema"].items():
+            if name == "user_select":
+                continue  # its avatar and keypad grow in every theme; they are not action buttons
+            self.assertNotIn(self.GROWS, xml, name)
+
+
 class ConditionalFadesTest(RenderedThemesTestCase):
     def test_a_fade_that_a_condition_switches_names_its_start(self):
         # Kodi starts a conditional fade at 0 unless told otherwise: one written with only end="0"
@@ -241,7 +266,8 @@ class CinemaThemeTest(RenderedThemesTestCase):
     def test_it_inherits_from_modern(self):
         modern = theme_data("modern")
         self.assertEqual(modern["assets"], self.data["assets"])
-        self.assertEqual(modern["buttons"], self.data["buttons"])
+        # the buttons are Modern's, except that the focused Play button does not grow
+        self.assertEqual(dict(modern["buttons"], zoomPlayButton=False), self.data["buttons"])
 
     def test_artwork_is_masked_on_every_screen_that_shows_it(self):
         for name in ("home", "pre_play", "seasons", "episodes", "posters", "person"):

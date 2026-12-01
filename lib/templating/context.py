@@ -192,6 +192,13 @@ TEMPLATE_CONTEXTS = {
             },
 
             # specific interface config
+            "home": {
+                # a button left of the server name that reloads the libraries and their hubs from the server
+                "refresh_button": {
+                    "show": False,
+                    "icon": "script.plex/user_select/refresh.png",
+                },
+            },
             "hubs": {
                 # optional diffuse textures rounding (or otherwise shaping) the artwork of hub items, per item shape
                 "masks": {
@@ -421,6 +428,15 @@ TEMPLATE_CONTEXTS = {
         "cinema": {
             "INHERIT": "modern",
             "template_dir": "cinema",
+            "buttons": {
+                # every action button keeps its size when focused
+                "zoomPlayButton": False,
+            },
+            "home": {
+                "refresh_button": {
+                    "show": True,
+                },
+            },
             "colors": {
                 "focus": "FFFFFFFF",
                 "selected": "B3FFFFFF",
