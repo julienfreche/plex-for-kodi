@@ -66,7 +66,7 @@
     {# The selection marker: two round caps and a stretched middle. Python gives each part one conditional
        animation per section (lib/windows/sectionbar.py), so the marker glides when the selection changes. #}
     <control type="group">
-        <visible>!String.IsEmpty(Container(101).ListItem.Property(item))</visible>
+        <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body %}
         <control type="group" id="3781">
             <control type="image">
@@ -117,9 +117,22 @@
     {# One label per section in three states; Python sets each one's position and width. More sections than
        this are not drawn; the row does not scroll. #}
     {% for i in range(12) %}
+    <!-- measures the label: sized by Kodi, read by Python, never seen -->
+    <control type="button" id="{{ i + 3760 }}">
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item))</visible>
+        <posy>-400</posy>
+        <width min="{{ theme.home.section_bar.min }}" max="{{ theme.home.section_bar.max }}">auto</width>
+        <height>{{ vscale(64) }}</height>
+        <font>font12</font>
+        <textoffsetx>{{ theme.home.section_bar.padding }}</textoffsetx>
+        <textcolor>00FFFFFF</textcolor>
+        <texturenofocus>-</texturenofocus>
+        <texturefocus>-</texturefocus>
+        <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
+    </control>
     <!-- other section -->
     <control type="button" id="{{ i + 3700 }}">
-        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + !Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }})</visible>
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + !Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
@@ -132,7 +145,7 @@
     </control>
     <!-- selected section while the focus is elsewhere -->
     <control type="button" id="{{ i + 3720 }}">
-        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !Control.HasFocus(101)</visible>
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !Control.HasFocus(101) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
@@ -145,7 +158,7 @@
     </control>
     <!-- focused section -->
     <control type="button" id="{{ i + 3740 }}">
-        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + Control.HasFocus(101)</visible>
+        <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + Control.HasFocus(101) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>

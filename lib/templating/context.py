@@ -214,8 +214,7 @@ TEMPLATE_CONTEXTS = {
                     "glide": False,
                     "x": 60,            # of the bar, in window coordinates
                     "width": 1800,
-                    "em": 25,           # font size of the labels in px (font12)
-                    "padding": 30,
+                    "padding": 30,      # each side of a label
                     "gap": 8,
                     "min": 96,
                     "max": 420,

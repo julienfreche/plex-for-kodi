@@ -7,56 +7,28 @@ each label ended up, so a marker cannot follow the selection. Here the row is la
 every label gets a slot, and the marker gets one conditional animation per slot. Kodi runs those animations
 whenever the section list's selection changes, so the marker moves without any further Python involvement.
 
-The marker is three images: two caps and a body. Only the body is stretched (zoom), which keeps the caps round.
+The width of each slot is not guessed: the template carries one invisible, auto-sized label per section, and
+Kodi reports the width it gave it. That keeps the bar right under any skin font.
 
-Text widths are estimated from the advance widths of Noto Sans, the font Kodi's default skin (and therefore
-this add-on) uses; the slot's padding absorbs the error.
+The marker is three images: two caps and a body. Only the body is stretched (zoom), which keeps the caps round.
 """
 from __future__ import absolute_import, division
 
-import unicodedata
-
-# The controls a template has to provide. Labels: the first control of each of the three label variants (other,
-# selected, focused), one control per section after it. Marker: the group of each cap, the group and the two
+# The controls a template has to provide. Measure: the first of the invisible auto-sized labels, one per section
+# after it. Labels: the first control of each of the three label variants (other, selected, focused), likewise.
+# Marker: the group of each cap, the group and the two
 # images (unfocused, focused) of the body.
+MEASURE_ID = 3760
 LABEL_IDS = (3700, 3720, 3740)
 MAX_SECTIONS = 12
 MARKER_IDS = {"left": 3781, "body": 3782, "stretch": (3783, 3784), "right": 3785}
 
-# advance widths in 1/1000 em, Noto Sans Regular
-_WIDTHS = dict(zip("abcdefghijklmnopqrstuvwxyz", (
-    561, 615, 480, 615, 564, 344, 615, 618, 258, 258, 534, 258, 935,
-    618, 605, 615, 615, 413, 479, 361, 618, 508, 786, 529, 510, 470)))
-_WIDTHS.update(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
-    639, 650, 632, 730, 556, 519, 728, 741, 339, 273, 619, 524, 907,
-    760, 781, 605, 781, 622, 549, 556, 731, 600, 931, 586, 566, 572)))
-_WIDTHS.update({c: 572 for c in "0123456789"})
-_WIDTHS.update({" ": 260, ".": 268, ",": 268, ":": 268, "'": 225, "-": 322, "&": 732, "/": 372, "(": 300, ")": 300})
-_DEFAULT_WIDTH = 600
-
-
-def textWidth(text, em):
-    """Estimated width in pixels of text set at a font size of em pixels."""
-    total = 0
-    for char in unicodedata.normalize("NFD", text):
-        if unicodedata.combining(char):
-            continue
-        total += _WIDTHS.get(char, _DEFAULT_WIDTH)
-    return total * em / 1000.0
-
-
-def layout(labels, config):
+def layout(widths, config):
     """
-    [(x, width)] of each label's slot, the row centred in config["width"].
-
-    config: em (font size in px), padding (each side of the text), gap (between slots), min and max (slot width),
-    width (of the whole bar).
+    [(x, width)] of each section's slot from the measured widths of their labels, the row centred in
+    config["width"] with config["gap"] between slots.
     """
-    widths = []
-    for label in labels:
-        width = int(round(textWidth(label, config["em"]) + 2 * config["padding"]))
-        widths.append(max(config["min"], min(config["max"], width)))
-
+    widths = [int(round(width)) for width in widths]
     total = sum(widths) + config["gap"] * max(0, len(widths) - 1)
     x = int(round((config["width"] - total) / 2.0))
     slots = []

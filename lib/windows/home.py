@@ -3577,18 +3577,39 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             except Exception as e:
                 util.DEBUG_LOG("Couldn't clear cache: {}", e)
 
-    def layoutSectionBar(self):
+    def layoutSectionBar(self, attempt=0):
         """
         Position the section labels and tell the selection marker where each of them is. Only for themes whose
         section bar is laid out here (home.section_bar.glide); called whenever the list's content changes.
+
+        The widths come from Kodi, which sizes one invisible label per section. It does that when it next draws
+        the window, so the layout runs a moment after the change and again if a label was not sized yet.
         """
         config = util.themeValue('home.section_bar')
         if not config or not config.get('glide'):
             return
 
-        labels = [mli.getLabel() for mli in self.sectionList if mli.getProperty('item')][:self.SECTION_BAR_MAX]
-        slots = sectionbar.layout(labels, config)
+        timer = getattr(self, '_sectionBarTimer', None)
+        if timer:
+            timer.cancel()
+        timer = threading.Timer(0.15 if not attempt else 0.3, self._layoutSectionBar, (config, attempt))
+        timer.daemon = True
+        self._sectionBarTimer = timer
+        timer.start()
+
+    def _layoutSectionBar(self, config, attempt=0):
+        if self._shuttingDown:
+            return
+
         try:
+            count = min(len([mli for mli in self.sectionList if mli.getProperty('item')]), self.SECTION_BAR_MAX)
+            # a fresh window object: the add-on's own caches each control's width from when it was first looked up
+            window = xbmcgui.Window(self._winID)
+            widths = [window.getControl(sectionbar.MEASURE_ID + index).getWidth() for index in range(count)]
+            if not all(widths) and attempt < 5:
+                return self.layoutSectionBar(attempt + 1)
+
+            slots = sectionbar.layout(widths, config)
             for index, (x, width) in enumerate(slots):
                 for first_id in self.SECTION_BAR_LABEL_IDS:
                     control = self.getControl(first_id + index)
@@ -3604,6 +3625,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             self.getControl(ids['right']).setAnimations(animations['right'])
             for control_id in ids['stretch']:
                 self.getControl(control_id).setAnimations(animations['stretch'])
+            self.setProperty('section.bar.ready', '1')
         except Exception:
             # a template without these controls; the bar then simply isn't laid out
             util.ERROR('Section bar layout failed')

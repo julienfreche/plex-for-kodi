@@ -372,6 +372,11 @@ class CinemaThemeTest(RenderedThemesTestCase):
         for first_id in sectionbar.LABEL_IDS:
             for index in range(sectionbar.MAX_SECTIONS):
                 self.assertIn(str(first_id + index), ids)
+            self.assertIn(str(sectionbar.MEASURE_ID + index), ids)
+        # the measuring labels are sized by Kodi with the padding and limits of the theme
+        measure = ids[str(sectionbar.MEASURE_ID)]
+        self.assertEqual("auto", measure.findtext("width"))
+        self.assertEqual(str(self.data["home"]["section_bar"]["padding"]), measure.findtext("textoffsetx"))
         marker = sectionbar.MARKER_IDS
         for control_id in (marker["left"], marker["body"], marker["right"]) + tuple(marker["stretch"]):
             self.assertIn(str(control_id), ids)
