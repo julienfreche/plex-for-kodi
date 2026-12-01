@@ -92,6 +92,10 @@ TEMPLATE_CONTEXTS = {
             # the backdrop of screens that have no artwork of their own
             "background": {
                 "fallback": "script.plex/home/background-fallback.png",
+                # an opaque grey texture multiplied into the backdrop (a scrim without a layer of its own)
+                "diffuse": None,
+                # the black image below the backdrop; a theme whose backdrop always covers the screen can drop it
+                "black_base": True,
             },
 
             # Kodi label markup wrapped around headings and badges that are set in capitals
@@ -207,6 +211,9 @@ TEMPLATE_CONTEXTS = {
                 },
             },
             "hubs": {
+                # an opaque texture drawn below each artwork in place of the item type's placeholder icon. Under
+                # masked (rounded) artwork it keeps the GPU from shading the backdrop behind every card.
+                "placeholder": None,
                 # optional diffuse textures rounding (or otherwise shaping) the artwork of hub items, per item shape
                 "masks": {
                     "poster": None,
@@ -455,6 +462,8 @@ TEMPLATE_CONTEXTS = {
             },
             "background": {
                 "fallback": "script.plex/home/background-fallback_black.png",
+                "diffuse": "script.plex/cinema/scrim.png",
+                "black_base": False,
             },
             "indicators": {
                 "background": "script.plex/cinema/indicator-bg.png",
@@ -619,6 +628,7 @@ TEMPLATE_CONTEXTS = {
                 },
             },
             "hubs": {
+                "placeholder": "script.plex/cinema/placeholder.png",
                 "masks": {
                     "poster": "script.plex/cinema/mask-poster.png",
                     "square": "script.plex/cinema/mask-square.png",

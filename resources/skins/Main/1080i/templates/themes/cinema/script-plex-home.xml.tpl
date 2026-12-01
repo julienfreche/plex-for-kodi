@@ -112,22 +112,6 @@
     <visible>!String.IsEmpty(Window(10000).Property(script.plex.off.sections))</visible>
     <animation effect="fade" start="0" end="100" time="200">Visible</animation>
     <animation effect="fade" start="100" end="0" time="150">Hidden</animation>
-    <control type="image">
-        <posx>0</posx>
-        <posy>0</posy>
-        <width>1400</width>
-        <height>1080</height>
-        <texture>script.plex/cinema/fade-left.png</texture>
-        <colordiffuse>D9000000</colordiffuse>
-    </control>
-    <control type="image">
-        <posx>0</posx>
-        <posy>{{ vscale(430) }}</posy>
-        <width>1920</width>
-        <height>{{ vscale(650) }}</height>
-        <texture>script.plex/cinema/fade-bottom.png</texture>
-        <colordiffuse>E6000000</colordiffuse>
-    </control>
     <control type="label">
         <visible>String.IsEmpty(Window.Property(focused.logo))</visible>
         <posx>60</posx>

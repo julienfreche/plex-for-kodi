@@ -67,7 +67,7 @@
                             <posy>0</posy>
                             <width>263</width>
                             <height>{{ vscale(388) }}</height>
-                            <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                            <texture{% if theme.hubs.placeholder %}>{{ theme.hubs.placeholder }}{% else %}{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
                         </control>
                         <control type="image">
                             <posx>0</posx>
@@ -138,7 +138,7 @@
                                 <posy>0</posy>
                                 <width>263</width>
                                 <height>{{ vscale(388) }}</height>
-                                <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                                <texture{% if theme.hubs.placeholder %}>{{ theme.hubs.placeholder }}{% else %}{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
                             </control>
                             <control type="image">
                                 <posx>0</posx>

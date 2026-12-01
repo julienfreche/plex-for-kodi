@@ -37,7 +37,7 @@
                 <posy>0</posy>
                 <width>532</width>
                 <height>{{ vscale(299) }}</height>
-                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
+                <texture{% if theme.hubs.placeholder %}>{{ theme.hubs.placeholder }}{% else %}{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
             </control>
             <control type="image">
                 <posx>0</posx>

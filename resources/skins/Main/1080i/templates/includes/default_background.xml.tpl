@@ -1,7 +1,7 @@
 <control type="group">
     <visible>String.IsEmpty(Window.Property(use_solid_background))</visible>
     <control type="image">
-        <visible>String.IsEmpty(Window.Property(use_bg_fallback))</visible>
+        <visible>String.IsEmpty(Window.Property(use_bg_fallback)){% if not theme.background.black_base %} + String.IsEmpty(Window.Property(dynamic_backgrounds)){% endif %}</visible>
         <posx>0</posx>
         <posy>0</posy>
         <width>1920</width>
@@ -14,7 +14,7 @@
         <posy>0</posy>
         <width>1920</width>
         <height>1080</height>
-        <texture background="true">{{ theme.background.fallback }}</texture>
+        <texture background="true"{% if theme.background.diffuse %} diffuse="{{ theme.background.diffuse }}"{% endif %}>{{ theme.background.fallback }}</texture>
         {% include "includes/scale_background.xml.tpl" %}
     </control>
     <control type="image">
@@ -23,7 +23,7 @@
         <posy>0</posy>
         <width>1920</width>
         <height>1080</height>
-        <texture background="true" fallback="script.plex/home/background-fallback_black.png">$INFO[Window.Property(background_static)]</texture>
+        <texture background="true"{% if theme.background.diffuse %} diffuse="{{ theme.background.diffuse }}"{% endif %} fallback="script.plex/home/background-fallback_black.png">$INFO[Window.Property(background_static)]</texture>
         {% include "includes/scale_background.xml.tpl" %}
     </control>
     <control type="image">
@@ -33,7 +33,7 @@
         <width>1920</width>
         <height>1080</height>
         <fadetime>1000</fadetime>
-        <texture background="true">{{ background_source|default("$INFO[Window.Property(background)]") }}</texture>
+        <texture background="true"{% if theme.background.diffuse %} diffuse="{{ theme.background.diffuse }}"{% endif %}>{{ background_source|default("$INFO[Window.Property(background)]") }}</texture>
         {% include "includes/scale_background.xml.tpl" %}
     </control>
 </control>

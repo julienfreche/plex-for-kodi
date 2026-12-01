@@ -288,8 +288,41 @@ class CinemaThemeTest(RenderedThemesTestCase):
 
     def test_every_screen_gets_the_scrim(self):
         for name in ("home", "pre_play", "seasons", "episodes", "posters"):
-            self.assertIn("script.plex/cinema/fade-left.png", self.cinema[name], name)
-            self.assertIn("script.plex/cinema/fade-bottom.png", self.cinema[name], name)
+            self.assertIn('diffuse="script.plex/cinema/scrim.png"', self.cinema[name], name)
+
+    # Each of the next three keeps the GPU from shading full-screen pixels more than once. At 4K on the
+    # box's Mali-G52 the first version of this theme lost a quarter of the frame rate to them.
+    def test_the_scrim_is_part_of_the_backdrop_not_a_layer_over_it(self):
+        for name, xml in self.cinema.items():
+            for el in ET.fromstring(xml).iter("control"):
+                texture = el.findtext("texture") or ""
+                if "cinema/fade-" in texture:
+                    # the player's bands are the only gradients left, and they are not full-screen
+                    self.assertEqual("seek_dialog", name, texture)
+
+    def test_the_scrim_and_the_card_placeholder_are_opaque_images(self):
+        import struct
+        media = os.path.join(REPO_ROOT, "resources", "skins", "Main", "media")
+        for path in (self.data["background"]["diffuse"], self.data["hubs"]["placeholder"]):
+            with open(os.path.join(media, path), "rb") as fp:
+                header = fp.read(26)
+            # PNG colour type 2 is RGB without alpha: Kodi draws such a texture without blending
+            self.assertEqual(2, struct.unpack(">B", header[25:26])[0], path)
+
+    def test_masked_artwork_sits_on_an_opaque_card(self):
+        placeholder = self.data["hubs"]["placeholder"]
+        for name in ("home", "posters", "squares", "search"):
+            xml = self.cinema[name]
+            self.assertIn("<texture>{0}</texture>".format(placeholder), xml, name)
+            # the placeholder that used to carry the mask is gone: no image is masked twice
+            self.assertNotRegex(xml, r'diffuse="[^"]*mask-[^"]*">\$INFO\[ListItem\.Property\(thumb\.fallback\)\]', name)
+
+    def test_plain_themes_keep_the_type_placeholder_and_the_black_base(self):
+        for theme in PLAIN_THEMES:
+            home = self.rendered[theme]["home"]
+            self.assertIn("$INFO[ListItem.Property(thumb.fallback)]</texture>", home, theme)
+            self.assertNotIn("diffuse=", home.split('id="50"')[0], theme)
+            self.assertIn("<visible>String.IsEmpty(Window.Property(use_bg_fallback))</visible>", home, theme)
 
     def test_the_action_buttons_sit_in_one_place_on_all_detail_screens(self):
         film = controls_by_id(self.cinema["pre_play"])["300"]
