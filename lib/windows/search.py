@@ -117,10 +117,18 @@ class SearchDialog(kodigui.BaseDialog, windowutils.UtilMixin):
         self.setProperty('search.scope', T(35052, 'Searching {}').format(server.name) if server else '')
 
         self.barSections = []
+        seen = set()
         home = windowutils.HOME
         for mli in (getattr(home, 'sectionList', None) or []):
-            if mli.dataSource is not None and mli.getProperty('item'):
-                self.barSections.append((mli.label, mli.dataSource))
+            if mli.dataSource is None or not mli.getProperty('item'):
+                continue
+            # going home selects a section by its key; a pinned view shares its library's and could not be told
+            # apart from it, so only the first section of a key is offered
+            key = getattr(mli.dataSource, 'key', None)
+            if key in seen:
+                continue
+            seen.add(key)
+            self.barSections.append((mli.label, mli.dataSource))
 
         for i in range(self.SECTION_BAR_MAX):
             self.setProperty('section.bar.{0}'.format(i), self.barSections[i][0] if i < len(self.barSections) else '')

@@ -238,6 +238,10 @@ TEMPLATE_CONTEXTS = {
 
             # specific interface config
             "home": {
+                # publish the focused hub item as window properties (focused.title, .subtitle, .meta, .summary,
+                # .logo) for a template that describes it outside of its hub. Costs a request per new item for
+                # the logo, so it is off unless a theme shows them.
+                "focused_item": False,
                 # milliseconds the focus has to rest on a hub item before the backdrop follows it (0: at once)
                 "backdrop_delay": 0,
                 # a section bar laid out by Python (lib/windows/sectionbar.py) whose selection marker glides
@@ -247,6 +251,7 @@ TEMPLATE_CONTEXTS = {
                     "x": 60,            # of the bar, in window coordinates
                     "width": 1800,
                     "padding": 30,      # each side of a label
+                    "max_sections": 24, # sections drawn; the list itself can hold more
                     "gap": 8,
                     "min": 96,
                     "max": 420,
@@ -502,6 +507,7 @@ TEMPLATE_CONTEXTS = {
                 },
             },
             "home": {
+                "focused_item": True,
                 "backdrop_delay": 300,
                 "section_bar": {
                     "glide": True,

@@ -851,6 +851,61 @@ def clearLogoAspect(item, logo):
     return ratio
 
 
+class Debouncer(object):
+    """
+    Runs function(*args) once, `delay` seconds after the latest call(): a newer call replaces a pending one.
+
+    For work that should follow the user's last input and not every input on the way there. One thread per
+    instance, started on first use; it ends when Kodi shuts down.
+    """
+    def __init__(self, function, name=None):
+        self.function = function
+        self.name = name or 'Debouncer:{0}'.format(getattr(function, '__name__', function))
+        self._cond = threading.Condition()
+        self._pending = None
+        self._thread = None
+
+    def call(self, delay, *args):
+        with self._cond:
+            self._pending = (time.time() + delay, args)
+            self._cond.notify()
+        self._start()
+
+    def cancel(self):
+        with self._cond:
+            self._pending = None
+
+    def flush(self):
+        """Run what is pending right now, in the caller's thread."""
+        with self._cond:
+            pending, self._pending = self._pending, None
+        if pending:
+            self.function(*pending[1])
+
+    def _start(self):
+        if self._thread and self._thread.is_alive():
+            return
+        self._thread = threading.Thread(target=self._run, name=self.name)
+        self._thread.daemon = True
+        self._thread.start()
+
+    def _run(self):
+        while not MONITOR.abortRequested():
+            with self._cond:
+                if self._pending is None:
+                    self._cond.wait(1.0)
+                    continue
+                remaining = self._pending[0] - time.time()
+                if remaining > 0:
+                    self._cond.wait(min(remaining, 1.0))
+                    continue
+                args, self._pending = self._pending[1], None
+            try:
+                self.function(*args)
+            except Exception:
+                ERROR('{0} failed'.format(self.name))
+
+
 def themeValue(path, default=None):
     """
     A value of the active theme by its dotted path, e.g. "clear_logo.width", or default when the theme has

@@ -1282,6 +1282,9 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
         (the timeline's end was hit). Mirrors determineSkipStep without advancing it.
         """
         steps = self.skipSteps[direction]
+        if not steps:
+            # Kodi's seek steps can be configured without a step in one direction
+            return None
         if len(steps) == 1:
             return abs(steps[0])
 
@@ -1291,6 +1294,8 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
             if self._forcedLastSkipAmount is not None:
                 return abs(self._forcedLastSkipAmount)
             other = self.skipSteps[self._lastSkipDirection]
+            if not other:
+                return abs(steps[0])
             return abs(other[min(self._atSkipStep, len(other) - 1)])
 
         if self._forcedLastSkipAmount is not None:

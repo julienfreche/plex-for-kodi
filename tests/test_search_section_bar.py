@@ -131,3 +131,17 @@ class SectionBarTest(KodiTestCase):
         ids = range(SearchDialog.SECTION_BAR_FIRST_ID, SearchDialog.SECTION_BAR_FIRST_ID + SearchDialog.SECTION_BAR_MAX)
         self.assertFalse(set(ids) & set(SearchDialog.SECTION_BUTTONS))
         self.assertFalse([i for i in ids if 1000 < i < 1037 or 2099 < i < 2200 or i in (951, 952, 953)])
+
+
+class PinnedViewsTest(KodiTestCase):
+    def test_a_view_sharing_its_librarys_key_is_not_offered(self):
+        """Going home selects a section by key, so a pinned view could only ever lead to its library."""
+        movies, pinned = FakeSection("1", "Movies"), FakeSection("1", "Movies: Collections")
+        home = FakeHome([FakeItem("Home", FakeSection(None, "Home")), FakeItem("Movies", movies),
+                         FakeItem("Movies: Collections", pinned), FakeItem("TV Shows", FakeSection("2", "TV Shows"))])
+        with mock.patch.object(windowutils, "HOME", home), \
+                mock.patch.object(plexapp, "SERVERMANAGER", FakeServerManager(FakeServer())):
+            dlg = searchDialog()
+            dlg.setupSectionBar()
+        self.assertEqual(["Home", "Movies", "TV Shows"], [label for label, _ in dlg.barSections])
+        self.assertEqual("", dlg.properties["section.bar.3"])

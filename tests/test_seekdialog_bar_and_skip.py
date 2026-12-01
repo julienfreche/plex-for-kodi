@@ -81,6 +81,14 @@ class SkipStepPreviewTest(ThemedEngineTestCase):
         step = dlg.determineSkipStep(direction)
         return promised, step
 
+    def test_seek_steps_without_one_direction_do_not_break_the_dialog(self):
+        # Kodi's seek steps are the user's: they can hold forward steps only
+        dlg = seekDialog({"negative": [], "positive": [10000, 30000]})
+        self.assertEqual(("", "10s"), (dlg.properties["skip.next.back"], dlg.properties["skip.next.forward"]))
+        self.assertIsNone(dlg.peekSkipStep("negative"))
+        dlg.determineSkipStep("positive")
+        self.assertEqual("30s", dlg.properties["skip.next.forward"])
+
     def test_labels_start_at_the_first_step(self):
         dlg = seekDialog()
         self.assertEqual(("10s", "10s"), (dlg.properties["skip.next.back"], dlg.properties["skip.next.forward"]))

@@ -11,31 +11,51 @@ The width of each slot is not guessed: the template carries one invisible, auto-
 Kodi reports the width it gave it. That keeps the bar right under any skin font.
 
 The marker is three images: two caps and a body. Only the body is stretched (zoom), which keeps the caps round.
+
+A row wider than the bar is slid as a whole, by the same kind of animation, so the selected section stays in
+view.
 """
 from __future__ import absolute_import, division
 
-# The controls a template has to provide. Measure: the first of the invisible auto-sized labels, one per section
-# after it. Labels: the first control of each of the three label variants (other, selected, focused), likewise.
-# Marker: the group of each cap, the group and the two
-# images (unfocused, focused) of the body.
-MEASURE_ID = 3760
-LABEL_IDS = (3700, 3720, 3740)
-MAX_SECTIONS = 12
-MARKER_IDS = {"left": 3781, "body": 3782, "stretch": (3783, 3784), "right": 3785}
+# The controls a template has to provide, each kind numbered from its first id, one per section.
+# Measure: invisible auto-sized labels. Labels: the three variants of a section's label (other, selected,
+# focused). Strip: the group holding labels and marker, which is slid when the row is wider than the bar.
+# Marker: the group of each cap, and the group and the two images (unfocused, focused) of the body.
+MAX_SECTIONS = 30  # room in the id ranges; a theme draws home.section_bar.max_sections of them
+LABEL_IDS = (3700, 3730, 3760)
+MEASURE_ID = 3790
+STRIP_ID = 3680
+MARKER_IDS = {"left": 3681, "body": 3682, "stretch": (3683, 3684), "right": 3685}
+
 
 def layout(widths, config):
     """
-    [(x, width)] of each section's slot from the measured widths of their labels, the row centred in
-    config["width"] with config["gap"] between slots.
+    ([(x, width)], [offset]): each section's slot from the measured width of its label, and how far the whole
+    row has to be slid while that section is selected.
+
+    A row that fits config["width"] is centred and never slides. A wider one starts at the bar's left edge and
+    is slid to keep the selected section in the middle, without ever leaving a gap at either end.
     """
     widths = [int(round(width)) for width in widths]
     total = sum(widths) + config["gap"] * max(0, len(widths) - 1)
-    x = int(round((config["width"] - total) / 2.0))
-    slots = []
+    fits = total <= config["width"]
+    x = int(round((config["width"] - total) / 2.0)) if fits else 0
+    slots, offsets = [], []
     for width in widths:
         slots.append((x, width))
+        if fits:
+            offsets.append(0)
+        else:
+            centred = int(round(config["width"] / 2.0 - (x + width / 2.0)))
+            offsets.append(max(config["width"] - total, min(0, centred)))
         x += width + config["gap"]
-    return slots
+    return slots, offsets
+
+
+def stripAnimations(offsets, condition, time=200):
+    """The slides that keep the selected section in view: one per section whose offset is not 0."""
+    return [("conditional", "effect=slide end={0},0 time={1} tween=sine easing=inout condition={2}".format(
+        offset, time, condition.format(number))) for number, offset in enumerate(offsets, 1) if offset]
 
 
 def markerAnimations(slots, cap, body, condition, time=200):

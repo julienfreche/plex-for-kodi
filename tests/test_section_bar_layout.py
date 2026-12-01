@@ -34,22 +34,61 @@ class LayoutTest(KodiTestCase):
 
     def setUp(self):
         super(LayoutTest, self).setUp()
-        self.slots = sectionbar.layout(self.WIDTHS, CONFIG)
+        self.slots, self.offsets = sectionbar.layout(self.WIDTHS, CONFIG)
 
     def test_every_slot_has_the_width_kodi_measured(self):
         self.assertEqual(self.WIDTHS, [width for _, width in self.slots])
 
-    def test_the_row_is_centred_in_the_bar(self):
+    def test_a_row_that_fits_is_centred_and_never_slides(self):
         left = self.slots[0][0]
         right = CONFIG["width"] - (self.slots[-1][0] + self.slots[-1][1])
         self.assertLessEqual(abs(left - right), 1)
+        self.assertEqual([0] * len(self.WIDTHS), self.offsets)
 
     def test_slots_follow_each_other_with_the_gap(self):
         for (x, width), (next_x, _) in zip(self.slots, self.slots[1:]):
             self.assertEqual(x + width + CONFIG["gap"], next_x)
 
     def test_no_sections_no_slots(self):
-        self.assertEqual([], sectionbar.layout([], CONFIG))
+        self.assertEqual(([], []), sectionbar.layout([], CONFIG))
+
+
+class WideRowTest(KodiTestCase):
+    """More or longer sections than the bar holds: the row slides with the selection."""
+    WIDTHS = [220] * 14
+
+    def setUp(self):
+        super(WideRowTest, self).setUp()
+        self.slots, self.offsets = sectionbar.layout(self.WIDTHS, CONFIG)
+        self.total = self.slots[-1][0] + self.slots[-1][1]
+        self.assertGreater(self.total, CONFIG["width"])
+
+    def test_it_starts_at_the_bars_left_edge(self):
+        self.assertEqual(0, self.slots[0][0])
+        self.assertEqual(0, self.offsets[0])
+
+    def test_every_selected_section_is_inside_the_bar(self):
+        for (x, width), offset in zip(self.slots, self.offsets):
+            self.assertGreaterEqual(x + offset, 0)
+            self.assertLessEqual(x + width + offset, CONFIG["width"])
+
+    def test_the_row_never_leaves_a_gap_at_either_end(self):
+        for offset in self.offsets:
+            self.assertLessEqual(offset, 0)
+            self.assertGreaterEqual(self.total + offset, CONFIG["width"])
+        self.assertEqual(CONFIG["width"], self.total + self.offsets[-1])
+
+    def test_a_section_in_the_middle_is_centred(self):
+        x, width = self.slots[7]
+        self.assertAlmostEqual(CONFIG["width"] / 2.0, x + width / 2.0 + self.offsets[7], delta=1)
+
+    def test_only_sections_that_move_the_row_get_a_slide(self):
+        condition = "Integer.IsEqual(Container(101).CurrentItem,{0})"
+        animations = sectionbar.stripAnimations(self.offsets, condition)
+        self.assertEqual(len([o for o in self.offsets if o]), len(animations))
+        self.assertIn("effect=slide end={0},0 ".format(self.offsets[-1]), animations[-1][1])
+        self.assertIn("condition=Integer.IsEqual(Container(101).CurrentItem,14)", animations[-1][1])
+        self.assertEqual([], sectionbar.stripAnimations([0, 0, 0], condition))
 
 
 class MarkerAnimationsTest(KodiTestCase):
@@ -92,85 +131,58 @@ class Item(object):
         return "1" if name == "item" and self.is_item else ""
 
 
-class Timer(object):
-    """Stands in for threading.Timer: records, fires on demand."""
-    created = []
-
-    def __init__(self, interval, function, args=()):
-        self.interval, self.function, self.args = interval, function, args
-        self.cancelled = False
-        Timer.created.append(self)
-
-    def start(self):
-        pass
-
-    def cancel(self):
-        self.cancelled = True
-
-    def fire(self):
-        self.function(*self.args)
-
-
 class HomeLayoutTest(KodiTestCase):
     WIDTHS = [131, 143, 172, 254, 142]
 
     def setUp(self):
         super(HomeLayoutTest, self).setUp()
-        Timer.created = []
         self.measured = dict((sectionbar.MEASURE_ID + i, w) for i, w in enumerate(self.WIDTHS))
         kodi_window = mock.Mock()
         kodi_window.getControl = lambda cid: mock.Mock(getWidth=lambda: self.measured.get(cid, 0))
-        for patch in (mock.patch.object(home.threading, "Timer", Timer),
+        for patch in (mock.patch.object(util.Debouncer, "_start", lambda debouncer: None),
                       mock.patch.object(home.xbmcgui, "Window", lambda win_id: kodi_window)):
             patch.start()
             self.addCleanup(patch.stop)
 
-    def window(self):
+    def window(self, labels=LABELS):
         win = HomeWindow.__new__(HomeWindow)
         win._winID = 13000
         win._shuttingDown = False
-        win.sectionList = [Item(label) for label in LABELS] + [Item("", is_item=False)] * 3
+        win.sectionList = [Item(label) for label in labels] + [Item("", is_item=False)] * 3
         win.controls = {}
         win.getControl = lambda control_id: win.controls.setdefault(control_id, mock.Mock())
         win.setProperty = mock.Mock()
         return win
 
-    def theme(self, glide):
-        config = dict(CONFIG, glide=glide)
+    def theme(self, glide=True, **config):
+        config = dict(CONFIG, glide=glide, **config)
         return mock.patch.object(util, "themeValue",
                                  lambda path, default=None: config if path == "home.section_bar" else default)
 
-    def laid_out(self, win):
-        with self.theme(True):
-            win.layoutSectionBar()
-            while Timer.created and not win.setProperty.called and len(Timer.created) < 10:
-                Timer.created[-1].fire()
-        return win
+    def draw(self, win):
+        """Kodi draws the window; what was waiting for that runs."""
+        win._sectionBarDebouncer.flush()
 
     def test_nothing_is_touched_in_themes_without_the_bar(self):
         win = self.window()
-        with self.theme(False):
+        with self.theme(glide=False):
             win.layoutSectionBar()
         self.assertEqual({}, win.controls)
-        self.assertEqual([], Timer.created)
+        self.assertFalse(hasattr(win, "_sectionBarDebouncer"))
 
     def test_the_layout_waits_for_kodi_to_size_the_labels(self):
         win = self.window()
-        with self.theme(True):
+        with self.theme():
             win.layoutSectionBar()
         self.assertEqual({}, win.controls)
-        self.assertEqual(1, len(Timer.created))
-
-    def test_a_second_change_replaces_the_pending_layout(self):
-        win = self.window()
-        with self.theme(True):
-            win.layoutSectionBar()
-            win.layoutSectionBar()
-        self.assertEqual([True, False], [t.cancelled for t in Timer.created])
+        self.assertIsNotNone(win._sectionBarDebouncer._pending)
 
     def test_every_label_variant_is_placed_on_its_slot(self):
-        win = self.laid_out(self.window())
-        slots = sectionbar.layout(self.WIDTHS, CONFIG)
+        win = self.window()
+        with self.theme():
+            win.layoutSectionBar()
+            self.draw(win)
+        slots, _ = sectionbar.layout(self.WIDTHS, CONFIG)
         for index, (x, width) in enumerate(slots):
             for first_id in sectionbar.LABEL_IDS:
                 control = win.controls[first_id + index]
@@ -179,29 +191,105 @@ class HomeLayoutTest(KodiTestCase):
         # the empty filler items of the list get no slot
         self.assertNotIn(sectionbar.LABEL_IDS[0] + len(LABELS), win.controls)
 
-    def test_the_marker_parts_get_their_animations_and_the_bar_is_shown(self):
-        win = self.laid_out(self.window())
+    def test_the_marker_and_the_row_get_their_animations_and_the_bar_is_shown(self):
+        win = self.window()
+        with self.theme():
+            win.layoutSectionBar()
+            self.draw(win)
         ids = sectionbar.MARKER_IDS
         for control_id in (ids["left"], ids["body"], ids["right"]) + tuple(ids["stretch"]):
             (animations,), _ = win.controls[control_id].setAnimations.call_args
             self.assertEqual(len(LABELS), len(animations), control_id)
+        # this row fits: it does not slide
+        win.controls[sectionbar.STRIP_ID].setAnimations.assert_called_once_with([])
         win.setProperty.assert_called_once_with("section.bar.ready", "1")
 
-    def test_a_label_kodi_has_not_sized_yet_postpones_the_layout(self):
+    def test_a_label_kodi_has_not_sized_yet_is_never_laid_out_from(self):
         del self.measured[sectionbar.MEASURE_ID + 3]
         win = self.window()
-        with self.theme(True):
+        with self.theme():
             win.layoutSectionBar()
-            Timer.created[-1].fire()
+            for _ in range(20):  # however long Home stays undrawn
+                self.draw(win)
             self.assertEqual({}, win.controls)
-            self.assertEqual(2, len(Timer.created))
+            win.setProperty.assert_not_called()
+            self.assertIsNotNone(win._sectionBarDebouncer._pending)
             self.measured[sectionbar.MEASURE_ID + 3] = 254
-            Timer.created[-1].fire()
+            self.draw(win)
         win.setProperty.assert_called_once_with("section.bar.ready", "1")
 
-    def test_a_template_without_the_controls_does_not_break_home(self):
+    def test_the_waits_between_looks_grow_to_two_seconds(self):
+        del self.measured[sectionbar.MEASURE_ID]
         win = self.window()
-        win.getControl = mock.Mock(side_effect=RuntimeError("no such control"))
-        with self.theme(True), mock.patch.object(util, "ERROR"):
+        delays = []
+        with self.theme():
             win.layoutSectionBar()
-            Timer.created[-1].fire()
+            call = win._sectionBarDebouncer.call
+            win._sectionBarDebouncer.call = lambda delay, *args: delays.append(delay) or call(delay, *args)
+            for _ in range(10):
+                self.draw(win)
+        self.assertEqual(sorted(delays), delays)
+        self.assertEqual(2.0, delays[-1])
+        self.assertGreater(min(delays), 0)
+
+    def test_a_width_that_changes_after_the_layout_is_laid_out_again(self):
+        win = self.window()
+        with self.theme():
+            win.layoutSectionBar()
+            self.draw(win)
+            self.assertIsNotNone(win._sectionBarDebouncer._pending, "no second look scheduled")
+            # Kodi had not re-sized this label yet when it was first read
+            self.measured[sectionbar.MEASURE_ID + 1] = 200
+            self.draw(win)
+        self.assertEqual(2, win.controls[sectionbar.LABEL_IDS[0] + 1].setWidth.call_count)
+        win.controls[sectionbar.LABEL_IDS[0] + 1].setWidth.assert_called_with(200)
+        # and the second look does not ask for a third
+        self.assertIsNone(win._sectionBarDebouncer._pending)
+
+    def test_unchanged_widths_are_not_laid_out_twice(self):
+        win = self.window()
+        with self.theme():
+            win.layoutSectionBar()
+            self.draw(win)
+            self.draw(win)
+        self.assertEqual(1, win.controls[sectionbar.LABEL_IDS[0]].setWidth.call_count)
+
+    def test_no_more_sections_are_laid_out_than_the_theme_draws(self):
+        labels = ["Library {0}".format(n) for n in range(30)]
+        self.measured = dict((sectionbar.MEASURE_ID + i, 150) for i in range(30))
+        win = self.window(labels)
+        with self.theme(max_sections=24):
+            win.layoutSectionBar()
+            self.draw(win)
+        self.assertIn(sectionbar.LABEL_IDS[0] + 23, win.controls)
+        self.assertNotIn(sectionbar.LABEL_IDS[0] + 24, win.controls)
+        # 24 sections of 150 do not fit 1800: the row slides
+        (animations,), _ = win.controls[sectionbar.STRIP_ID].setAnimations.call_args
+        self.assertTrue(animations)
+
+    def test_a_template_without_the_controls_is_left_alone(self):
+        win = self.window()
+        kodi_window = mock.Mock()
+        kodi_window.getControl = mock.Mock(side_effect=RuntimeError("Non-Existent Control"))
+        with self.theme(), mock.patch.object(home.xbmcgui, "Window", lambda win_id: kodi_window):
+            win.layoutSectionBar()
+            self.draw(win)
+        self.assertEqual({}, win.controls)
+        self.assertIsNone(win._sectionBarDebouncer._pending)
+
+
+class ControlIdsTest(KodiTestCase):
+    def test_the_id_ranges_do_not_run_into_each_other(self):
+        firsts = sorted(sectionbar.LABEL_IDS + (sectionbar.MEASURE_ID,))
+        for first, following in zip(firsts, firsts[1:]):
+            self.assertGreaterEqual(following - first, sectionbar.MAX_SECTIONS)
+        singles = (sectionbar.STRIP_ID, sectionbar.MARKER_IDS["left"], sectionbar.MARKER_IDS["body"],
+                   sectionbar.MARKER_IDS["right"]) + tuple(sectionbar.MARKER_IDS["stretch"])
+        self.assertEqual(len(singles), len(set(singles)))
+        for single in singles:
+            self.assertFalse(firsts[0] <= single < firsts[-1] + sectionbar.MAX_SECTIONS)
+
+    def test_no_theme_draws_more_sections_than_there_are_ids_for(self):
+        for name, theme in TEMPLATE_CONTEXTS["themes"].items():
+            bar = theme.get("home", {}).get("section_bar", {})
+            self.assertLessEqual(bar.get("max_sections", 0), sectionbar.MAX_SECTIONS, name)

@@ -63,12 +63,15 @@
     <posy>{{ vscale(136) }}</posy>
     <width>{{ theme.home.section_bar.width }}</width>
     <height>{{ vscale(64) }}</height>
+    {# Everything in the row sits in one group, which Python slides when the row is wider than the bar, so
+       the selected section stays in view. #}
+    <control type="group" id="3680">
     {# The selection marker: two round caps and a stretched middle. Python gives each part one conditional
        animation per section (lib/windows/sectionbar.py), so the marker glides when the selection changes. #}
     <control type="group">
-        <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
+        <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !Integer.IsGreater(Container(101).CurrentItem,{{ theme.home.section_bar.max_sections }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body %}
-        <control type="group" id="3781">
+        <control type="group" id="3681">
             <control type="image">
                 <visible>!Control.HasFocus(101)</visible>
                 <width>{{ cap }}</width>
@@ -82,22 +85,22 @@
                 <texture colordiffuse="FFFFFFFF">script.plex/cinema/pill-left.png</texture>
             </control>
         </control>
-        <control type="group" id="3782">
+        <control type="group" id="3682">
             <posx>{{ cap }}</posx>
-            <control type="image" id="3783">
+            <control type="image" id="3683">
                 <visible>!Control.HasFocus(101)</visible>
                 <width>{{ body }}</width>
                 <height>{{ vscale(64) }}</height>
                 <texture colordiffuse="33FFFFFF">script.plex/white-square.png</texture>
             </control>
-            <control type="image" id="3784">
+            <control type="image" id="3684">
                 <visible>Control.HasFocus(101)</visible>
                 <width>{{ body }}</width>
                 <height>{{ vscale(64) }}</height>
                 <texture colordiffuse="FFFFFFFF">script.plex/white-square.png</texture>
             </control>
         </control>
-        <control type="group" id="3785">
+        <control type="group" id="3685">
             <posx>{{ cap + body }}</posx>
             <control type="image">
                 <visible>!Control.HasFocus(101)</visible>
@@ -114,11 +117,11 @@
         </control>
         {% endwith %}
     </control>
-    {# One label per section in three states; Python sets each one's position and width. More sections than
-       this are not drawn; the row does not scroll. #}
-    {% for i in range(12) %}
+    {# One label per section in three states; Python sets each one's position and width. The theme's
+       max_sections of them are drawn; a row wider than the bar slides with the selection. #}
+    {% for i in range(theme.home.section_bar.max_sections) %}
     <!-- measures the label: sized by Kodi, read by Python, never seen -->
-    <control type="button" id="{{ i + 3760 }}">
+    <control type="button" id="{{ i + 3790 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item))</visible>
         <posy>-400</posy>
         <width min="{{ theme.home.section_bar.min }}" max="{{ theme.home.section_bar.max }}">auto</width>
@@ -144,7 +147,7 @@
         <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
     </control>
     <!-- selected section while the focus is elsewhere -->
-    <control type="button" id="{{ i + 3720 }}">
+    <control type="button" id="{{ i + 3730 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !Control.HasFocus(101) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
@@ -157,7 +160,7 @@
         <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
     </control>
     <!-- focused section -->
-    <control type="button" id="{{ i + 3740 }}">
+    <control type="button" id="{{ i + 3760 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + Control.HasFocus(101) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
@@ -170,6 +173,7 @@
         <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
     </control>
     {% endfor %}
+    </control>
 </control>
 <control type="group">
     <visible>!String.IsEmpty(Window(10000).Property(script.plex.off.sections)) + String.IsEmpty(Window.Property(search.dialog))</visible>

@@ -53,24 +53,26 @@ def position(control):
     return control.findtext("posx"), control.findtext("posy")
 
 
-class RenderedThemesTestCase(KodiTestCase):
-    """Renders every theme once for the whole class; rendering is the slow part."""
+_RENDERED = {}
 
+
+def rendered_themes():
+    """{theme: {window: xml}}, rendered once per test run: rendering is the slow part and its output is only read."""
+    if not _RENDERED:
+        for theme in THEMES:
+            target = tempfile.mkdtemp(prefix="pm4k-themes-")
+            try:
+                _RENDERED[theme] = render_theme(make_engine(target), theme)
+            finally:
+                shutil.rmtree(target, ignore_errors=True)
+    return _RENDERED
+
+
+class RenderedThemesTestCase(KodiTestCase):
     @classmethod
     def setUpClass(cls):
         super(RenderedThemesTestCase, cls).setUpClass()
-        cls._render_dirs = []
-        cls.rendered = {}
-        for theme in THEMES:
-            target = tempfile.mkdtemp(prefix="pm4k-themes-")
-            cls._render_dirs.append(target)
-            cls.rendered[theme] = render_theme(make_engine(target), theme)
-
-    @classmethod
-    def tearDownClass(cls):
-        for path in cls._render_dirs:
-            shutil.rmtree(path, ignore_errors=True)
-        super(RenderedThemesTestCase, cls).tearDownClass()
+        cls.rendered = rendered_themes()
 
 
 class ThemeTemplateVariantsTest(KodiTestCase):
@@ -397,19 +399,23 @@ class CinemaThemeTest(RenderedThemesTestCase):
         # the list itself keeps the focus and the selection...
         self.assertIn("101", controls_by_id(home))
         # ...and every pill reads its label and state from it
-        for i in range(12):
+        drawn = self.data["home"]["section_bar"]["max_sections"]
+        for i in range(drawn):
             self.assertIn("Container(101).ListItemAbsolute({0}).Label".format(i), home)
             self.assertIn("Integer.IsEqual(Container(101).CurrentItem,{0})".format(i + 1), home)
-        self.assertNotIn("ListItemAbsolute(12)", home)
+        self.assertNotIn("ListItemAbsolute({0})".format(drawn), home)
+        # a selection beyond the drawn sections shows no marker (it would sit at the row's start)
+        self.assertIn("!Integer.IsGreater(Container(101).CurrentItem,{0})".format(drawn), home)
 
     def test_the_section_bar_has_the_controls_python_lays_out(self):
         # not through HomeWindow: importing lib.windows.home starts the player's monitor thread
         from lib.windows import sectionbar
         ids = controls_by_id(self.cinema["home"])
         for first_id in sectionbar.LABEL_IDS:
-            for index in range(sectionbar.MAX_SECTIONS):
+            for index in range(self.data["home"]["section_bar"]["max_sections"]):
                 self.assertIn(str(first_id + index), ids)
             self.assertIn(str(sectionbar.MEASURE_ID + index), ids)
+        self.assertIn(str(sectionbar.STRIP_ID), ids)
         # the measuring labels are sized by Kodi with the padding and limits of the theme
         measure = ids[str(sectionbar.MEASURE_ID)]
         self.assertEqual("auto", measure.findtext("width"))
@@ -426,7 +432,7 @@ class CinemaThemeTest(RenderedThemesTestCase):
     def test_the_section_bar_does_not_show_through_the_search_screen(self):
         # search is drawn inside the home window, above the backdrop the bar belongs to
         root = ET.fromstring(self.cinema["home"])
-        bar = [el for el in root.iter("control") if any(c.get("id") == "3700" for c in el.findall("control"))][0]
+        bar = [el for el in root.iter("control") if any(c.get("id") == "3680" for c in el.findall("control"))][0]
         self.assertEqual("String.IsEmpty(Window.Property(search.dialog))", bar.findtext("visible"))
 
     def test_the_search_pages_section_bar_makes_way_for_the_history_column(self):
@@ -442,7 +448,7 @@ class CinemaThemeTest(RenderedThemesTestCase):
     def test_plain_themes_have_no_python_laid_out_bar(self):
         for theme in PLAIN_THEMES:
             self.assertFalse(theme_data(theme)["home"]["section_bar"]["glide"], theme)
-            self.assertNotIn("3781", controls_by_id(self.rendered[theme]["home"]), theme)
+            self.assertNotIn("3680", controls_by_id(self.rendered[theme]["home"]), theme)
 
     def test_the_hero_layout_follows_the_focus_not_the_last_focused_hub(self):
         # hub.focus keeps its last value ("0") when the focus moves back up to the section bar, so
@@ -458,7 +464,7 @@ class CinemaThemeTest(RenderedThemesTestCase):
     def test_the_section_bar_stays_below_the_top_bar_while_that_has_the_focus(self):
         root = ET.fromstring(self.cinema["home"])
         bar = [el for el in root.iter("control")
-               if el.get("type") == "group" and any(c.get("id") == "3700" for c in el.findall("control"))]
+               if el.get("type") == "group" and any(c.get("id") == "3680" for c in el.findall("control"))]
         self.assertEqual(1, len(bar))
         slides = [a for a in bar[0].findall("animation") if a.get("effect") == "slide"]
         self.assertEqual(1, len(slides))

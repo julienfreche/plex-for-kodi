@@ -3577,58 +3577,68 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             except Exception as e:
                 util.DEBUG_LOG("Couldn't clear cache: {}", e)
 
-    def layoutSectionBar(self, attempt=0):
+    def layoutSectionBar(self):
         """
         Position the section labels and tell the selection marker where each of them is. Only for themes whose
         section bar is laid out here (home.section_bar.glide); called whenever the list's content changes.
 
-        The widths come from Kodi, which sizes one invisible label per section. It does that when it next draws
-        the window, so the layout runs a moment after the change and again if a label was not sized yet.
+        The widths come from Kodi, which sizes one invisible label per section when it next draws the window.
+        So the layout runs a moment after the change, and again for as long as a label has no width yet (Home
+        may be covered by a dialog, or not be drawn at all for a while).
         """
         config = util.themeValue('home.section_bar')
         if not config or not config.get('glide'):
             return
 
-        timer = getattr(self, '_sectionBarTimer', None)
-        if timer:
-            timer.cancel()
-        timer = threading.Timer(0.15 if not attempt else 0.3, self._layoutSectionBar, (config, attempt))
-        timer.daemon = True
-        self._sectionBarTimer = timer
-        timer.start()
+        if not getattr(self, '_sectionBarDebouncer', None):
+            self._sectionBarDebouncer = util.Debouncer(self._layoutSectionBar, name='HomeSectionBar')
+        self._sectionBarDebouncer.call(0.15, config, 0)
 
-    def _layoutSectionBar(self, config, attempt=0):
+    def _layoutSectionBar(self, config, attempt):
         if self._shuttingDown:
             return
 
+        count = min(len([mli for mli in self.sectionList if mli.getProperty('item')]),
+                    config['max_sections'], self.SECTION_BAR_MAX)
         try:
-            count = min(len([mli for mli in self.sectionList if mli.getProperty('item')]), self.SECTION_BAR_MAX)
             # a fresh window object: the add-on's own caches each control's width from when it was first looked up
             window = xbmcgui.Window(self._winID)
             widths = [window.getControl(sectionbar.MEASURE_ID + index).getWidth() for index in range(count)]
-            if not all(widths) and attempt < 5:
-                return self.layoutSectionBar(attempt + 1)
+        except RuntimeError:
+            # a template without these controls (a user's own home template, say): nothing to lay out
+            util.DEBUG_LOG('Home: no section bar controls in this template')
+            return
 
-            slots = sectionbar.layout(widths, config)
+        if not all(widths):
+            # not drawn yet: never lay out from a missing width, look again (less and less often)
+            attempt = max(attempt, 0)
+            self._sectionBarDebouncer.call(min(0.3 * (attempt + 1), 2.0), config, attempt + 1)
+            return
+
+        if widths != getattr(self, '_sectionBarWidths', None):
+            self._sectionBarWidths = widths
+            slots, offsets = sectionbar.layout(widths, config)
+            selected = 'Integer.IsEqual(Container({0}).CurrentItem,{{0}})'.format(self.SECTION_LIST_ID)
             for index, (x, width) in enumerate(slots):
                 for first_id in self.SECTION_BAR_LABEL_IDS:
                     control = self.getControl(first_id + index)
                     control.setPosition(x, 0)
                     control.setWidth(width)
 
-            animations = sectionbar.markerAnimations(
-                slots, config['cap'], config['body'],
-                'Integer.IsEqual(Container({0}).CurrentItem,{{0}})'.format(self.SECTION_LIST_ID))
+            animations = sectionbar.markerAnimations(slots, config['cap'], config['body'], selected)
             ids = self.SECTION_BAR_MARKER_IDS
             self.getControl(ids['left']).setAnimations(animations['left'])
             self.getControl(ids['body']).setAnimations(animations['body'])
             self.getControl(ids['right']).setAnimations(animations['right'])
             for control_id in ids['stretch']:
                 self.getControl(control_id).setAnimations(animations['stretch'])
+            self.getControl(sectionbar.STRIP_ID).setAnimations(sectionbar.stripAnimations(offsets, selected))
             self.setProperty('section.bar.ready', '1')
-        except Exception:
-            # a template without these controls; the bar then simply isn't laid out
-            util.ERROR('Section bar layout failed')
+
+        if attempt >= 0:
+            # Kodi may not have re-sized a label whose text just changed: look once more, and lay out again
+            # if a width turns out different
+            self._sectionBarDebouncer.call(0.6, config, -1)
 
     def sectionMover(self, item, action):
         try:
@@ -3710,35 +3720,35 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             self.sectionChanged(force=force)
 
     def updateBackgroundFrom(self, ds):
-        self.updateFocusedItemInfo(ds)
-
         delay = util.themeValue('home.backdrop_delay', 0)
-        if not delay or not ds or not util.addonSettings.dynamicBackgrounds:
+        art = ds and ds.get('art', ds.get('parentArt', ds.get('grandparentArt', None)))
+        if not delay or not art or not util.addonSettings.dynamicBackgrounds:
+            if getattr(self, '_backdropDebouncer', None):
+                self._backdropDebouncer.cancel()
             return super(HomeWindow, self).updateBackgroundFrom(ds)
 
         # Wait for the focus to rest before changing the backdrop: every change loads a screen-sized image and
         # cross-fades two of them, which costs frames while a row is being scrolled through
-        timer = getattr(self, '_backdropTimer', None)
-        if timer:
-            timer.cancel()
-        self._backdropFor = ds
-        timer = threading.Timer(delay / 1000.0, self._applyBackdrop, (ds,))
-        timer.daemon = True
-        self._backdropTimer = timer
-        timer.start()
+        if not getattr(self, '_backdropDebouncer', None):
+            self._backdropDebouncer = util.Debouncer(self._applyBackdrop, name='HomeBackdrop')
+        self._backdropDebouncer.call(delay / 1000.0, ds)
         return True
 
     def _applyBackdrop(self, ds):
-        if ds is not getattr(self, '_backdropFor', None) or self._shuttingDown:
-            return
-        super(HomeWindow, self).updateBackgroundFrom(ds)
+        if not self._shuttingDown:
+            super(HomeWindow, self).updateBackgroundFrom(ds)
+
+    def focusedItemChanged(self, ds):
+        """A hub item got the focus: describe it, for themes that do, and let the backdrop follow."""
+        self.updateFocusedItemInfo(ds)
+        return self.updateBackgroundFrom(ds)
 
     def updateFocusedItemInfo(self, ds):
         """
         Exposes the focused hub item as window properties (focused.title, .subtitle, .meta, .summary, .logo), for themes
         that describe it outside of its hub.
         """
-        if not ds:
+        if not ds or not util.themeValue('home.focused_item'):
             return
 
         subtitle = ''
@@ -3783,7 +3793,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             self._focusedLogoTask.cancel()
             self._focusedLogoTask = None
 
-        key = ds.get('ratingKey')
+        key = self.focusedLogoKey(ds)
         self._focusedLogoKey = key
         if key in self._focusedLogos:
             self.setProperty('focused.logo', self._focusedLogos[key])
@@ -3794,8 +3804,13 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                                                                  self.focusedItemLogoCallback)
         backgroundthread.BGThreader.addTasksToFront([self._focusedLogoTask])
 
+    @staticmethod
+    def focusedLogoKey(ds):
+        """What an item's logo is remembered under. Items without a key of their own are told apart by identity."""
+        return ds.get('ratingKey') or ds.get('key') or ds.get('guid') or id(ds)
+
     def focusedItemLogoCallback(self, ds, logo):
-        key = ds.get('ratingKey')
+        key = self.focusedLogoKey(ds)
         self._focusedLogos[key] = logo
         if key == self._focusedLogoKey:
             self.setProperty('focused.logo', logo)
@@ -3813,12 +3828,12 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             pos = control.getSelectedPos()
             if pos is not None and pos > 0:
                 control.selectItem(0)
-                self.updateBackgroundFrom(control[0].dataSource)
+                self.focusedItemChanged(control[0].dataSource)
                 return
             return True
 
         if is_valid_mli:
-            self.updateBackgroundFrom(mli.dataSource)
+            self.focusedItemChanged(mli.dataSource)
 
         if not mli or not mli.getProperty('is.end') or mli.getProperty('is.updating') == '1':
             # round robining
@@ -3832,7 +3847,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                     if (controlID, mlipos) == self._lastSelectedItem:
                         control.selectItem(0)
                         self._lastSelectedItem = (controlID, 0)
-                        self.updateBackgroundFrom(control[0].dataSource)
+                        self.focusedItemChanged(control[0].dataSource)
                         return
                 elif (action == xbmcgui.ACTION_MOVE_LEFT and mlipos == 0
                       and ((controlID, mlipos) == self._lastSelectedItem)):
@@ -3847,7 +3862,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                             control.selectItem(last_item_index)
                             
                         self._lastSelectedItem = (controlID, last_item_index)
-                        self.updateBackgroundFrom(control[last_item_index].dataSource)
+                        self.focusedItemChanged(control[last_item_index].dataSource)
                     else:
                         task = ExtendHubTask().setup(control.dataSource, self.extendHubCallback,
                                                      canceledCallback=lambda hub: mli.setBoolProperty('is.updating',

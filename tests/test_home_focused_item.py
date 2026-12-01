@@ -80,9 +80,18 @@ def homeWindow():
     return win
 
 
+def theme_shows_it(shown=True):
+    """home.focused_item: the properties are only published for themes that show them."""
+    return mock.patch.object(util, "themeValue",
+                             lambda path, default=None: shown if path == "home.focused_item" else default)
+
+
 class FocusedItemTextTest(KodiTestCase):
     def setUp(self):
         super(FocusedItemTextTest, self).setUp()
+        patch = theme_shows_it()
+        patch.start()
+        self.addCleanup(patch.stop)
         self.win = homeWindow()
         # the logo has its own tests below
         self.win.updateFocusedItemLogo = lambda ds: None
@@ -136,6 +145,36 @@ class FocusedItemTextTest(KodiTestCase):
         self.win.properties["focused.title"] = "before"
         self.win.updateFocusedItemInfo(None)
         self.assertEqual({"focused.title": "before"}, self.win.properties)
+
+
+class FocusedItemGateTest(KodiTestCase):
+    def test_a_theme_that_does_not_show_it_pays_nothing(self):
+        win = homeWindow()
+        win.updateFocusedItemLogo = mock.Mock()
+        with theme_shows_it(False):
+            win.updateFocusedItemInfo(FakeItem("movie", title="The Martian"))
+        self.assertEqual({}, win.properties)
+        win.updateFocusedItemLogo.assert_not_called()
+
+    def test_getting_the_focus_describes_the_item_and_moves_the_backdrop(self):
+        win = homeWindow()
+        win.updateFocusedItemInfo = mock.Mock()
+        win.updateBackgroundFrom = mock.Mock(return_value="url")
+        self.assertEqual("url", win.focusedItemChanged("item"))
+        win.updateFocusedItemInfo.assert_called_once_with("item")
+        win.updateBackgroundFrom.assert_called_once_with("item")
+
+    def test_filling_a_hub_does_not_describe_its_items(self):
+        # showHubs sets the backdrop from the first item with artwork of the hubs it fills; that is not a focus
+        # change, and used to overwrite the focused item's texts
+        import inspect
+        source = inspect.getsource(HomeWindow.updateBackgroundFrom)
+        self.assertNotIn("updateFocusedItemInfo", source)
+
+    def test_items_without_a_key_do_not_share_a_logo(self):
+        one, two = FakeItem("clip", title="One"), FakeItem("clip", title="Two")
+        self.assertNotEqual(HomeWindow.focusedLogoKey(one), HomeWindow.focusedLogoKey(two))
+        self.assertEqual("12", HomeWindow.focusedLogoKey(FakeItem("movie", ratingKey="12")))
 
 
 class FocusedItemLogoTest(KodiTestCase):
