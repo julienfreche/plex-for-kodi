@@ -365,6 +365,26 @@ class CinemaThemeTest(RenderedThemesTestCase):
             self.assertIn("Integer.IsEqual(Container(101).CurrentItem,{0})".format(i + 1), home)
         self.assertNotIn("ListItemAbsolute(12)", home)
 
+    def test_the_section_bar_has_the_controls_python_lays_out(self):
+        from lib.windows.home import HomeWindow
+        ids = controls_by_id(self.cinema["home"])
+        for first_id in HomeWindow.SECTION_BAR_LABEL_IDS:
+            for index in range(HomeWindow.SECTION_BAR_MAX):
+                self.assertIn(str(first_id + index), ids)
+        marker = HomeWindow.SECTION_BAR_MARKER_IDS
+        for control_id in (marker["left"], marker["body"], marker["right"]) + tuple(marker["stretch"]):
+            self.assertIn(str(control_id), ids)
+        # the stretched middle is drawn at the width the layout assumes, between caps of the assumed width
+        bar = self.data["home"]["section_bar"]
+        self.assertEqual(str(bar["body"]), ids[str(marker["stretch"][0])].findtext("width"))
+        self.assertEqual(str(bar["cap"]), ids[str(marker["body"])].findtext("posx"))
+        self.assertEqual(str(bar["cap"] + bar["body"]), ids[str(marker["right"])].findtext("posx"))
+
+    def test_plain_themes_have_no_python_laid_out_bar(self):
+        for theme in PLAIN_THEMES:
+            self.assertFalse(theme_data(theme)["home"]["section_bar"]["glide"], theme)
+            self.assertNotIn("3781", controls_by_id(self.rendered[theme]["home"]), theme)
+
     def test_the_hero_layout_follows_the_focus_not_the_last_focused_hub(self):
         # hub.focus keeps its last value ("0") when the focus moves back up to the section bar, so
         # "is it set" must not decide the layout: the hero stayed and the pills ran into the top bar
@@ -376,9 +396,11 @@ class CinemaThemeTest(RenderedThemesTestCase):
                       .format(off_sections), home.replace("\r", ""))
 
     def test_the_section_bar_stays_below_the_top_bar_while_that_has_the_focus(self):
-        bar = [el for el in ET.fromstring(self.cinema["home"]).iter("control")
-               if el.get("type") == "grouplist" and "ListItemAbsolute(0)" in ET.tostring(el, encoding="unicode")]
-        slides = [a for a in bar[-1].findall("animation") if a.get("effect") == "slide"]
+        root = ET.fromstring(self.cinema["home"])
+        bar = [el for el in root.iter("control")
+               if el.get("type") == "group" and any(c.get("id") == "3700" for c in el.findall("control"))]
+        self.assertEqual(1, len(bar))
+        slides = [a for a in bar[0].findall("animation") if a.get("effect") == "slide"]
         self.assertEqual(1, len(slides))
         self.assertIn("off.sections", slides[0].get("condition"))
         self.assertIn("!ControlGroup(200).HasFocus(0)", slides[0].get("condition"))

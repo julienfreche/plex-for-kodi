@@ -45,64 +45,112 @@
 {% endblock hub_list_animations %}
 
 {% block hub_group_animations %}
+        {# rows fade in when a library's hubs are (re)drawn instead of popping in #}
+        <animation effect="fade" start="0" end="100" time="220">Visible</animation>
         {# start is required: a conditional fade defaults to start="0", which leaves the row hidden once reversed #}
         <animation effect="fade" start="100" end="0" time="150" condition="Integer.IsGreater(Window.Property(hub.focus),{{ i }})">Conditional</animation>
 {% endblock hub_group_animations %}
 
 {% block background %}
 {{ super() }}
-{# Section bar: one pill per section, sized to its label and centred as a row. It mirrors the section
-   list (101) and stays on screen, moving up into the header's place while a hub has the focus. #}
-<control type="grouplist">
+{# Section bar: one label per section, centred as a row, with a pill marking the selected one. It mirrors
+   the section list (101) and stays on screen, moving up into the header's place while a hub has the focus. #}
+<control type="group">
     <animation effect="slide" end="0,{{ vscale(-96) }}" time="200" tween="sine" easing="inout" condition="!String.IsEmpty(Window(10000).Property(script.plex.off.sections)) + !ControlGroup(200).HasFocus(0)">Conditional</animation>
-    <posx>60</posx>
+    <posx>{{ theme.home.section_bar.x }}</posx>
     <posy>{{ vscale(136) }}</posy>
-    <width>1800</width>
+    <width>{{ theme.home.section_bar.width }}</width>
     <height>{{ vscale(64) }}</height>
-    <orientation>horizontal</orientation>
-    <align>center</align>
-    <itemgap>8</itemgap>
-    {# more sections than this are not drawn; the row does not scroll #}
+    {# The selection marker: two round caps and a stretched middle. Python gives each part one conditional
+       animation per section (lib/windows/sectionbar.py), so the marker glides when the selection changes. #}
+    <control type="group">
+        <visible>!String.IsEmpty(Container(101).ListItem.Property(item))</visible>
+        {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body %}
+        <control type="group" id="3781">
+            <control type="image">
+                <visible>!Control.HasFocus(101)</visible>
+                <width>{{ cap }}</width>
+                <height>{{ vscale(64) }}</height>
+                <texture colordiffuse="33FFFFFF">script.plex/cinema/pill-left.png</texture>
+            </control>
+            <control type="image">
+                <visible>Control.HasFocus(101)</visible>
+                <width>{{ cap }}</width>
+                <height>{{ vscale(64) }}</height>
+                <texture colordiffuse="FFFFFFFF">script.plex/cinema/pill-left.png</texture>
+            </control>
+        </control>
+        <control type="group" id="3782">
+            <posx>{{ cap }}</posx>
+            <control type="image" id="3783">
+                <visible>!Control.HasFocus(101)</visible>
+                <width>{{ body }}</width>
+                <height>{{ vscale(64) }}</height>
+                <texture colordiffuse="33FFFFFF">script.plex/white-square.png</texture>
+            </control>
+            <control type="image" id="3784">
+                <visible>Control.HasFocus(101)</visible>
+                <width>{{ body }}</width>
+                <height>{{ vscale(64) }}</height>
+                <texture colordiffuse="FFFFFFFF">script.plex/white-square.png</texture>
+            </control>
+        </control>
+        <control type="group" id="3785">
+            <posx>{{ cap + body }}</posx>
+            <control type="image">
+                <visible>!Control.HasFocus(101)</visible>
+                <width>{{ cap }}</width>
+                <height>{{ vscale(64) }}</height>
+                <texture colordiffuse="33FFFFFF">script.plex/cinema/pill-right.png</texture>
+            </control>
+            <control type="image">
+                <visible>Control.HasFocus(101)</visible>
+                <width>{{ cap }}</width>
+                <height>{{ vscale(64) }}</height>
+                <texture colordiffuse="FFFFFFFF">script.plex/cinema/pill-right.png</texture>
+            </control>
+        </control>
+        {% endwith %}
+    </control>
+    {# One label per section in three states; Python sets each one's position and width. More sections than
+       this are not drawn; the row does not scroll. #}
     {% for i in range(12) %}
     <!-- other section -->
-    <control type="button">
+    <control type="button" id="{{ i + 3700 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + !Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }})</visible>
-        <width min="96" max="420">auto</width>
+        <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
         <align>center</align>
         <aligny>center</aligny>
-        <textoffsetx>30</textoffsetx>
         <textcolor>B3FFFFFF</textcolor>
         <texturenofocus>-</texturenofocus>
         <texturefocus>-</texturefocus>
         <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
     </control>
     <!-- selected section while the focus is elsewhere -->
-    <control type="button">
+    <control type="button" id="{{ i + 3720 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !Control.HasFocus(101)</visible>
-        <width min="96" max="420">auto</width>
+        <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
         <align>center</align>
         <aligny>center</aligny>
-        <textoffsetx>30</textoffsetx>
         <textcolor>FFFFFFFF</textcolor>
-        <texturenofocus border="31" colordiffuse="33FFFFFF">script.plex/cinema/pill.png</texturenofocus>
+        <texturenofocus>-</texturenofocus>
         <texturefocus>-</texturefocus>
         <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
     </control>
     <!-- focused section -->
-    <control type="button">
+    <control type="button" id="{{ i + 3740 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + Control.HasFocus(101)</visible>
-        <width min="96" max="420">auto</width>
+        <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
         <align>center</align>
         <aligny>center</aligny>
-        <textoffsetx>30</textoffsetx>
         <textcolor>FF1F1F1F</textcolor>
-        <texturenofocus border="31" colordiffuse="FFFFFFFF">script.plex/cinema/pill.png</texturenofocus>
+        <texturenofocus>-</texturenofocus>
         <texturefocus>-</texturefocus>
         <label>$INFO[Container(101).ListItemAbsolute({{ i }}).Label]</label>
     </control>

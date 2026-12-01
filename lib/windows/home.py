@@ -25,6 +25,7 @@ from . import opener
 from . import optionsdialog
 from . import playlists
 from . import search
+from . import sectionbar
 from . import background
 from .mixins.spoilers import SpoilersMixin
 from .mixins.watchlist import autoRemoveFromWatchlist
@@ -546,6 +547,11 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
 
     PLAYER_STATUS_BUTTON_ID = 204
     REFRESH_BUTTON_ID = 205
+
+    # section bar laid out by lib/windows/sectionbar.py (themes with home.section_bar.glide)
+    SECTION_BAR_LABEL_IDS = (3700, 3720, 3740)  # first control of each label variant, one per section after it
+    SECTION_BAR_MAX = 12
+    SECTION_BAR_MARKER_IDS = {"left": 3781, "body": 3782, "stretch": (3783, 3784), "right": 3785}
 
     # Hub base ID - hubs are dynamically generated starting from this ID
     HUB_BASE_ID = 400
@@ -3571,7 +3577,45 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             except Exception as e:
                 util.DEBUG_LOG("Couldn't clear cache: {}", e)
 
+    def layoutSectionBar(self):
+        """
+        Position the section labels and tell the selection marker where each of them is. Only for themes whose
+        section bar is laid out here (home.section_bar.glide); called whenever the list's content changes.
+        """
+        config = util.themeValue('home.section_bar')
+        if not config or not config.get('glide'):
+            return
+
+        labels = [mli.getLabel() for mli in self.sectionList if mli.getProperty('item')][:self.SECTION_BAR_MAX]
+        slots = sectionbar.layout(labels, config)
+        try:
+            for index, (x, width) in enumerate(slots):
+                for first_id in self.SECTION_BAR_LABEL_IDS:
+                    control = self.getControl(first_id + index)
+                    control.setPosition(x, 0)
+                    control.setWidth(width)
+
+            animations = sectionbar.markerAnimations(
+                slots, config['cap'], config['body'],
+                'Integer.IsEqual(Container({0}).CurrentItem,{{0}})'.format(self.SECTION_LIST_ID))
+            ids = self.SECTION_BAR_MARKER_IDS
+            self.getControl(ids['left']).setAnimations(animations['left'])
+            self.getControl(ids['body']).setAnimations(animations['body'])
+            self.getControl(ids['right']).setAnimations(animations['right'])
+            for control_id in ids['stretch']:
+                self.getControl(control_id).setAnimations(animations['stretch'])
+        except Exception:
+            # a template without these controls; the bar then simply isn't laid out
+            util.ERROR('Section bar layout failed')
+
     def sectionMover(self, item, action):
+        try:
+            return self._sectionMover(item, action)
+        finally:
+            # moving takes Home out of the list and reorders the rest
+            self.layoutSectionBar()
+
+    def _sectionMover(self, item, action):
         def stop_moving(reset=False):
             # set everything to non-moving and re-insert home item
             self.movingSection = False
@@ -4128,6 +4172,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
         self.lastSection = focus_section or home_section
         self.sectionList.reset()
         self.sectionList.addItems(items)
+        self.layoutSectionBar()
 
         if pmm.mapping:
             self.startPathMappingProbe(sections)

@@ -204,7 +204,20 @@ TEMPLATE_CONTEXTS = {
 
             # specific interface config
             "home": {
-                # a button left of the server name that reloads the libraries and their hubs from the server
+                # a section bar laid out by Python (lib/windows/sectionbar.py) whose selection marker glides
+                # between sections. Needs a template providing the controls; see the Cinema home template.
+                "section_bar": {
+                    "glide": False,
+                    "x": 60,            # of the bar, in window coordinates
+                    "width": 1800,
+                    "em": 25,           # font size of the labels in px (font12)
+                    "padding": 30,
+                    "gap": 8,
+                    "min": 96,
+                    "max": 420,
+                    "cap": 32,          # width of the marker's round ends, half its height
+                    "body": 100,        # width of the marker's stretchable middle as drawn in the template
+                },
                 "refresh_button": {
                     "show": False,
                     "icon": "script.plex/user_select/refresh.png",
@@ -447,6 +460,9 @@ TEMPLATE_CONTEXTS = {
                 "zoomPlayButton": False,
             },
             "home": {
+                "section_bar": {
+                    "glide": True,
+                },
                 "refresh_button": {
                     "show": True,
                 },
