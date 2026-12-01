@@ -108,7 +108,7 @@
                 <posy>0</posy>
                 <width>254</width>
                 <height>{{ vscale(254) }}</height>
-                <texture>script.plex/buttons/role-selected.png</texture>
+                <texture>{{ theme.hubs.role_focus }}</texture>
             </control>
         </control>
     </control>

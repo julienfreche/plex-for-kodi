@@ -57,6 +57,8 @@
    the section list (101) and stays on screen, moving up into the header's place while a hub has the focus. #}
 <control type="group">
     <animation effect="slide" end="0,{{ vscale(-96) }}" time="200" tween="sine" easing="inout" condition="!String.IsEmpty(Window(10000).Property(script.plex.off.sections)) + !ControlGroup(200).HasFocus(0)">Conditional</animation>
+    {# the search screen is drawn inside this window, above the backdrop: the bar must not show through #}
+    <visible>String.IsEmpty(Window.Property(search.dialog))</visible>
     <posx>{{ theme.home.section_bar.x }}</posx>
     <posy>{{ vscale(136) }}</posy>
     <width>{{ theme.home.section_bar.width }}</width>
@@ -157,7 +159,7 @@
     {% endfor %}
 </control>
 <control type="group">
-    <visible>!String.IsEmpty(Window(10000).Property(script.plex.off.sections))</visible>
+    <visible>!String.IsEmpty(Window(10000).Property(script.plex.off.sections)) + String.IsEmpty(Window.Property(search.dialog))</visible>
     <animation effect="fade" start="0" end="100" time="200">Visible</animation>
     <animation effect="fade" start="100" end="0" time="150">Hidden</animation>
     <control type="label">

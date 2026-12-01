@@ -1798,6 +1798,8 @@
 {% if theme.search.section_bar.show %}
 {# the home screen's sections, as on the home screen; choosing one leaves the search for that section #}
 <control type="grouplist" id="3900">
+    {# the history column would cover most of it #}
+    <visible>String.IsEmpty(Window.Property(show.history))</visible>
     <posx>{{ theme.search.section_bar.x }}</posx>
     <posy>{{ vscale(theme.search.section_bar.y) }}</posy>
     <width>{{ theme.search.section_bar.width }}</width>
@@ -1911,7 +1913,7 @@
         <posy>0</posy>
         <width>700</width>
         <height>{{ vscale(1080) }}</height>
-        <texture colordiffuse="FF2D2D2D">script.plex/white-square.png</texture>
+        <texture colordiffuse="{{ theme.search.history_panel }}">script.plex/white-square.png</texture>
     </control>
     <control type="label">
         <scroll>false</scroll>

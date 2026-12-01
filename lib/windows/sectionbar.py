@@ -16,6 +16,13 @@ from __future__ import absolute_import, division
 
 import unicodedata
 
+# The controls a template has to provide. Labels: the first control of each of the three label variants (other,
+# selected, focused), one control per section after it. Marker: the group of each cap, the group and the two
+# images (unfocused, focused) of the body.
+LABEL_IDS = (3700, 3720, 3740)
+MAX_SECTIONS = 12
+MARKER_IDS = {"left": 3781, "body": 3782, "stretch": (3783, 3784), "right": 3785}
+
 # advance widths in 1/1000 em, Noto Sans Regular
 _WIDTHS = dict(zip("abcdefghijklmnopqrstuvwxyz", (
     561, 615, 480, 615, 564, 344, 615, 618, 258, 258, 534, 258, 935,

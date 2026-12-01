@@ -155,6 +155,8 @@ TEMPLATE_CONTEXTS = {
             "search": {
                 # a colour covering whatever is behind the search screen, or None to leave it showing through
                 "backdrop": None,
+                # the column listing earlier searches
+                "history_panel": "FF2D2D2D",
                 # the keyboard's side panel: behind the heading, behind the keys and below them
                 "panel": {
                     "top": "4C000000",
@@ -226,6 +228,8 @@ TEMPLATE_CONTEXTS = {
                 },
             },
             "hubs": {
+                # the ring around the focused cast or crew photo
+                "role_focus": "script.plex/buttons/role-selected.png",
                 # an opaque texture drawn below each artwork in place of the item type's placeholder icon. Under
                 # masked (rounded) artwork it keeps the GPU from shading the backdrop behind every card.
                 "placeholder": None,
@@ -510,6 +514,7 @@ TEMPLATE_CONTEXTS = {
             # a page of its own: bare keys on the left, what was typed as a heading above the result rows
             "search": {
                 "backdrop": "FF101114",
+                "history_panel": "FF181A1F",
                 # not 00000000: Kodi reads an all-zero colour as "no colour" and draws the texture as it is
                 "panel": {
                     "top": "01000000",
@@ -648,6 +653,7 @@ TEMPLATE_CONTEXTS = {
             },
             "hubs": {
                 "placeholder": "script.plex/cinema/placeholder.png",
+                "role_focus": "script.plex/cinema/role-focus.png",
                 "masks": {
                     "poster": "script.plex/cinema/mask-poster.png",
                     "square": "script.plex/cinema/mask-square.png",

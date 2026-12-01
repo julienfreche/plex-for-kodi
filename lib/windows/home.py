@@ -549,9 +549,9 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
     REFRESH_BUTTON_ID = 205
 
     # section bar laid out by lib/windows/sectionbar.py (themes with home.section_bar.glide)
-    SECTION_BAR_LABEL_IDS = (3700, 3720, 3740)  # first control of each label variant, one per section after it
-    SECTION_BAR_MAX = 12
-    SECTION_BAR_MARKER_IDS = {"left": 3781, "body": 3782, "stretch": (3783, 3784), "right": 3785}
+    SECTION_BAR_LABEL_IDS = sectionbar.LABEL_IDS
+    SECTION_BAR_MAX = sectionbar.MAX_SECTIONS
+    SECTION_BAR_MARKER_IDS = sectionbar.MARKER_IDS
 
     # Hub base ID - hubs are dynamically generated starting from this ID
     HUB_BASE_ID = 400

@@ -366,12 +366,13 @@ class CinemaThemeTest(RenderedThemesTestCase):
         self.assertNotIn("ListItemAbsolute(12)", home)
 
     def test_the_section_bar_has_the_controls_python_lays_out(self):
-        from lib.windows.home import HomeWindow
+        # not through HomeWindow: importing lib.windows.home starts the player's monitor thread
+        from lib.windows import sectionbar
         ids = controls_by_id(self.cinema["home"])
-        for first_id in HomeWindow.SECTION_BAR_LABEL_IDS:
-            for index in range(HomeWindow.SECTION_BAR_MAX):
+        for first_id in sectionbar.LABEL_IDS:
+            for index in range(sectionbar.MAX_SECTIONS):
                 self.assertIn(str(first_id + index), ids)
-        marker = HomeWindow.SECTION_BAR_MARKER_IDS
+        marker = sectionbar.MARKER_IDS
         for control_id in (marker["left"], marker["body"], marker["right"]) + tuple(marker["stretch"]):
             self.assertIn(str(control_id), ids)
         # the stretched middle is drawn at the width the layout assumes, between caps of the assumed width
@@ -379,6 +380,22 @@ class CinemaThemeTest(RenderedThemesTestCase):
         self.assertEqual(str(bar["body"]), ids[str(marker["stretch"][0])].findtext("width"))
         self.assertEqual(str(bar["cap"]), ids[str(marker["body"])].findtext("posx"))
         self.assertEqual(str(bar["cap"] + bar["body"]), ids[str(marker["right"])].findtext("posx"))
+
+    def test_the_section_bar_does_not_show_through_the_search_screen(self):
+        # search is drawn inside the home window, above the backdrop the bar belongs to
+        root = ET.fromstring(self.cinema["home"])
+        bar = [el for el in root.iter("control") if any(c.get("id") == "3700" for c in el.findall("control"))][0]
+        self.assertEqual("String.IsEmpty(Window.Property(search.dialog))", bar.findtext("visible"))
+
+    def test_the_search_pages_section_bar_makes_way_for_the_history_column(self):
+        bar = controls_by_id(self.cinema["search"])["3900"]
+        self.assertEqual("String.IsEmpty(Window.Property(show.history))", bar.findtext("visible"))
+
+    def test_the_focus_ring_of_cast_photos_is_the_themes(self):
+        for name in ("pre_play", "episodes", "seasons"):
+            self.assertIn("script.plex/cinema/role-focus.png", self.cinema[name], name)
+            self.assertNotIn("role-selected.png", self.cinema[name], name)
+            self.assertIn("script.plex/buttons/role-selected.png", self.rendered["modern"][name], name)
 
     def test_plain_themes_have_no_python_laid_out_bar(self):
         for theme in PLAIN_THEMES:
@@ -391,7 +408,8 @@ class CinemaThemeTest(RenderedThemesTestCase):
         home = self.cinema["home"]
         self.assertNotIn("String.IsEmpty(Window.Property(hub.focus))", home)
         off_sections = "!String.IsEmpty(Window(10000).Property(script.plex.off.sections))"
-        self.assertIn("<visible>{0}</visible>".format(off_sections), home)
+        self.assertIn("<visible>{0} + String.IsEmpty(Window.Property(search.dialog))</visible>".format(off_sections),
+                      home)
         self.assertIn('condition="{0}" reversible="true">\n        <effect type="slide" end="0,320"'
                       .format(off_sections), home.replace("\r", ""))
 
