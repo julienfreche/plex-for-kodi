@@ -245,19 +245,33 @@
         <control type="image" id="201">
             <visible>String.IsEmpty(Window.Property(no.osd.hide_info)) | !String.IsEmpty(Window.Property(show.OSD))</visible>
             <posx>0</posx>
+            {% if theme.player.seek_bar.handle.texture %}
+            <posy>{{ theme.player.seek_bar.handle.y }}</posy>
+            <width>1</width>
+            <height>{{ vscale(theme.player.seek_bar.handle.height) }}</height>
+            <texture border="{{ theme.player.seek_bar.handle.border }}">{{ theme.player.seek_bar.handle.texture }}</texture>
+            {% else %}
             <posy>2</posy>
             <width>1</width>
             <height>{{ vscale(6) }}</height>
             <texture>script.plex/white-square.png</texture>
+            {% endif %}
             <colordiffuse>{{ theme.player.seek_bar.selection }}</colordiffuse>
         </control>
         <control type="image" id="200">
             <visible>[Control.HasFocus(100) | !String.IsEmpty(Window.Property(button.seek))] + [String.IsEmpty(Window.Property(no.osd.hide_info)) | !String.IsEmpty(Window.Property(show.OSD))]</visible>
             <posx>0</posx>
+            {% if theme.player.seek_bar.handle.texture %}
+            <posy>{{ theme.player.seek_bar.handle.y }}</posy>
+            <width>1</width>
+            <height>{{ vscale(theme.player.seek_bar.handle.height) }}</height>
+            <texture border="{{ theme.player.seek_bar.handle.border }}">{{ theme.player.seek_bar.handle.texture }}</texture>
+            {% else %}
             <posy>2</posy>
             <width>1</width>
             <height>{{ vscale(6) }}</height>
             <texture>script.plex/white-square.png</texture>
+            {% endif %}
             <colordiffuse>{{ theme.player.seek_bar.position }}</colordiffuse>
         </control>
     </control>

@@ -39,7 +39,8 @@
             <posy>521</posy>
             <width>90</width>
             <height>{{ vscale(38) }}</height>
-            <texture diffuse="script.plex/busy-diffuse.png">script.plex/busy.gif</texture>
+            <texture diffuse="script.plex/busy-diffuse.png">{{ theme.busy.texture }}</texture>
+        {% if theme.busy.pulse %}<animation effect="fade" start="35" end="100" time="700" pulse="true" condition="true">Conditional</animation>{% endif %}
         </control>
     </control>
 </control>

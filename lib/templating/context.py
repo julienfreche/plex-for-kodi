@@ -107,6 +107,12 @@ TEMPLATE_CONTEXTS = {
                 "scrollbar_focus": "20E5A00D",
                 "music_progress": "FFAC5B00",
             },
+            # the three dots shown while something loads: the image behind their mask, and whether it pulses
+            # (for a still image; the default is an animation)
+            "busy": {
+                "texture": "script.plex/busy.gif",
+                "pulse": False,
+            },
             # the backdrop of screens that have no artwork of their own
             "background": {
                 "fallback": "script.plex/home/background-fallback.png",
@@ -164,6 +170,14 @@ TEMPLATE_CONTEXTS = {
                     "buffer": "EE4E4842",
                     "selection": "FFAC5B00",
                     "position": "FFE5A00D",
+                    # a 9-slice texture for the played part and the seek position in place of the plain 6 px
+                    # line, e.g. a line ending in a round handle; y is relative to the bar's group
+                    "handle": {
+                        "texture": None,
+                        "y": -4,
+                        "height": 18,
+                        "border": "2,0,18,0",
+                    },
                 }
             },
 
@@ -505,6 +519,10 @@ TEMPLATE_CONTEXTS = {
                 "scrollbar_focus": "33FFFFFF",
                 "music_progress": "B3FFFFFF",
             },
+            "busy": {
+                "texture": "script.plex/white-square.png",
+                "pulse": True,
+            },
             "background": {
                 "fallback": "script.plex/home/background-fallback_black.png",
                 "diffuse": "script.plex/cinema/scrim.png",
@@ -531,6 +549,9 @@ TEMPLATE_CONTEXTS = {
                     "buffer": "40FFFFFF",
                     "selection": "99FFFFFF",
                     "position": "FFFFFFFF",
+                    "handle": {
+                        "texture": "script.plex/cinema/seek-handle.png",
+                    },
                 }
             },
             # a page of its own: bare keys on the left, what was typed as a heading above the result rows

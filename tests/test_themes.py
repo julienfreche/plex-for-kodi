@@ -291,6 +291,22 @@ class PlayPillTest(RenderedThemesTestCase):
                              self.play("cinema", screen).findtext("visible"), screen)
 
 
+class BusyIndicatorTest(RenderedThemesTestCase):
+    def test_plain_themes_keep_the_orange_animation(self):
+        for theme in PLAIN_THEMES:
+            for screen in ("busy", "background"):
+                xml = self.rendered[theme][screen]
+                self.assertIn(">script.plex/busy.gif</texture>", xml, (theme, screen))
+                self.assertNotIn('pulse="true"', xml, (theme, screen))
+
+    def test_cinemas_dots_are_white_and_pulse(self):
+        for screen in ("busy", "background"):
+            xml = self.rendered["cinema"][screen]
+            self.assertNotIn("busy.gif", xml, screen)
+            self.assertIn('<texture diffuse="script.plex/busy-diffuse.png">script.plex/white-square.png</texture>', xml)
+            self.assertIn('pulse="true"', xml, screen)
+
+
 class ConditionalFadesTest(RenderedThemesTestCase):
     def test_a_fade_that_a_condition_switches_names_its_start(self):
         # Kodi starts a conditional fade at 0 unless told otherwise: one written with only end="0"
@@ -553,6 +569,29 @@ class PlayerSeekBarTest(RenderedThemesTestCase):
         self.assertEqual({"FFFFFF"}, {value[2:] for value in colours.values()})
         self.assertLess(int(colours["buffer"][:2], 16), int(colours["selection"][:2], 16))
         self.assertLess(int(colours["selection"][:2], 16), int(colours["position"][:2], 16))
+
+
+class PlayerTimelineHandleTest(RenderedThemesTestCase):
+    BARS = ("200", "201")  # seek position, played part
+
+    def test_plain_themes_keep_the_plain_line(self):
+        for theme in PLAIN_THEMES:
+            controls = controls_by_id(self.rendered[theme]["seek_dialog"])
+            for bar in self.BARS:
+                self.assertEqual("script.plex/white-square.png", controls[bar].findtext("texture"), (theme, bar))
+                self.assertEqual(("2", "6"), (controls[bar].findtext("posy"), controls[bar].findtext("height")))
+
+    def test_cinemas_line_ends_in_a_handle_that_keeps_its_shape(self):
+        handle = theme_data("cinema")["player"]["seek_bar"]["handle"]
+        controls = controls_by_id(self.rendered["cinema"]["seek_dialog"])
+        for bar in self.BARS:
+            texture = controls[bar].find("texture")
+            self.assertEqual(handle["texture"], texture.text, bar)
+            self.assertEqual(handle["border"], texture.get("border"), bar)
+            # taller than the 6 px line and centred on it: 2 + 6 / 2 == y + height / 2
+            self.assertEqual(5, handle["y"] + handle["height"] // 2)
+            # Python still only sets the width
+            self.assertEqual("1", controls[bar].findtext("width"), bar)
 
 
 class PlayerSkipButtonsTest(RenderedThemesTestCase):
