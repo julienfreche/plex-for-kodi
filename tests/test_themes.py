@@ -217,6 +217,21 @@ class RenderedOutputTest(RenderedThemesTestCase):
                 self.assertEqual(set(), expected - actual, "{0}/{1} lost control ids".format(theme, name))
 
 
+class ConditionalFadesTest(RenderedThemesTestCase):
+    def test_a_fade_that_a_condition_switches_names_its_start(self):
+        # Kodi starts a conditional fade at 0 unless told otherwise: one written with only end="0"
+        # hides the control for good the first time its condition turns false again
+        for theme in THEMES_WITH_TEMPLATES:
+            for name, xml in self.rendered[theme].items():
+                for anim in ET.fromstring(xml).iter("animation"):
+                    conditional = (anim.text or "").strip() == "Conditional" or anim.get("type") == "Conditional"
+                    fades = [anim] if anim.get("effect") == "fade" else \
+                        [e for e in anim.findall("effect") if e.get("type") == "fade"]
+                    for fade in fades if conditional else []:
+                        self.assertIsNotNone(fade.get("start"), "{0}/{1}: {2}".format(
+                            theme, name, anim.get("condition")))
+
+
 class CinemaThemeTest(RenderedThemesTestCase):
     def setUp(self):
         super(CinemaThemeTest, self).setUp()
@@ -285,6 +300,24 @@ class CinemaThemeTest(RenderedThemesTestCase):
             self.assertIn("Container(101).ListItemAbsolute({0}).Label".format(i), home)
             self.assertIn("Integer.IsEqual(Container(101).CurrentItem,{0})".format(i + 1), home)
         self.assertNotIn("ListItemAbsolute(12)", home)
+
+    def test_the_hero_layout_follows_the_focus_not_the_last_focused_hub(self):
+        # hub.focus keeps its last value ("0") when the focus moves back up to the section bar, so
+        # "is it set" must not decide the layout: the hero stayed and the pills ran into the top bar
+        home = self.cinema["home"]
+        self.assertNotIn("String.IsEmpty(Window.Property(hub.focus))", home)
+        off_sections = "!String.IsEmpty(Window(10000).Property(script.plex.off.sections))"
+        self.assertIn("<visible>{0}</visible>".format(off_sections), home)
+        self.assertIn('condition="{0}" reversible="true">\n        <effect type="slide" end="0,320"'
+                      .format(off_sections), home.replace("\r", ""))
+
+    def test_the_section_bar_stays_below_the_top_bar_while_that_has_the_focus(self):
+        bar = [el for el in ET.fromstring(self.cinema["home"]).iter("control")
+               if el.get("type") == "grouplist" and "ListItemAbsolute(0)" in ET.tostring(el, encoding="unicode")]
+        slides = [a for a in bar[-1].findall("animation") if a.get("effect") == "slide"]
+        self.assertEqual(1, len(slides))
+        self.assertIn("off.sections", slides[0].get("condition"))
+        self.assertIn("!ControlGroup(200).HasFocus(0)", slides[0].get("condition"))
 
     def test_the_hero_reads_the_focused_items_properties(self):
         home = self.cinema["home"]

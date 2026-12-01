@@ -31,9 +31,11 @@
 
 
 {# Hero: the focused hub item is described in the upper half of the screen, its hub sits below.
-   Everything above the focused hub fades out to make room. #}
+   Everything above the focused hub fades out to make room.
+   "A hub has the focus" is the add-on's off.sections property, not hub.focus: that one keeps its
+   last value when the focus moves back up to the section bar. #}
 {% block hub_list_animations %}
-    <animation type="Conditional" condition="!String.IsEmpty(Window.Property(hub.focus))" reversible="true">
+    <animation type="Conditional" condition="!String.IsEmpty(Window(10000).Property(script.plex.off.sections))" reversible="true">
         <effect type="slide" end="0,{{ vscale(320) }}" time="200" tween="sine" easing="inout"/>
     </animation>
     {# hubs after the first normally leave part of the previous hub in view; here they all sit at the same height #}
@@ -43,7 +45,8 @@
 {% endblock hub_list_animations %}
 
 {% block hub_group_animations %}
-        <animation effect="fade" end="0" time="150" condition="Integer.IsGreater(Window.Property(hub.focus),{{ i }})">Conditional</animation>
+        {# start is required: a conditional fade defaults to start="0", which leaves the row hidden once reversed #}
+        <animation effect="fade" start="100" end="0" time="150" condition="Integer.IsGreater(Window.Property(hub.focus),{{ i }})">Conditional</animation>
 {% endblock hub_group_animations %}
 
 {% block background %}
@@ -51,7 +54,7 @@
 {# Section bar: one pill per section, sized to its label and centred as a row. It mirrors the section
    list (101) and stays on screen, moving up into the header's place while a hub has the focus. #}
 <control type="grouplist">
-    <animation effect="slide" end="0,{{ vscale(-96) }}" time="200" tween="sine" easing="inout" condition="!String.IsEmpty(Window.Property(hub.focus))">Conditional</animation>
+    <animation effect="slide" end="0,{{ vscale(-96) }}" time="200" tween="sine" easing="inout" condition="!String.IsEmpty(Window(10000).Property(script.plex.off.sections)) + !ControlGroup(200).HasFocus(0)">Conditional</animation>
     <posx>60</posx>
     <posy>{{ vscale(136) }}</posy>
     <width>1800</width>
@@ -106,7 +109,7 @@
     {% endfor %}
 </control>
 <control type="group">
-    <visible>!String.IsEmpty(Window.Property(hub.focus))</visible>
+    <visible>!String.IsEmpty(Window(10000).Property(script.plex.off.sections))</visible>
     <animation effect="fade" start="0" end="100" time="200">Visible</animation>
     <animation effect="fade" start="100" end="0" time="150">Hidden</animation>
     <control type="image">
