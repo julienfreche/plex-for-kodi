@@ -3689,7 +3689,27 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
 
     def updateBackgroundFrom(self, ds):
         self.updateFocusedItemInfo(ds)
-        return super(HomeWindow, self).updateBackgroundFrom(ds)
+
+        delay = util.themeValue('home.backdrop_delay', 0)
+        if not delay or not ds or not util.addonSettings.dynamicBackgrounds:
+            return super(HomeWindow, self).updateBackgroundFrom(ds)
+
+        # Wait for the focus to rest before changing the backdrop: every change loads a screen-sized image and
+        # cross-fades two of them, which costs frames while a row is being scrolled through
+        timer = getattr(self, '_backdropTimer', None)
+        if timer:
+            timer.cancel()
+        self._backdropFor = ds
+        timer = threading.Timer(delay / 1000.0, self._applyBackdrop, (ds,))
+        timer.daemon = True
+        self._backdropTimer = timer
+        timer.start()
+        return True
+
+    def _applyBackdrop(self, ds):
+        if ds is not getattr(self, '_backdropFor', None) or self._shuttingDown:
+            return
+        super(HomeWindow, self).updateBackgroundFrom(ds)
 
     def updateFocusedItemInfo(self, ds):
         """

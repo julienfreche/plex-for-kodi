@@ -204,6 +204,8 @@ TEMPLATE_CONTEXTS = {
 
             # specific interface config
             "home": {
+                # milliseconds the focus has to rest on a hub item before the backdrop follows it (0: at once)
+                "backdrop_delay": 0,
                 # a section bar laid out by Python (lib/windows/sectionbar.py) whose selection marker glides
                 # between sections. Needs a template providing the controls; see the Cinema home template.
                 "section_bar": {
@@ -460,6 +462,7 @@ TEMPLATE_CONTEXTS = {
                 "zoomPlayButton": False,
             },
             "home": {
+                "backdrop_delay": 300,
                 "section_bar": {
                     "glide": True,
                 },
