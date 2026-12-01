@@ -247,6 +247,50 @@ class PlayButtonSizeTest(RenderedThemesTestCase):
             self.assertNotIn(self.GROWS, xml, name)
 
 
+class PlayPillTest(RenderedThemesTestCase):
+    """The Play button of the detail screens as a labelled pill (theme.buttons.play_pill)."""
+    SCREENS = {"pre_play": "302", "seasons": "302", "episodes": "301"}
+
+    def play(self, theme, screen):
+        return controls_by_id(self.rendered[theme][screen])[self.SCREENS[screen]]
+
+    def test_plain_themes_keep_the_icon_button(self):
+        for theme in PLAIN_THEMES:
+            for screen in self.SCREENS:
+                play = self.play(theme, screen)
+                self.assertIn("play", play.findtext("texturenofocus"), (theme, screen))
+                self.assertEqual(" ", play.findtext("label"), (theme, screen))
+                self.assertIsNotNone(play.find("hitrect"), (theme, screen))
+
+    def test_cinemas_is_a_pill_with_a_label_as_wide_as_the_label(self):
+        pill = theme_data("cinema")["buttons"]["play_pill"]
+        for screen in self.SCREENS:
+            play = self.play("cinema", screen)
+            self.assertEqual(pill["focus"], play.findtext("texturefocus"), screen)
+            self.assertEqual(pill["nofocus"], play.findtext("texturenofocus"), screen)
+            self.assertEqual("auto", play.findtext("width"), screen)
+            self.assertEqual("$ADDON[script.plexmod 33020]", play.findtext("label"), screen)
+            # the icon lives in the texture's left border, so stretching the pill does not distort it
+            self.assertEqual(pill["border"], play.find("texturefocus").get("border"), screen)
+
+    def test_cinemas_pill_is_centred_on_the_icon_row(self):
+        data = theme_data("cinema")
+        for screen in self.SCREENS:
+            buttons = data[screen]["buttons"]
+            self.assertEqual((buttons["height"] - data["buttons"]["play_pill"]["height"]) // 2, buttons["pill_y"])
+            self.assertEqual(str(buttons["pill_y"]), self.play("cinema", screen).findtext("posy"), screen)
+
+    def test_library_headers_keep_the_play_icon(self):
+        # the same include draws their Play button; nothing places a pill there
+        for screen in ("posters", "squares"):
+            self.assertNotIn(theme_data("cinema")["buttons"]["play_pill"]["focus"], self.rendered["cinema"][screen])
+
+    def test_the_pill_keeps_the_conditions_the_icon_button_had(self):
+        for screen in self.SCREENS:
+            self.assertEqual(self.play("modern", screen).findtext("visible"),
+                             self.play("cinema", screen).findtext("visible"), screen)
+
+
 class ConditionalFadesTest(RenderedThemesTestCase):
     def test_a_fade_that_a_condition_switches_names_its_start(self):
         # Kodi starts a conditional fade at 0 unless told otherwise: one written with only end="0"
@@ -271,8 +315,9 @@ class CinemaThemeTest(RenderedThemesTestCase):
     def test_it_inherits_from_modern(self):
         modern = theme_data("modern")
         self.assertEqual(modern["assets"], self.data["assets"])
-        # the buttons are Modern's, except that the focused Play button does not grow
-        self.assertEqual(dict(modern["buttons"], zoomPlayButton=False), self.data["buttons"])
+        # the buttons are Modern's, except that Play is a pill and does not grow when focused
+        self.assertEqual(dict(modern["buttons"], zoomPlayButton=False, play_pill=self.data["buttons"]["play_pill"]),
+                         self.data["buttons"])
 
     def test_artwork_is_masked_on_every_screen_that_shows_it(self):
         for name in ("home", "pre_play", "seasons", "episodes", "posters", "person"):

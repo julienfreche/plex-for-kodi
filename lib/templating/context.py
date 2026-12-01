@@ -73,7 +73,25 @@ TEMPLATE_CONTEXTS = {
                 "useNoFocusColor": True,
                 "zoomPlayButton": False,
                 "focusColor": None,
-                "noFocusColor": None
+                "noFocusColor": None,
+                # the Play button of the detail screens as a labelled pill instead of an icon. posx and gap_after
+                # place it among the icon buttons, whose images carry their own padding; each screen's
+                # buttons.pill_y centres it on the icons' row.
+                "play_pill": {
+                    "show": False,
+                    "focus": None,
+                    "nofocus": None,
+                    "border": "46,31,32,31",
+                    "height": 64,
+                    "min": 140,
+                    "max": 360,
+                    "text_offset": 54,
+                    "color": "FFFFFFFF",
+                    "focus_color": "FF1F1F1F",
+                    "label": "$ADDON[script.plexmod 33020]",
+                    "posx": 24,
+                    "gap_after": 64,
+                },
             },
 
             # the fill behind whatever has the focus, and the one marking what is selected or in progress
@@ -463,6 +481,11 @@ TEMPLATE_CONTEXTS = {
             "buttons": {
                 # every action button keeps its size when focused
                 "zoomPlayButton": False,
+                "play_pill": {
+                    "show": True,
+                    "focus": "script.plex/cinema/play-pill-focus.png",
+                    "nofocus": "script.plex/cinema/play-pill.png",
+                },
             },
             "home": {
                 "backdrop_delay": 300,
@@ -565,6 +588,9 @@ TEMPLATE_CONTEXTS = {
             },
             # text on the left, artwork on the right, and the buttons in the same place on every detail screen
             "pre_play": {
+                "buttons": {
+                    "pill_y": 28,
+                },
                 # a thin white bar under the artwork, as wide as the artwork when fully watched
                 "progress": {
                     "x": 1513,
@@ -594,9 +620,13 @@ TEMPLATE_CONTEXTS = {
                 "buttons": {
                     "width": 152,
                     "height": 121,
+                    "pill_y": 28,
                 },
             },
             "seasons": {
+                "buttons": {
+                    "pill_y": 28,
+                },
                 # a thin white bar under the artwork, as wide as the artwork when fully watched
                 "progress": {
                     "x": 1513,
@@ -644,10 +674,12 @@ TEMPLATE_CONTEXTS = {
                 "buttons": {
                     "width": 152,
                     "height": 121,
+                    "pill_y": 28,
                 },
                 "buttons_1300": {
                     "width": 152,
                     "height": 121,
+                    "pill_y": 28,
                 },
             },
             "hubs": {
