@@ -3625,13 +3625,17 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
                     control.setPosition(x, 0)
                     control.setWidth(width)
 
-            animations = sectionbar.markerAnimations(slots, config['cap'], config['body'], selected)
+            # the unfocused marker jumps (time 0), the focused one glides: see lib/windows/sectionbar.py
+            animations = sectionbar.markerAnimations(slots, config['cap'], config['body'], selected, time=0)
             ids = self.SECTION_BAR_MARKER_IDS
             self.getControl(ids['left']).setAnimations(animations['left'])
             self.getControl(ids['body']).setAnimations(animations['body'])
             self.getControl(ids['right']).setAnimations(animations['right'])
             for control_id in ids['stretch']:
                 self.getControl(control_id).setAnimations(animations['stretch'])
+            pieces = min(config['pieces'], sectionbar.MAX_PIECES)
+            for index, piece in enumerate(sectionbar.pieceAnimations(slots, config['min'], pieces, selected)):
+                self.getControl(sectionbar.PIECE_ID + index).setAnimations(piece)
             self.getControl(sectionbar.STRIP_ID).setAnimations(sectionbar.stripAnimations(offsets, selected))
             self.setProperty('section.bar.ready', '1')
 

@@ -45,8 +45,9 @@
     {% endspaceless %}{% endif %}
 </control>
 {% if name == "play" and theme.buttons.play_pill.show and attr.pill_y %}
-{# keeps the next button's icon as far from the pill as icons are from each other #}
-<control type="label">
+{# keeps the next button's icon as far from the pill as icons are from each other. It needs an id of its own:
+   a group list chains left/right through its children by id, and Kodi stops at a child without one. #}
+<control type="label" id="{{ id }}90">
     {% if visible %}<visible>{{ visible }}</visible>{% endif %}
     <width>{{ theme.buttons.play_pill.gap_after }}</width>
     <height>1</height>

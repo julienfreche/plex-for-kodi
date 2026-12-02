@@ -257,6 +257,9 @@ TEMPLATE_CONTEXTS = {
                     "max": 420,
                     "cap": 32,          # width of the marker's round ends, half its height
                     "body": 100,        # width of the marker's stretchable middle as drawn in the template
+                    # the focused marker is this many overlapping pieces, each `min` wide: pieces * min must
+                    # be more than max
+                    "pieces": 5,
                 },
                 "refresh_button": {
                     "show": False,

@@ -263,6 +263,21 @@ class PlayPillTest(RenderedThemesTestCase):
         for screen in ("posters", "squares"):
             self.assertNotIn(theme_data("cinema")["buttons"]["play_pill"]["focus"], self.rendered["cinema"][screen])
 
+    def test_left_and_right_can_pass_everything_in_the_button_row(self):
+        """
+        A group list links its children left/right by id, and Kodi's move stops at a child without one - so a
+        spacer after the pill without an id left the buttons to its right unreachable.
+        """
+        for screen, play_id in self.SCREENS.items():
+            root = ET.fromstring(self.rendered["cinema"][screen])
+            rows = [c for c in root.iter("control")
+                    if c.get("type") == "grouplist" and any(k.get("id") == play_id for k in c.findall("control"))]
+            self.assertEqual(1, len(rows), screen)
+            ids = [k.get("id") for k in rows[0].findall("control")]
+            self.assertTrue(all(ids), (screen, ids))
+            self.assertEqual(len(ids), len(set(ids)), (screen, ids))
+            self.assertEqual(1, len(root.findall(".//control[@id='{0}90']".format(play_id))), screen)
+
     def test_the_pill_keeps_the_conditions_the_icon_button_had(self):
         for screen in self.SCREENS:
             self.assertEqual(self.play("modern", screen).findtext("visible"),
@@ -428,6 +443,42 @@ class CinemaThemeTest(RenderedThemesTestCase):
         self.assertEqual(str(bar["body"]), ids[str(marker["stretch"][0])].findtext("width"))
         self.assertEqual(str(bar["cap"]), ids[str(marker["body"])].findtext("posx"))
         self.assertEqual(str(bar["cap"] + bar["body"]), ids[str(marker["right"])].findtext("posx"))
+
+    def test_the_focused_marker_is_pieces_that_together_are_one_pill(self):
+        from lib.windows import sectionbar
+        ids = controls_by_id(self.cinema["home"])
+        bar = self.data["home"]["section_bar"]
+        pieces = [ids[str(sectionbar.PIECE_ID + index)] for index in range(bar["pieces"])]
+        self.assertNotIn(str(sectionbar.PIECE_ID + bar["pieces"]), ids)
+        for piece in pieces:
+            images = piece.findall("control")
+            # each is as wide as the narrowest slot, whatever it is made of
+            self.assertEqual(bar["min"], sum(int(image.findtext("width")) for image in images))
+            # opaque: the pieces overlap
+            self.assertTrue(all(image.find("texture").get("colordiffuse") is None for image in images))
+        self.assertIn("pill-left", pieces[0].findall("control")[0].findtext("texture"))
+        self.assertIn("pill-right", pieces[-1].findall("control")[-1].findtext("texture"))
+        for piece in pieces[1:-1]:
+            self.assertEqual(1, len(piece.findall("control")))
+
+    def test_labels_and_marker_change_state_together(self):
+        """
+        The label's colour belongs to what is behind it. Switching it at once while the marker was still on
+        its way left dark text on the dark backdrop (and light text on the white marker) for a moment.
+        """
+        from lib.windows import sectionbar
+        ids = controls_by_id(self.cinema["home"])
+        for first_id in sectionbar.LABEL_IDS:
+            animation = ids[str(first_id)].find("animation")
+            self.assertEqual(("fade", "200", "VisibleChange"),
+                             (animation.get("effect"), animation.get("time"), animation.text))
+        root = ET.fromstring(self.cinema["home"])
+        parents = {child: parent for parent in root.iter() for child in parent}
+        for control_id, condition in ((sectionbar.MARKER_IDS["left"], "!Control.HasFocus(101)"),
+                                      (sectionbar.PIECE_ID, "Control.HasFocus(101)")):
+            group = parents[root.find(".//control[@id='{0}']".format(control_id))]
+            self.assertEqual(condition, group.findtext("visible"))
+            self.assertEqual("VisibleChange", group.find("animation").text)
 
     def test_the_section_bar_does_not_show_through_the_search_screen(self):
         # search is drawn inside the home window, above the backdrop the bar belongs to

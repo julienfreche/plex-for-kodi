@@ -66,54 +66,68 @@
     {# Everything in the row sits in one group, which Python slides when the row is wider than the bar, so
        the selected section stays in view. #}
     <control type="group" id="3680">
-    {# The selection marker: two round caps and a stretched middle. Python gives each part one conditional
-       animation per section (lib/windows/sectionbar.py), so the marker glides when the selection changes. #}
+    {# The selection marker, drawn twice (lib/windows/sectionbar.py gives each part one conditional animation
+       per section). Away from the bar: translucent, two round caps and a stretched middle, which jumps to
+       the selected section. On the bar: opaque, overlapping pieces that only slide, which glides. The two
+       cross-fade, as the labels do, so the text never changes colour ahead of what is behind it. #}
     <control type="group">
         <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !Integer.IsGreater(Container(101).CurrentItem,{{ theme.home.section_bar.max_sections }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
-        {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body %}
-        <control type="group" id="3681">
-            <control type="image">
-                <visible>!Control.HasFocus(101)</visible>
-                <width>{{ cap }}</width>
-                <height>{{ vscale(64) }}</height>
-                <texture colordiffuse="33FFFFFF">script.plex/cinema/pill-left.png</texture>
+        {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body & piece = theme.home.section_bar.min %}
+        <control type="group">
+            <visible>!Control.HasFocus(101)</visible>
+            <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
+            <control type="group" id="3681">
+                <control type="image">
+                    <width>{{ cap }}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture colordiffuse="33FFFFFF">script.plex/cinema/pill-left.png</texture>
+                </control>
             </control>
-            <control type="image">
-                <visible>Control.HasFocus(101)</visible>
-                <width>{{ cap }}</width>
-                <height>{{ vscale(64) }}</height>
-                <texture colordiffuse="FFFFFFFF">script.plex/cinema/pill-left.png</texture>
+            <control type="group" id="3682">
+                <posx>{{ cap }}</posx>
+                <control type="image" id="3683">
+                    <width>{{ body }}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture colordiffuse="33FFFFFF">script.plex/white-square.png</texture>
+                </control>
             </control>
-        </control>
-        <control type="group" id="3682">
-            <posx>{{ cap }}</posx>
-            <control type="image" id="3683">
-                <visible>!Control.HasFocus(101)</visible>
-                <width>{{ body }}</width>
-                <height>{{ vscale(64) }}</height>
-                <texture colordiffuse="33FFFFFF">script.plex/white-square.png</texture>
-            </control>
-            <control type="image" id="3684">
-                <visible>Control.HasFocus(101)</visible>
-                <width>{{ body }}</width>
-                <height>{{ vscale(64) }}</height>
-                <texture colordiffuse="FFFFFFFF">script.plex/white-square.png</texture>
+            <control type="group" id="3685">
+                <posx>{{ cap + body }}</posx>
+                <control type="image">
+                    <width>{{ cap }}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture colordiffuse="33FFFFFF">script.plex/cinema/pill-right.png</texture>
+                </control>
             </control>
         </control>
-        <control type="group" id="3685">
-            <posx>{{ cap + body }}</posx>
-            <control type="image">
-                <visible>!Control.HasFocus(101)</visible>
-                <width>{{ cap }}</width>
-                <height>{{ vscale(64) }}</height>
-                <texture colordiffuse="33FFFFFF">script.plex/cinema/pill-right.png</texture>
+        <control type="group">
+            <visible>Control.HasFocus(101)</visible>
+            <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
+            {% for k in range(theme.home.section_bar.pieces) %}
+            <control type="group" id="{{ k + 3686 }}">
+                {% if loop.is_first %}
+                <control type="image">
+                    <width>{{ cap }}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture>script.plex/cinema/pill-left.png</texture>
+                </control>
+                {% endif %}
+                <control type="image">
+                    <posx>{% if loop.is_first %}{{ cap }}{% else %}0{% endif %}</posx>
+                    <width>{% if loop.is_first or loop.is_last %}{{ piece - cap }}{% else %}{{ piece }}{% endif %}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture>script.plex/white-square.png</texture>
+                </control>
+                {% if loop.is_last %}
+                <control type="image">
+                    <posx>{{ piece - cap }}</posx>
+                    <width>{{ cap }}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture>script.plex/cinema/pill-right.png</texture>
+                </control>
+                {% endif %}
             </control>
-            <control type="image">
-                <visible>Control.HasFocus(101)</visible>
-                <width>{{ cap }}</width>
-                <height>{{ vscale(64) }}</height>
-                <texture colordiffuse="FFFFFFFF">script.plex/cinema/pill-right.png</texture>
-            </control>
+            {% endfor %}
         </control>
         {% endwith %}
     </control>
@@ -136,6 +150,7 @@
     <!-- other section -->
     <control type="button" id="{{ i + 3700 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + !Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
+        <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
@@ -149,6 +164,7 @@
     <!-- selected section while the focus is elsewhere -->
     <control type="button" id="{{ i + 3730 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + !Control.HasFocus(101) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
+        <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
@@ -162,6 +178,7 @@
     <!-- focused section -->
     <control type="button" id="{{ i + 3760 }}">
         <visible>!String.IsEmpty(Container(101).ListItemAbsolute({{ i }}).Property(item)) + Integer.IsEqual(Container(101).CurrentItem,{{ i + 1 }}) + Control.HasFocus(101) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
+        <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
         <width>96</width>
         <height>{{ vscale(64) }}</height>
         <font>font12</font>
