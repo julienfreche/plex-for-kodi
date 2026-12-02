@@ -3573,3 +3573,11 @@ msgstr ""
 msgctxt "#35052"
 msgid "Searching {}"
 msgstr "Recherche sur {}"
+
+msgctxt "#35053"
+msgid "Show the OSD when pausing"
+msgstr "Afficher l'OSD lors de la mise en pause"
+
+msgctxt "#35054"
+msgid "Shows the player controls as soon as playback is paused and hides them again after 10 seconds."
+msgstr "Affiche les commandes du lecteur dès la mise en pause et les masque de nouveau après 10 secondes."

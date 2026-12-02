@@ -167,6 +167,7 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
     HIDE_DELAY = 4  # This uses the Cron tick so is +/- 1 second accurate
     OSD_HIDE_ANIMATION_DURATION = 0.2
     OSD_HIDE_ACTION_THRESHOLD = 0.5
+    PAUSE_OSD_HIDE_DELAY = 10  # the OSD shown for a pause stays this long (osd_on_pause)
     SKIP_STEPS = {"negative": [-10000], "positive": [30000]}
 
     def __init__(self, *args, **kwargs):
@@ -207,6 +208,8 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
         self._delayedSeekThread = None
         self._delayedSeekTimeout = 0
         self._osdHideAnimationTimeout = 0
+        self.osdOnPause = util.getSetting('osd_on_pause', False)
+        self._osdShownForPause = False
         self._hideDelay = util.addonSettings.osdHideDelay if util.SKIN_PLEXTUARY else 4
         self._autoSeekDelay = util.addonSettings.autoSeek and util.addonSettings.autoSeekDelay or 0
         self._atSkipStep = -1
@@ -2361,6 +2364,7 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
 
         self.idleTime = None
         self.ldTimer and self.syncTimeKeeper()
+        self.hideOSDAfterPause()
 
         if self.resumeSeekBehind and not self.resumeSeekBehindPause and (
                 not self.resumeSeekBehindAfter or
@@ -2407,6 +2411,7 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
             return
 
         self.idleTime = time.time()
+        self.showOSDForPause()
         if self.resumeSeekBehindPause and not self.resumeSeekBehindAfter:
             self.seekBehind()
             return
@@ -2854,6 +2859,28 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
         active = self.getBoolProperty('show.OSD') or (self._standaloneMarkerVisible() and needsMarker)
         util.setGlobalProperty('osd_active', '1' if active else '')
 
+    def showOSDForPause(self):
+        """
+        Playback was paused by the user: show the OSD at once, for PAUSE_OSD_HIDE_DELAY seconds (osd_on_pause).
+        A pause the player makes for itself (around a seek) shows nothing.
+        """
+        if not self.osdOnPause or not self.initialized or self.hasDialog or self.playlistDialogVisible:
+            return
+        if self.handler and getattr(self.handler, 'pausedForSeek', False):
+            return
+
+        if not self.osdVisible():
+            self.showOSD()
+            self._osdShownForPause = True
+        self.timeout = time.time() + max(self.PAUSE_OSD_HIDE_DELAY, self._hideDelay)
+
+    def hideOSDAfterPause(self):
+        """Playback goes on: an OSD that only came up for the pause leaves right away."""
+        if self._osdShownForPause:
+            self._osdShownForPause = False
+            if self.osdVisible():
+                self.resetTimeout(fast=True)
+
     def showOSD(self, focusButton=True):
         self.setProperty('show.OSD', '1')
         self._updateOSDSignal()
@@ -2867,6 +2894,7 @@ class SeekDialog(kodigui.BaseDialog, windowutils.GoHomeMixin, PlexSubtitleDownlo
     def hideOSD(self, skipMarkerFocus=False, closing=False):
         util.DEBUG_LOG("SeekDialog: HideOSD: {}, {}", skipMarkerFocus, closing)
         self.setProperty('show.OSD', '')
+        self._osdShownForPause = False
         if closing:
             self._closing = True
             util.setGlobalProperty('osd_active', '')

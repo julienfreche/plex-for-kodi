@@ -867,6 +867,9 @@ class Settings(object):
                 ).description(T(34015, 'User-specific. Use OK/ENTER button to pause instead of showing the OSD'
                                        ' (which can then only be accessed using DOWN), or resume when paused. '
                                        'Only works with \'Behave like official Plex clients\' enabled.')),
+                BoolSetting('osd_on_pause', T(35053, 'Show the OSD when pausing'), False).description(
+                    T(35054, 'Shows the player controls as soon as playback is paused and hides them again after '
+                             '10 seconds.')),
                 OptionsSetting(
                     'video_show_playlist', T(32936, 'Show playlist button'), 'eponly',
                     (
