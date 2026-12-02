@@ -253,13 +253,13 @@ TEMPLATE_CONTEXTS = {
                     "padding": 30,      # each side of a label
                     "max_sections": 24, # sections drawn; the list itself can hold more
                     "gap": 8,
-                    "min": 96,
+                    "min": 128,
                     "max": 420,
                     "cap": 32,          # width of the marker's round ends, half its height
                     "body": 100,        # width of the marker's stretchable middle as drawn in the template
-                    # the focused marker is this many overlapping pieces, each `min` wide: pieces * min must
-                    # be more than max
-                    "pieces": 5,
+                    # the focused marker's middle is this many overlapping flat pieces, each as wide as the
+                    # narrowest slot without its caps (min - 2 * cap): together they have to span the widest
+                    "pieces": 6,
                 },
                 "refresh_button": {
                     "show": False,

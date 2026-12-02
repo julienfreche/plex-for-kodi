@@ -123,53 +123,69 @@ class MarkerAnimationsTest(KodiTestCase):
 
 
 class PieceAnimationsTest(KodiTestCase):
-    """The focused marker: overlapping pieces that only slide, so it is whole all the way between two slots."""
+    """The focused marker: caps and flat pieces that only slide, so it is whole all the way between two slots."""
     CONDITION = "Integer.IsEqual(Container(101).CurrentItem,{0})"
-    PIECE, COUNT = 96, 5
+    CAP, FLAT, COUNT = 32, 64, 6
 
     def positions(self, slots):
-        """[[x of each piece] per slot], read back from the animations."""
-        anims = sectionbar.pieceAnimations(slots, self.PIECE, self.COUNT, self.CONDITION)
-        self.assertEqual(self.COUNT, len(anims))
-        out = [[] for _ in slots]
-        for piece in anims:
-            self.assertEqual(len(slots), len(piece))
-            for number, (event, attrs) in enumerate(piece, 1):
+        """[(left cap x, right cap x, [x of each flat piece as drawn]) per slot], read from the animations."""
+        anims = sectionbar.pieceAnimations(slots, self.CAP, self.COUNT, self.FLAT, self.CONDITION)
+        self.assertEqual(self.COUNT, len(anims["flats"]))
+
+        def ends(animations):
+            self.assertEqual(len(slots), len(animations))
+            out = []
+            for number, (event, attrs) in enumerate(animations, 1):
                 self.assertEqual("conditional", event)
                 self.assertIn("condition=" + self.CONDITION.format(number), attrs)
                 self.assertNotIn("zoom", attrs)
-                out[number - 1].append(float(re.search(r"effect=slide end=([-0-9.]+),0 ", attrs).group(1)))
-        return out
+                out.append(float(re.search(r"effect=slide end=([-0-9.]+),0 ", attrs).group(1)))
+            return out
 
-    def covered(self, xs, x, width):
-        """The pieces reach from x to x + width, leave no gap and stay inside."""
-        self.assertAlmostEqual(x, xs[0], delta=0.11)
-        self.assertAlmostEqual(x + width, xs[-1] + self.PIECE, delta=0.11)
-        for left, right in zip(xs, xs[1:]):
-            self.assertLessEqual(left, right)
-            self.assertLessEqual(right - left, self.PIECE)
+        flats = [ends(piece) for piece in anims["flats"]]
+        # the template draws the flat pieces one cap to the right
+        return [(left, right, [piece[index] + self.CAP for piece in flats])
+                for index, (left, right) in enumerate(zip(ends(anims["left"]), ends(anims["right"])))]
 
-    def test_the_pieces_cover_each_slot_exactly(self):
-        slots = [(100, 96), (204, 131), (343, 420), (771, 250)]
-        for xs, (x, width) in zip(self.positions(slots), slots):
-            self.covered(xs, x, width)
+    def whole(self, left, right, flats, x, width):
+        """Caps on the slot's two ends; the flat pieces fill what is between them, and only that."""
+        self.assertAlmostEqual(x, left, delta=0.11)
+        self.assertAlmostEqual(x + width - self.CAP, right, delta=0.11)
+        self.assertAlmostEqual(left + self.CAP, flats[0], delta=0.11)
+        self.assertAlmostEqual(right, flats[-1] + self.FLAT, delta=0.11)
+        for a, b in zip(flats, flats[1:]):
+            self.assertLessEqual(a, b + 0.001)
+            self.assertLessEqual(b - a, self.FLAT)
+
+    def test_the_marker_is_a_pill_on_each_slot(self):
+        slots = [(100, 128), (236, 131), (375, 420), (803, 250)]
+        for (left, right, flats), (x, width) in zip(self.positions(slots), slots):
+            self.whole(left, right, flats, x, width)
+
+    def test_no_flat_piece_reaches_under_a_cap(self):
+        # on the narrowest slot they would square off the round ends
+        (left, right, flats), = self.positions([(100, 128)])
+        self.assertEqual([132.0] * self.COUNT, flats)
 
     def test_the_marker_is_whole_all_the_way_between_two_slots(self):
-        # leaving one slot and reaching the other are two slides per piece that Kodi adds up
-        narrow, wide = (100, 96), (204, 420)
-        from_xs, to_xs = self.positions([narrow, wide])
+        # leaving one slot and reaching the other are two slides per part that Kodi adds up
+        narrow, wide = (100, 128), (236, 420)
+        start, end = self.positions([narrow, wide])
         for step in range(11):
             t = step / 10.0
-            xs = [a * (1 - t) + b * t for a, b in zip(from_xs, to_xs)]
-            self.covered(xs, narrow[0] * (1 - t) + wide[0] * t, narrow[1] * (1 - t) + wide[1] * t)
+            mix = lambda a, b: a * (1 - t) + b * t  # noqa: E731
+            self.whole(mix(start[0], end[0]), mix(start[1], end[1]),
+                       [mix(a, b) for a, b in zip(start[2], end[2])],
+                       mix(narrow[0], wide[0]), mix(narrow[1], wide[1]))
 
     def test_every_theme_has_enough_pieces_for_its_widest_label(self):
         for name, theme in TEMPLATE_CONTEXTS["themes"].items():
             bar = theme.get("home", {}).get("section_bar", {})
-            if "pieces" in bar or "min" in bar or "max" in bar:
+            if set(bar) & {"pieces", "min", "max", "cap"}:
                 bar = dict(CONFIG, **bar)
-                self.assertGreater(bar["pieces"] * bar["min"], bar["max"], name)
-                self.assertGreaterEqual(bar["min"], 2 * bar["cap"], name)
+                flat = bar["min"] - 2 * bar["cap"]
+                self.assertGreater(flat, 0, name)
+                self.assertGreaterEqual(bar["pieces"] * flat + 2 * bar["cap"], bar["max"], name)
                 self.assertLessEqual(bar["pieces"], sectionbar.MAX_PIECES, name)
 
 
@@ -255,8 +271,10 @@ class HomeLayoutTest(KodiTestCase):
             self.assertEqual(len(LABELS), len(animations), control_id)
             # away from the bar the marker jumps: its stretch is only right at rest
             self.assertTrue(all("time=0 " in attrs for _, attrs in animations), control_id)
-        for index in range(CONFIG["pieces"]):
-            (animations,), _ = win.controls[sectionbar.PIECE_ID + index].setAnimations.call_args
+        moving = list(sectionbar.FOCUSED_CAP_IDS.values()) + [
+            sectionbar.PIECE_ID + index for index in range(CONFIG["pieces"])]
+        for index in moving:
+            (animations,), _ = win.controls[index].setAnimations.call_args
             self.assertEqual(len(LABELS), len(animations), index)
             self.assertTrue(all("time=200 " in attrs for _, attrs in animations), index)
         # this row fits: it does not slide
@@ -344,7 +362,8 @@ class ControlIdsTest(KodiTestCase):
             self.assertGreaterEqual(following - first, sectionbar.MAX_SECTIONS)
         singles = (sectionbar.STRIP_ID, sectionbar.MARKER_IDS["left"], sectionbar.MARKER_IDS["body"],
                    sectionbar.MARKER_IDS["right"]) + tuple(sectionbar.MARKER_IDS["stretch"]) + tuple(
-                       range(sectionbar.PIECE_ID, sectionbar.PIECE_ID + sectionbar.MAX_PIECES))
+                       range(sectionbar.PIECE_ID, sectionbar.PIECE_ID + sectionbar.MAX_PIECES)) + tuple(
+                       sectionbar.FOCUSED_CAP_IDS.values())
         self.assertEqual(len(singles), len(set(singles)))
         for single in singles:
             self.assertFalse(firsts[0] <= single < firsts[-1] + sectionbar.MAX_SECTIONS)

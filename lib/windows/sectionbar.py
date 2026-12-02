@@ -11,8 +11,7 @@ The width of each slot is not guessed: the template carries one invisible, auto-
 Kodi reports the width it gave it. That keeps the bar right under any skin font.
 
 The marker is drawn twice. While the bar has the focus it is opaque and glides, and it is built from pieces
-that only ever slide: a few overlapping blocks spread evenly from the selected slot's left edge to its right
-one, the outer two with a round end. Slides of different conditions add up, so halfway between two sections
+that only ever slide: two round caps and, between them, a few overlapping flat blocks spread evenly. Slides of different conditions add up, so halfway between two sections
 the pieces are exactly halfway too. A stretched (zoomed) middle cannot do that: zooms multiply, and between a
 slot narrower and one wider than the middle's own width a gap opens next to the cap for a few frames.
 
@@ -28,14 +27,15 @@ from __future__ import absolute_import, division
 # Measure: invisible auto-sized labels. Labels: the three variants of a section's label (other, selected,
 # focused). Strip: the group holding labels and marker, which is slid when the row is wider than the bar.
 # Marker: of the unfocused one, the group of each cap, and the group and the image of the body; of the focused
-# one, its pieces, numbered from PIECE_ID.
+# one, its two caps and its flat pieces, numbered from PIECE_ID.
 MAX_SECTIONS = 30  # room in the id ranges; a theme draws home.section_bar.max_sections of them
 LABEL_IDS = (3700, 3730, 3760)
 MEASURE_ID = 3790
 STRIP_ID = 3680
 MARKER_IDS = {"left": 3681, "body": 3682, "stretch": (3683,), "right": 3685}
-PIECE_ID = 3686
-MAX_PIECES = 14  # up to the first label id
+FOCUSED_CAP_IDS = {"left": 3686, "right": 3687}
+PIECE_ID = 3688
+MAX_PIECES = 12  # up to the first label id
 
 
 def layout(widths, config):
@@ -93,19 +93,27 @@ def markerAnimations(slots, cap, body, condition, time=200):
     return out
 
 
-def pieceAnimations(slots, piece, count, condition, time=200):
+def pieceAnimations(slots, cap, count, flat, condition, time=200):
     """
-    The animations of a marker made of `count` overlapping pieces, each `piece` wide and drawn at x = 0: a list
-    per piece of (event, attributes) for Control.setAnimations(). The first piece sits on the slot's left edge,
-    the last one ends on its right edge and the others are spread evenly in between, so together they cover
-    any slot between `piece` and `count * piece` wide - and, as slides add up, every width on the way from one
-    slot to the next.
+    The animations of a marker made of two round caps and `count` flat pieces, each `flat` wide, that only
+    slide: {"left": [...], "right": [...], "flats": [[...] per piece]}, each a list of (event, attributes) for
+    Control.setAnimations().
+
+    The caps are expected at x = 0 and the flat pieces at x = cap. The first flat piece touches the left cap,
+    the last one the right cap and the others are spread evenly in between, overlapping. They never reach
+    under a cap, whose corners they would square off, so `flat` can be at most the narrowest slot without its
+    caps; together they cover a slot up to count * flat + 2 * cap wide - and, as slides add up, every width
+    on the way from one slot to the next.
     """
     tween = "time={0} tween=sine easing=inout".format(time)
-    out = [[] for _ in range(count)]
+    out = {"left": [], "right": [], "flats": [[] for _ in range(count)]}
     for number, (x, width) in enumerate(slots, 1):
         when = "condition=" + condition.format(number)
+        slide = "effect=slide end={0:.1f},0 " + tween + " " + when
+        out["left"].append(("conditional", slide.format(x)))
+        out["right"].append(("conditional", slide.format(x + width - cap)))
+        room = width - 2 * cap - flat
         for index in range(count):
-            at = x + (index * (width - piece) / float(count - 1) if count > 1 else 0)
-            out[index].append(("conditional", "effect=slide end={0:.1f},0 {1} {2}".format(at, tween, when)))
+            at = x + (index * room / float(count - 1) if count > 1 else 0)
+            out["flats"][index].append(("conditional", slide.format(at)))
     return out

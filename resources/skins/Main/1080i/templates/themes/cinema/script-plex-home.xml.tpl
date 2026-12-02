@@ -68,11 +68,11 @@
     <control type="group" id="3680">
     {# The selection marker, drawn twice (lib/windows/sectionbar.py gives each part one conditional animation
        per section). Away from the bar: translucent, two round caps and a stretched middle, which jumps to
-       the selected section. On the bar: opaque, overlapping pieces that only slide, which glides. The two
+       the selected section. On the bar: opaque, two caps and overlapping flat pieces that only slide, which glides. The two
        cross-fade, as the labels do, so the text never changes colour ahead of what is behind it. #}
     <control type="group">
         <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !Integer.IsGreater(Container(101).CurrentItem,{{ theme.home.section_bar.max_sections }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
-        {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body & piece = theme.home.section_bar.min %}
+        {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body & narrowest = theme.home.section_bar.min %}
         <control type="group">
             <visible>!Control.HasFocus(101)</visible>
             <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
@@ -103,31 +103,31 @@
         <control type="group">
             <visible>Control.HasFocus(101)</visible>
             <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
+            {# the flat pieces first, the caps over them #}
             {% for k in range(theme.home.section_bar.pieces) %}
-            <control type="group" id="{{ k + 3686 }}">
-                {% if loop.is_first %}
+            <control type="group" id="{{ k + 3688 }}">
+                <posx>{{ cap }}</posx>
+                <control type="image">
+                    <width>{{ narrowest - cap - cap }}</width>
+                    <height>{{ vscale(64) }}</height>
+                    <texture>script.plex/white-square.png</texture>
+                </control>
+            </control>
+            {% endfor %}
+            <control type="group" id="3686">
                 <control type="image">
                     <width>{{ cap }}</width>
                     <height>{{ vscale(64) }}</height>
                     <texture>script.plex/cinema/pill-left.png</texture>
                 </control>
-                {% endif %}
+            </control>
+            <control type="group" id="3687">
                 <control type="image">
-                    <posx>{% if loop.is_first %}{{ cap }}{% else %}0{% endif %}</posx>
-                    <width>{% if loop.is_first or loop.is_last %}{{ piece - cap }}{% else %}{{ piece }}{% endif %}</width>
-                    <height>{{ vscale(64) }}</height>
-                    <texture>script.plex/white-square.png</texture>
-                </control>
-                {% if loop.is_last %}
-                <control type="image">
-                    <posx>{{ piece - cap }}</posx>
                     <width>{{ cap }}</width>
                     <height>{{ vscale(64) }}</height>
                     <texture>script.plex/cinema/pill-right.png</texture>
                 </control>
-                {% endif %}
             </control>
-            {% endfor %}
         </control>
         {% endwith %}
     </control>

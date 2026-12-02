@@ -3634,7 +3634,11 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             for control_id in ids['stretch']:
                 self.getControl(control_id).setAnimations(animations['stretch'])
             pieces = min(config['pieces'], sectionbar.MAX_PIECES)
-            for index, piece in enumerate(sectionbar.pieceAnimations(slots, config['min'], pieces, selected)):
+            focused = sectionbar.pieceAnimations(slots, config['cap'], pieces, config['min'] - 2 * config['cap'],
+                                                 selected)
+            for side, control_id in sectionbar.FOCUSED_CAP_IDS.items():
+                self.getControl(control_id).setAnimations(focused[side])
+            for index, piece in enumerate(focused['flats']):
                 self.getControl(sectionbar.PIECE_ID + index).setAnimations(piece)
             self.getControl(sectionbar.STRIP_ID).setAnimations(sectionbar.stripAnimations(offsets, selected))
             self.setProperty('section.bar.ready', '1')

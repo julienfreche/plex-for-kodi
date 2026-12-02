@@ -444,22 +444,24 @@ class CinemaThemeTest(RenderedThemesTestCase):
         self.assertEqual(str(bar["cap"]), ids[str(marker["body"])].findtext("posx"))
         self.assertEqual(str(bar["cap"] + bar["body"]), ids[str(marker["right"])].findtext("posx"))
 
-    def test_the_focused_marker_is_pieces_that_together_are_one_pill(self):
+    def test_the_focused_marker_is_two_caps_and_flat_pieces_between_them(self):
         from lib.windows import sectionbar
         ids = controls_by_id(self.cinema["home"])
         bar = self.data["home"]["section_bar"]
         pieces = [ids[str(sectionbar.PIECE_ID + index)] for index in range(bar["pieces"])]
         self.assertNotIn(str(sectionbar.PIECE_ID + bar["pieces"]), ids)
         for piece in pieces:
-            images = piece.findall("control")
-            # each is as wide as the narrowest slot, whatever it is made of
-            self.assertEqual(bar["min"], sum(int(image.findtext("width")) for image in images))
+            # drawn after the left cap, as wide as the narrowest slot leaves between its caps
+            self.assertEqual(str(bar["cap"]), piece.findtext("posx"))
+            image, = piece.findall("control")
+            self.assertEqual(str(bar["min"] - 2 * bar["cap"]), image.findtext("width"))
             # opaque: the pieces overlap
-            self.assertTrue(all(image.find("texture").get("colordiffuse") is None for image in images))
-        self.assertIn("pill-left", pieces[0].findall("control")[0].findtext("texture"))
-        self.assertIn("pill-right", pieces[-1].findall("control")[-1].findtext("texture"))
-        for piece in pieces[1:-1]:
-            self.assertEqual(1, len(piece.findall("control")))
+            self.assertIsNone(image.find("texture").get("colordiffuse"))
+        for side, control_id in sectionbar.FOCUSED_CAP_IDS.items():
+            image, = ids[str(control_id)].findall("control")
+            self.assertIn("pill-" + side, image.findtext("texture"))
+            self.assertEqual(str(bar["cap"]), image.findtext("width"))
+            self.assertIsNone(ids[str(control_id)].find("posx"))
 
     def test_labels_and_marker_change_state_together(self):
         """
