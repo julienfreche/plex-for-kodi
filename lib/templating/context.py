@@ -120,6 +120,11 @@ TEMPLATE_CONTEXTS = {
                 "diffuse": None,
                 # the black image below the backdrop; a theme whose backdrop always covers the screen can drop it
                 "black_base": True,
+                # keep the previous backdrop drawn under the one fading in; without it the fade dips slightly
+                # darker half-way, and costs one screen-sized layer less
+                "previous_layer": True,
+                # milliseconds the focus has to rest on an item before the backdrop follows it (0: at once)
+                "delay": 0,
             },
 
             # Kodi label markup wrapped around headings and badges that are set in capitals
@@ -242,8 +247,6 @@ TEMPLATE_CONTEXTS = {
                 # .logo) for a template that describes it outside of its hub. Costs a request per new item for
                 # the logo, so it is off unless a theme shows them.
                 "focused_item": False,
-                # milliseconds the focus has to rest on a hub item before the backdrop follows it (0: at once)
-                "backdrop_delay": 0,
                 # a section bar laid out by Python (lib/windows/sectionbar.py) whose selection marker glides
                 # between sections. Needs a template providing the controls; see the Cinema home template.
                 "section_bar": {
@@ -511,7 +514,6 @@ TEMPLATE_CONTEXTS = {
             },
             "home": {
                 "focused_item": True,
-                "backdrop_delay": 300,
                 "section_bar": {
                     "glide": True,
                 },
@@ -536,6 +538,8 @@ TEMPLATE_CONTEXTS = {
                 "fallback": "script.plex/home/background-fallback_black.png",
                 "diffuse": "script.plex/cinema/scrim.png",
                 "black_base": False,
+                "previous_layer": False,
+                "delay": 300,
             },
             "indicators": {
                 "background": "script.plex/cinema/indicator-bg.png",

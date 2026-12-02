@@ -354,6 +354,23 @@ class CinemaThemeTest(RenderedThemesTestCase):
                     # the player's bands are the only gradients left, and they are not full-screen
                     self.assertEqual("seek_dialog", name, texture)
 
+    def test_the_previous_backdrop_is_not_drawn_under_a_cross_fading_one(self):
+        """
+        The cross-fading layer fades its old image out by itself. Drawing the previous backdrop under it too
+        made three screen-sized layers per frame, which halved the frame rate at 4K for as long as a fade ran.
+        It stays for when cross-fading is switched off: then it is the only layer that has a backdrop.
+        """
+        static = "$INFO[Window.Property(background_static)]"
+        for name in ("home", "pre_play", "posters"):
+            layers = [el for el in ET.fromstring(self.cinema[name]).iter("control") if el.findtext("texture") == static]
+            self.assertEqual(1, len(layers), name)
+            self.assertEqual("!String.IsEmpty(Window.Property(dynamic_backgrounds)) + "
+                             "String.IsEmpty(Window.Property(background))", layers[0].findtext("visible"), name)
+        for theme in PLAIN_THEMES:
+            layers = [el for el in ET.fromstring(self.rendered[theme]["home"]).iter("control")
+                      if el.findtext("texture") == static]
+            self.assertEqual("!String.IsEmpty(Window.Property(dynamic_backgrounds))", layers[0].findtext("visible"), theme)
+
     def test_the_scrim_and_the_card_placeholder_are_opaque_images(self):
         import struct
         media = os.path.join(REPO_ROOT, "resources", "skins", "Main", "media")

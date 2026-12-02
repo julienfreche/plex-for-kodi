@@ -3727,25 +3727,6 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
         if item.dataSource != self.lastSection or force:
             self.sectionChanged(force=force)
 
-    def updateBackgroundFrom(self, ds):
-        delay = util.themeValue('home.backdrop_delay', 0)
-        art = ds and ds.get('art', ds.get('parentArt', ds.get('grandparentArt', None)))
-        if not delay or not art or not util.addonSettings.dynamicBackgrounds:
-            if getattr(self, '_backdropDebouncer', None):
-                self._backdropDebouncer.cancel()
-            return super(HomeWindow, self).updateBackgroundFrom(ds)
-
-        # Wait for the focus to rest before changing the backdrop: every change loads a screen-sized image and
-        # cross-fades two of them, which costs frames while a row is being scrolled through
-        if not getattr(self, '_backdropDebouncer', None):
-            self._backdropDebouncer = util.Debouncer(self._applyBackdrop, name='HomeBackdrop')
-        self._backdropDebouncer.call(delay / 1000.0, ds)
-        return True
-
-    def _applyBackdrop(self, ds):
-        if not self._shuttingDown:
-            super(HomeWindow, self).updateBackgroundFrom(ds)
-
     def focusedItemChanged(self, ds):
         """A hub item got the focus: describe it, for themes that do, and let the backdrop follow."""
         self.updateFocusedItemInfo(ds)

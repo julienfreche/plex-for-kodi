@@ -1,9 +1,10 @@
 # coding=utf-8
 """
-The backdrop follows the focus only once it rests - lib/windows/home.py, util.Debouncer.
+The backdrop follows the focus only once it rests - lib/windows/kodigui.py, util.Debouncer.
 
-A theme can set home.backdrop_delay (ms). Without it the backdrop changes with every focus move, which loads a
-screen-sized image and cross-fades two of them each time: expensive while a row is being scrolled through.
+A theme can set background.delay (ms). Without it the backdrop changes with every focus move, which loads a
+screen-sized image and cross-fades two of them each time: expensive while a list is being scrolled through,
+and at 4K (33 MB of GPU memory per backdrop) enough to run a 2 GB box out of memory in a long library.
 
 See test_home_hubs for why abort_requested is set before the import. It also keeps the debouncers' threads
 from doing anything here: what is pending is run with flush().
@@ -21,7 +22,6 @@ from kodienv import ENV
 ENV.abort_requested = True
 from lib import util  # noqa: E402
 from lib.windows import kodigui  # noqa: E402
-from lib.windows.home import HomeWindow  # noqa: E402
 
 from .base import KodiTestCase  # noqa: E402
 
@@ -64,15 +64,29 @@ class DebouncerTest(KodiTestCase):
         self.assertEqual([(1,)], self.calls)
 
 
+class Window(object):
+    """What updateBackgroundFrom needs of a window; the method itself is BaseWindow's."""
+    width, height = 1920, 1080
+    updateBackgroundFrom = kodigui.BaseWindow.__dict__["updateBackgroundFrom"]
+    setBackgroundFromArt = kodigui.BaseWindow.__dict__["setBackgroundFromArt"]
+
+    def __init__(self, applied):
+        self._closing = False
+        self.applied = applied
+
+    def windowSetBackground(self, value):
+        self.applied.append((self, value))
+        return value
+
+
 class BackdropDelayTest(KodiTestCase):
     def setUp(self):
         super(BackdropDelayTest, self).setUp()
-        self.win = HomeWindow.__new__(HomeWindow)
-        self.win._shuttingDown = False
         self.applied = []
+        self.win = Window(self.applied)
         patches = [
-            mock.patch.object(kodigui.BaseWindow, "updateBackgroundFrom",
-                              lambda win, ds: self.applied.append(ds) or "url"),
+            mock.patch.object(kodigui, "BACKDROP_DEBOUNCER", None),
+            mock.patch.object(util, "backgroundFromArt", lambda art, width=0, height=0: art and "url:" + art),
             mock.patch.object(util.Debouncer, "_start", lambda debouncer: None),
             mock.patch.object(util.addonSettings, "dynamicBackgrounds", True, create=True),
         ]
@@ -82,51 +96,56 @@ class BackdropDelayTest(KodiTestCase):
 
     def delay(self, ms):
         patch = mock.patch.object(util, "themeValue",
-                                  lambda path, default=None: ms if path == "home.backdrop_delay" else default)
+                                  lambda path, default=None: ms if path == "background.delay" else default)
         patch.start()
         self.addCleanup(patch.stop)
 
     def rest(self):
         """The focus rests: the delay passes."""
-        self.win._backdropDebouncer.flush()
+        kodigui.BACKDROP_DEBOUNCER.flush()
+
+    def urls(self):
+        return [url for _, url in self.applied]
 
     def test_without_a_delay_the_backdrop_changes_at_once(self):
         self.delay(0)
-        item = film("one")
-        self.assertEqual("url", self.win.updateBackgroundFrom(item))
-        self.assertEqual([item], self.applied)
-        self.assertFalse(hasattr(self.win, "_backdropDebouncer"))
+        self.assertEqual("url:/one", self.win.updateBackgroundFrom(film("one", art="/one")))
+        self.assertEqual(["url:/one"], self.urls())
+        self.assertIsNone(kodigui.BACKDROP_DEBOUNCER)
 
     def test_with_a_delay_only_the_item_the_focus_rests_on_gets_its_backdrop(self):
         self.delay(300)
-        items = [film("one"), film("two"), film("three")]
-        for item in items:
-            self.assertTrue(self.win.updateBackgroundFrom(item))
+        for name in ("one", "two", "three"):
+            self.assertTrue(self.win.updateBackgroundFrom(film(name, art="/" + name)))
         self.assertEqual([], self.applied)
         self.rest()
-        self.assertEqual([items[-1]], self.applied)
+        self.assertEqual(["url:/three"], self.urls())
 
     def test_an_item_without_artwork_is_not_reported_as_a_backdrop_to_come(self):
         # the hub code keeps looking for an item with artwork until this returns something
         self.delay(300)
-        bare = film("bare", art=None)
-        with mock.patch.object(kodigui.BaseWindow, "updateBackgroundFrom", lambda win, ds: None):
-            self.assertIsNone(self.win.updateBackgroundFrom(bare))
-        self.assertFalse(hasattr(self.win, "_backdropDebouncer"))
+        self.assertIsNone(self.win.updateBackgroundFrom(film("bare", art=None)))
+        self.assertIsNone(kodigui.BACKDROP_DEBOUNCER)
 
     def test_parent_artwork_counts(self):
         self.delay(300)
         self.assertTrue(self.win.updateBackgroundFrom(Item(name="episode", grandparentArt="/show-art")))
         self.rest()
-        self.assertEqual(1, len(self.applied))
+        self.assertEqual(["url:/show-art"], self.urls())
 
     def test_an_immediate_change_drops_the_one_that_was_waiting(self):
         self.delay(300)
         self.win.updateBackgroundFrom(film("one"))
-        bare = film("bare", art=None)
-        self.win.updateBackgroundFrom(bare)
+        self.win.updateBackgroundFrom(film("bare", art=None))
         self.rest()
-        self.assertEqual([bare], self.applied)
+        self.assertEqual([None], self.urls())
+
+    def test_a_window_that_closed_meanwhile_gets_nothing(self):
+        self.delay(300)
+        self.win.updateBackgroundFrom(film("one"))
+        self.win._closing = True
+        self.rest()
+        self.assertEqual([], self.applied)
 
     def test_nothing_is_set_while_home_shuts_down(self):
         self.delay(300)
@@ -135,7 +154,23 @@ class BackdropDelayTest(KodiTestCase):
         self.rest()
         self.assertEqual([], self.applied)
 
+    def test_only_the_window_the_focus_rested_in_last_gets_a_backdrop(self):
+        # one waiting backdrop for the whole add-on: a library left for a detail screen does not load its own
+        self.delay(300)
+        other = Window(self.applied)
+        self.win.updateBackgroundFrom(film("one", art="/one"))
+        other.updateBackgroundFrom(film("two", art="/two"))
+        self.rest()
+        self.assertEqual([(other, "url:/two")], self.applied)
+
     def test_no_item_no_wait(self):
         self.delay(300)
-        self.win.updateBackgroundFrom(None)
-        self.assertFalse(hasattr(self.win, "_backdropDebouncer"))
+        self.assertIsNone(self.win.updateBackgroundFrom(None))
+        self.assertIsNone(kodigui.BACKDROP_DEBOUNCER)
+
+    def test_backgrounds_switched_off_nothing_happens(self):
+        self.delay(300)
+        with mock.patch.object(util.addonSettings, "dynamicBackgrounds", False, create=True):
+            self.assertIsNone(self.win.updateBackgroundFrom(film("one")))
+        self.assertEqual([], self.applied)
+        self.assertIsNone(kodigui.BACKDROP_DEBOUNCER)

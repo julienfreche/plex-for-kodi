@@ -38,6 +38,23 @@ def forwardSelectDialogAction(action):
     return True
 
 
+BACKDROP_DEBOUNCER = None
+
+
+def backdropDebouncer():
+    """One for all windows: only the window the focus last rested in gets a backdrop."""
+    global BACKDROP_DEBOUNCER
+    if BACKDROP_DEBOUNCER is None:
+        BACKDROP_DEBOUNCER = util.Debouncer(_applyDelayedBackdrop, name='Backdrop')
+    return BACKDROP_DEBOUNCER
+
+
+def _applyDelayedBackdrop(window, art):
+    if getattr(window, '_closing', False) or getattr(window, '_shuttingDown', False):
+        return
+    window.setBackgroundFromArt(art)
+
+
 class BaseFunctions(object):
     xmlFile = ''
     path = ''
@@ -355,8 +372,24 @@ class BaseWindow(XMLBase, xbmcgui.WindowXML, BaseFunctions):
             self.setFocusId(focus)
 
     def updateBackgroundFrom(self, ds):
-        if util.addonSettings.dynamicBackgrounds and ds:
-            return self.windowSetBackground(util.backgroundFromArt(ds.get('art', ds.get('parentArt', ds.get('grandparentArt', None))), width=self.width, height=self.height))
+        if not util.addonSettings.dynamicBackgrounds or not ds:
+            return
+
+        art = ds.get('art', ds.get('parentArt', ds.get('grandparentArt', None)))
+        delay = util.themeValue('background.delay', 0)
+        if not delay or not art:
+            if BACKDROP_DEBOUNCER:
+                BACKDROP_DEBOUNCER.cancel()
+            return self.setBackgroundFromArt(art)
+
+        # Wait for the focus to rest before changing the backdrop. Every change loads a screen-sized image
+        # (33 MB of GPU memory at 4K) and cross-fades two of them: scrolling through a list would request one
+        # per item, which costs frames and, in a long list, more memory than a small box has.
+        backdropDebouncer().call(delay / 1000.0, self, art)
+        return True
+
+    def setBackgroundFromArt(self, art):
+        return self.windowSetBackground(util.backgroundFromArt(art, width=self.width, height=self.height))
 
     def windowSetBackground(self, value):
         if not util.addonSettings.dbgCrossfade:
