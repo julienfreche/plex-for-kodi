@@ -12,6 +12,9 @@ from doing anything here: what is pending is run with flush().
 
 from __future__ import absolute_import, unicode_literals
 
+import gc
+import weakref
+
 try:
     from unittest import mock
 except ImportError:  # py2
@@ -62,6 +65,40 @@ class DebouncerTest(KodiTestCase):
         self.debouncer.flush()
         self.debouncer.flush()
         self.assertEqual([(1,)], self.calls)
+
+
+class DebouncerKeepsNothingTest(KodiTestCase):
+    """Its thread must not hold on to the arguments: a closed window it referred to stayed on screen."""
+
+    def setUp(self):
+        super(DebouncerKeepsNothingTest, self).setUp()
+        self.seen = []
+        self.debouncer = util.Debouncer(lambda window: self.seen.append(window.name), name="test")
+        self.debouncer._start = lambda: None
+
+    def test_a_step_runs_what_is_due_and_lets_go_of_it(self):
+        class Thing(object):
+            name = "window"
+
+        thing = Thing()
+        ref = weakref.ref(thing)
+        self.debouncer.call(0, thing)
+        del thing
+        self.debouncer._step()
+        gc.collect()
+        self.assertEqual(["window"], self.seen)
+        self.assertIsNone(ref())
+
+    def test_a_step_leaves_what_is_not_due(self):
+        self.debouncer._cond = mock.Mock(__enter__=mock.Mock(), __exit__=mock.Mock(return_value=False))
+        self.debouncer.call(30, mock.Mock())
+        self.debouncer._step()
+        self.assertEqual([], self.seen)
+        self.assertIsNotNone(self.debouncer._pending)
+
+    def test_the_thread_only_steps(self):
+        """Locals of the loop itself would outlive each call."""
+        self.assertEqual(("self",), util.Debouncer._run.__code__.co_varnames)
 
 
 class Window(object):

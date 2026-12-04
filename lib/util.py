@@ -891,19 +891,28 @@ class Debouncer(object):
 
     def _run(self):
         while not MONITOR.abortRequested():
-            with self._cond:
-                if self._pending is None:
-                    self._cond.wait(1.0)
-                    continue
-                remaining = self._pending[0] - time.time()
-                if remaining > 0:
-                    self._cond.wait(min(remaining, 1.0))
-                    continue
-                args, self._pending = self._pending[1], None
-            try:
-                self.function(*args)
-            except Exception:
-                ERROR('{0} failed'.format(self.name))
+            self._step()
+
+    def _step(self):
+        """
+        Wait for what is pending, at most a second, and run it once it is due.
+
+        A function of its own so that nothing here outlives the call: the arguments are often a window, and a
+        window this thread still referred to would never be released, staying on screen after it was closed.
+        """
+        with self._cond:
+            if self._pending is None:
+                self._cond.wait(1.0)
+                return
+            remaining = self._pending[0] - time.time()
+            if remaining > 0:
+                self._cond.wait(min(remaining, 1.0))
+                return
+            args, self._pending = self._pending[1], None
+        try:
+            self.function(*args)
+        except Exception:
+            ERROR('{0} failed'.format(self.name))
 
 
 def themeValue(path, default=None):
