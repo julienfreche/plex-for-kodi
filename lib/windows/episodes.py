@@ -1676,6 +1676,7 @@ class EpisodesWindow(kodigui.ControlledWindow, windowutils.UtilMixin, SeasonsMix
         else:
             self.progressImageControl.setWidth(1)
 
+        mli.setProperty('play.label', util.playLabel(view_offset))
         if view_offset:
             mli.setProperty('remainingTime', T(33615,
                                                "{time} left").format(time=video._remainingTimeString(view_offset)))
@@ -1699,6 +1700,7 @@ class EpisodesWindow(kodigui.ControlledWindow, windowutils.UtilMixin, SeasonsMix
         mli.setProperty('episode.duration', util.durationToText(episode.duration.asInt()))
         mli.setProperty('unwatched', not episode.isWatched and '1' or '')
         mli.setProperty('watched', episode.isFullyWatched and '1' or '')
+        mli.setProperty('play.label', util.playLabel(episode.viewOffset.asInt()))
         # mli.setProperty('progress', util.getProgressImage(obj))
         return mli
 

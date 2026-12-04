@@ -228,6 +228,10 @@ class PlayButtonSizeTest(RenderedThemesTestCase):
 class PlayPillTest(RenderedThemesTestCase):
     """The Play button of the detail screens as a labelled pill (theme.buttons.play_pill)."""
     SCREENS = {"pre_play": "302", "seasons": "302", "episodes": "301"}
+    # Play or Resume, set by the window for the item shown; a show's page plays whatever comes next
+    LABELS = {"pre_play": "$INFO[Window.Property(play.label)]",
+              "seasons": "$ADDON[script.plexmod 33020]",
+              "episodes": "$INFO[Container(400).ListItem.Property(play.label)]"}
 
     def play(self, theme, screen):
         return controls_by_id(self.rendered[theme][screen])[self.SCREENS[screen]]
@@ -247,9 +251,13 @@ class PlayPillTest(RenderedThemesTestCase):
             self.assertEqual(pill["focus"], play.findtext("texturefocus"), screen)
             self.assertEqual(pill["nofocus"], play.findtext("texturenofocus"), screen)
             self.assertEqual("auto", play.findtext("width"), screen)
-            self.assertEqual("$ADDON[script.plexmod 33020]", play.findtext("label"), screen)
+            self.assertEqual(self.LABELS[screen], play.findtext("label"), screen)
             # the icon lives in the texture's left border, so stretching the pill does not distort it
             self.assertEqual(pill["border"], play.find("texturefocus").get("border"), screen)
+
+    def test_both_play_buttons_of_the_episodes_page_follow_the_selected_episode(self):
+        controls = controls_by_id(self.rendered["cinema"]["episodes"])
+        self.assertEqual(self.LABELS["episodes"], controls["1301"].findtext("label"))
 
     def test_cinemas_pill_is_centred_on_the_icon_row(self):
         data = theme_data("cinema")

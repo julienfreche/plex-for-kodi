@@ -915,6 +915,11 @@ class Debouncer(object):
             ERROR('{0} failed'.format(self.name))
 
 
+def playLabel(in_progress):
+    """What a labelled Play button says: playing an item that was started carries on where it stopped."""
+    return T(32316, 'Resume') if in_progress else T(33020, 'Play')
+
+
 def themeValue(path, default=None):
     """
     A value of the active theme by its dotted path, e.g. "clear_logo.width", or default when the theme has

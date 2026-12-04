@@ -56,7 +56,8 @@
                 {% include template with name="info" & id=304 %}
                 {% include template with name="play" & id=301 & onleft=304 & onright=305 &
                     enable="!String.IsEmpty(Window.Property(current_item.loaded))" & visible="!String.IsEmpty(Window.Property(current_item.loaded))" &
-                    allowhiddenfocus=True
+                    allowhiddenfocus=True &
+                    pill_label="$INFO[Container(400).ListItem.Property(play.label)]"
                 %}
                 {% include template with name="play" & id=306 & onleft=304 & onright=305 &
                                     visible="String.IsEmpty(Window.Property(current_item.loaded))"
@@ -85,7 +86,8 @@
                 {% include template with name="info" & id=1304 %}
                 {% include template with name="play" & id=1301 & onleft=1304 & onright=1305 &
                     enable="!String.IsEmpty(Window.Property(current_item.loaded))" & visible="!String.IsEmpty(Window.Property(current_item.loaded))" &
-                    allowhiddenfocus=True
+                    allowhiddenfocus=True &
+                    pill_label="$INFO[Container(400).ListItem.Property(play.label)]"
                 %}
                 {% include template with name="play" & id=1306 & onleft=1304 & onright=1307 &
                                     visible="String.IsEmpty(Window.Property(current_item.loaded))"

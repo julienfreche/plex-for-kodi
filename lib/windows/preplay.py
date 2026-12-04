@@ -805,6 +805,8 @@ class PrePlayWindow(kodigui.ControlledWindow, windowutils.UtilMixin, RatingsMixi
 
         self.populateRatings(self.video, self)
 
+        self.setProperty('play.label', util.playLabel(not self.fromWatchlist and self.video.viewOffset.asInt()))
+
         if not self.fromWatchlist:
             self.setAudioAndSubtitleInfo()
 

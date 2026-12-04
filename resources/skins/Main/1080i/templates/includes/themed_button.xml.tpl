@@ -27,7 +27,7 @@
     <focusedcolor>{{ theme.buttons.play_pill.focus_color }}</focusedcolor>
     <texturefocus border="{{ theme.buttons.play_pill.border }}">{{ theme.buttons.play_pill.focus }}</texturefocus>
     <texturenofocus border="{{ theme.buttons.play_pill.border }}">{{ theme.buttons.play_pill.nofocus }}</texturenofocus>
-    <label>{{ theme.buttons.play_pill.label }}</label>
+    <label>{{ pill_label|default(theme.buttons.play_pill.label) }}</label>
     {% else %}
     <posx>{{ attr.posx|default(0) }}</posx>
     <posy>{{ attr.posy|default(0)|vscale }}</posy>
