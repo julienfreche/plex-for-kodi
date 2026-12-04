@@ -855,12 +855,10 @@ class EpisodesWindow(kodigui.ControlledWindow, windowutils.UtilMixin, SeasonsMix
                         self.setCondFocusId(self.OPTIONS_GROUP_ID)
                         return
 
-            if action in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU):
-                self.doClose()
-                return
         except:
             util.ERROR()
 
+        # Back included: ControlledWindow closes and, with dismissOnClose, takes the window off the screen
         kodigui.ControlledWindow.onAction(self, action)
 
     def onNewVideo(self, video=None, **kwargs):
