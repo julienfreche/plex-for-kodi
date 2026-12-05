@@ -3732,6 +3732,24 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
         self.updateFocusedItemInfo(ds)
         return self.updateBackgroundFrom(ds)
 
+    def syncFocusedItem(self):
+        """
+        A hub was filled again: what is described, and the backdrop, must still be the item the focus is on.
+
+        The focused hub may have lost that item (watched to the end, it leaves Continue Watching) and any hub
+        may have offered its first item as the backdrop. Only for themes that describe the focused item.
+        """
+        if not util.themeValue('home.focused_item') or not self.hubControls:
+            return
+
+        index = (self.lastFocusID or 0) - 400
+        if not 0 <= index < len(self.hubControls):
+            return
+
+        mli = self.hubControls[index].getSelectedItem()
+        if mli and mli.dataSource and mli.getProperty('is.end') != '1':
+            self.focusedItemChanged(mli.dataSource)
+
     def updateFocusedItemInfo(self, ds):
         """
         Exposes the focused hub item as window properties (focused.title, .subtitle, .meta, .summary, .logo), for themes
@@ -4545,6 +4563,7 @@ class HomeWindow(kodigui.BaseWindow, util.CronReceiver, CommonMixin, SpoilersMix
             'text2lines': flags['text2lines'],
         }
         self._showHub(hub, hubitems=items, reselect_pos=reselect_pos, identifier=identifier, **kwargs)
+        self.syncFocusedItem()
         return True
 
     def createGrandparentedListItem(self, obj, thumb_w, thumb_h, with_grandparent_title=False):

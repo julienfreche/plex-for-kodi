@@ -235,3 +235,80 @@ class FocusedItemLogoTest(KodiTestCase):
         self.win.focusedItemLogoCallback(FakeItem("movie", ratingKey="1"), "http://server/one.png")
         self.assertEqual("", self.win.properties["focused.logo"])
         self.assertEqual("http://server/one.png", self.win._focusedLogos["1"])
+
+
+class ListItem(object):
+    def __init__(self, source, end=False):
+        self.dataSource = source
+        self.end = end
+
+    def getProperty(self, key):
+        return "1" if key == "is.end" and self.end else ""
+
+
+class Hub(object):
+    def __init__(self, selected):
+        self.selected = selected
+
+    def getSelectedItem(self):
+        return self.selected
+
+
+class RefilledHubTest(KodiTestCase):
+    """
+    A hub filled again under the focus - found on the box after finishing a film from Continue Watching: the
+    film left the hub, the focus was on the next item, the texts still described the film and the backdrop was
+    the first item of another hub.
+    """
+
+    def window(self, focus, *hubs):
+        win = homeWindow()
+        win.hubControls = hubs
+        win.lastFocusID = focus
+        win.focusedItemChanged = mock.Mock()
+        return win
+
+    def test_the_item_now_under_the_focus_is_described_and_gets_the_backdrop(self):
+        win = self.window(400, Hub(ListItem("simpsons")), Hub(ListItem("mean girls")))
+        with theme_shows_it():
+            win.syncFocusedItem()
+        win.focusedItemChanged.assert_called_once_with("simpsons")
+
+    def test_it_is_the_focused_hub_that_counts(self):
+        win = self.window(401, Hub(ListItem("simpsons")), Hub(ListItem("mean girls")))
+        with theme_shows_it():
+            win.syncFocusedItem()
+        win.focusedItemChanged.assert_called_once_with("mean girls")
+
+    def test_nothing_changes_while_the_focus_is_elsewhere(self):
+        for focus in (None, 101, 399, 402):
+            win = self.window(focus, Hub(ListItem("simpsons")), Hub(ListItem("mean girls")))
+            with theme_shows_it():
+                win.syncFocusedItem()
+            win.focusedItemChanged.assert_not_called()
+
+    def test_an_empty_hub_or_its_more_item_describes_nothing(self):
+        for selected in (None, ListItem(None), ListItem("more", end=True)):
+            win = self.window(400, Hub(selected))
+            with theme_shows_it():
+                win.syncFocusedItem()
+            win.focusedItemChanged.assert_not_called()
+
+    def test_themes_that_do_not_describe_the_item_keep_their_behaviour(self):
+        win = self.window(400, Hub(ListItem("simpsons")))
+        with theme_shows_it(False):
+            win.syncFocusedItem()
+        win.focusedItemChanged.assert_not_called()
+
+    def test_before_the_hubs_exist_nothing_happens(self):
+        win = self.window(400)
+        win.hubControls = None
+        with theme_shows_it():
+            win.syncFocusedItem()
+        win.focusedItemChanged.assert_not_called()
+
+    def test_every_hub_fill_ends_with_it(self):
+        import inspect
+        source = inspect.getsource(HomeWindow.showHub) if hasattr(HomeWindow, "showHub") else ""
+        self.assertIn("self._showHub(", source)
+        self.assertLess(source.index("self._showHub("), source.index("self.syncFocusedItem()"))
