@@ -31,7 +31,7 @@
                     <width>450</width>
                     <height>{{ vscale(253) }}</height>
                     <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                    <aspectratio>scale</aspectratio>
+                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                 </control>
                 <!-- Dark overlay to make label readable -->
                 <control type="image">
@@ -73,7 +73,7 @@
                         <width>450</width>
                         <height>{{ vscale(253) }}</height>
                         <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                        <aspectratio>scale</aspectratio>
+                        <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                     </control>
                     <!-- Dark overlay -->
                     <control type="image">

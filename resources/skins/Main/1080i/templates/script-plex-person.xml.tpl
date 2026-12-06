@@ -245,7 +245,7 @@
                             <width>244</width>
                             <height>{{ vscale(361) }}</height>
                             <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                            <aspectratio>scale</aspectratio>
+                            <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="label">
                             <scroll>false</scroll>
@@ -324,7 +324,7 @@
                                 <width>244</width>
                                 <height>{{ vscale(361) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="label">
                                 <scroll>Control.HasFocus(400)</scroll>
@@ -436,7 +436,7 @@
                             <width>244</width>
                             <height>{{ vscale(361) }}</height>
                             <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                            <aspectratio>scale</aspectratio>
+                            <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="label">
                             <scroll>false</scroll>
@@ -514,7 +514,7 @@
                                 <width>244</width>
                                 <height>{{ vscale(361) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="label">
                                 <scroll>Control.HasFocus({{ list_id }})</scroll>

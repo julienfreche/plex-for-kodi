@@ -442,6 +442,24 @@ class CinemaThemeTest(RenderedThemesTestCase):
                     checked += 1
         self.assertGreater(checked, 30)
 
+    def test_cropped_artwork_keeps_its_rounded_corners(self):
+        """
+        Kodi scales a diffuse mask with the image by default. Artwork drawn with aspectratio "scale" is
+        enlarged and cropped when its shape differs from the card's, so the mask's rounded corners were
+        cropped away too: square corners around the watched badge and the time-left tab (The Martian, Mamma
+        Mia, 2026-12-06). scalediffuse="false" keeps the mask on the card's outline.
+        """
+        checked = 0
+        for name, xml in self.cinema.items():
+            for control in ET.fromstring(xml).iter("control"):
+                texture, aspect = control.find("texture"), control.find("aspectratio")
+                if texture is None or aspect is None or "mask-" not in (texture.get("diffuse") or ""):
+                    continue
+                if aspect.text == "scale":
+                    self.assertEqual("false", aspect.get("scalediffuse"), name)
+                    checked += 1
+        self.assertGreater(checked, 100)
+
     def test_plain_themes_keep_the_type_placeholder_and_the_black_base(self):
         for theme in PLAIN_THEMES:
             home = self.rendered[theme]["home"]

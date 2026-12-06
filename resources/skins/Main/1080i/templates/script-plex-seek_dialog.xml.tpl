@@ -979,7 +979,7 @@
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
                         <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                        <aspectratio>scale</aspectratio>
+                        <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         <colordiffuse>DDAAAAAA</colordiffuse>
                         <visible>!Control.HasFocus(501)</visible>
                     </control>
@@ -999,7 +999,7 @@
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
                         <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                        <aspectratio>scale</aspectratio>
+                        <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         <colordiffuse>FFAAAAAA</colordiffuse>
                         <visible>Control.HasFocus(501)</visible>
                     </control>
@@ -1050,7 +1050,7 @@
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
                         <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                        <aspectratio>scale</aspectratio>
+                        <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         <colordiffuse>FF666666</colordiffuse>
                         <visible>!Control.HasFocus(501)</visible>
                     </control>
@@ -1070,7 +1070,7 @@
                         <width>178</width>
                         <height>{{ vscale(100) }}</height>
                         <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                        <aspectratio>scale</aspectratio>
+                        <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
 <!--                                <colordiffuse>FFFFFFFF</colordiffuse>-->
                         <visible>Control.HasFocus(501)</visible>
                     </control>

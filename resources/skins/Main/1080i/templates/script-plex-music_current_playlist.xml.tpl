@@ -311,7 +311,7 @@
                             <width>100</width>
                             <height>{{ vscale(100) }}</height>
                             <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                            <aspectratio>scale</aspectratio>
+                            <aspectratio{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
                             <posx>235</posx>

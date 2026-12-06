@@ -63,7 +63,7 @@
                 <width>244</width>
                 <height>{{ vscale(361) }}</height>
                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                <aspectratio>scale</aspectratio>
+                <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
             {% include "includes/hub_progress.xml.tpl" with w=244 & y=351 %}
             <control type="label">

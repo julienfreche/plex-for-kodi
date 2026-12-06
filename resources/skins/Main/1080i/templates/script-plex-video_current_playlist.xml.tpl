@@ -100,7 +100,7 @@
                             <width>132</width>
                             <height>{{ vscale(74) }}</height>
                             <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                            <aspectratio>scale</aspectratio>
+                            <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
                             <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
@@ -251,7 +251,7 @@
                                 <width>132</width>
                                 <height>{{ vscale(74) }}</height>
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             {% include "includes/watched_indicator.xml.tpl" with xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & scale="tiny" %}
                             <control type="group">
@@ -371,7 +371,7 @@
                                 <width>100</width>
                                 <height>{{ vscale(100) }}</height>
                                 <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
                                 <posx>235</posx>
@@ -410,7 +410,7 @@
                                 <width>178</width>
                                 <height>{{ vscale(100) }}</height>
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
                                 <visible>!String.IsEmpty(ListItem.Property(progress))</visible>

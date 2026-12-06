@@ -49,7 +49,7 @@
             <width>519</width>
             <height>{{ vscale(519) }}</height>
             <texture background="true" fallback="script.plex/thumb_fallbacks/music.png"{% if theme.hubs.masks.cover %} diffuse="{{ theme.hubs.masks.cover }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
-            <aspectratio>scale</aspectratio>
+            <aspectratio{% if theme.hubs.masks.cover %} scalediffuse="false"{% endif %}>scale</aspectratio>
         </control>
         <control type="label">
             <posx>{{ theme.artist.layout.info_x }}</posx>
@@ -150,7 +150,7 @@
                             <width>215</width>
                             <height>{{ vscale(215) }}</height>
                             <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                            <aspectratio>scale</aspectratio>
+                            <aspectratio{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
                             <posx>0</posx>
@@ -230,7 +230,7 @@
                                 <width>215</width>
                                 <height>{{ vscale(215) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
                                 <posx>0</posx>
@@ -342,7 +342,7 @@
                             <width>215</width>
                             <height>{{ vscale(215) }}</height>
                             <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                            <aspectratio>scale</aspectratio>
+                            <aspectratio{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
                             <posx>0</posx>
@@ -456,7 +456,7 @@
                                 <width>215</width>
                                 <height>{{ vscale(215) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
                                 <posx>0</posx>

@@ -122,7 +122,7 @@
                 <width>656</width>
                 <height>{{ vscale(369) }}</height>
                 <texture background="true" fallback="script.plex/thumb_fallbacks/show.png"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[Container(400).ListItem.Thumb]</texture>
-                <aspectratio>scale</aspectratio>
+                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
             {% include "includes/watched_indicator.xml.tpl" with itemref="Container(400).ListItem" & xoff=theme.episodes.layout.art_right & uw_size=35 & scale="large" %}
         </control>
@@ -523,7 +523,7 @@
                                 <width>299</width>
                                 <height>{{ vscale(168) }}</height>
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             {% endif %}
                             <control type="image">
@@ -532,7 +532,7 @@
                                 <width>299</width>
                                 <height>{{ vscale(168) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
                                 <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
@@ -661,7 +661,7 @@
                                     <width>299</width>
                                     <height>{{ vscale(168) }}</height>
                                     <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
-                                    <aspectratio>scale</aspectratio>
+                                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 {% endif %}
                                 <control type="image">
@@ -670,7 +670,7 @@
                                     <width>299</width>
                                     <height>{{ vscale(168) }}</height>
                                     <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                    <aspectratio>scale</aspectratio>
+                                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 <control type="group">
                                     <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
@@ -860,7 +860,7 @@
                                 <width>158</width>
                                 <height>{{ vscale(236) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             {% include "includes/watched_indicator.xml.tpl" with with_count=True %}
 
@@ -952,7 +952,7 @@
                                     <width>158</width>
                                     <height>{{ vscale(236) }}</height>
                                     <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                    <aspectratio>scale</aspectratio>
+                                    <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 {% include "includes/watched_indicator.xml.tpl" with with_count=True %}
 
@@ -1219,7 +1219,7 @@
                                 <width>299</width>
                                 <height>{{ vscale(168) }}</height>
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             {% endif %}
                             <control type="image">
@@ -1228,7 +1228,7 @@
                                 <width>299</width>
                                 <height>{{ vscale(168) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="label">
                                 <scroll>false</scroll>
@@ -1300,7 +1300,7 @@
                                     <width>299</width>
                                     <height>{{ vscale(168) }}</height>
                                     <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
-                                    <aspectratio>scale</aspectratio>
+                                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 {% endif %}
                                 <control type="image">
@@ -1309,7 +1309,7 @@
                                     <width>299</width>
                                     <height>{{ vscale(168) }}</height>
                                     <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                    <aspectratio>scale</aspectratio>
+                                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 <control type="group">
                                     <control type="label">
@@ -1453,7 +1453,7 @@
                                 <width>244</width>
                                 <height>{{ vscale(361) }}</height>
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
                                 <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
@@ -1579,7 +1579,7 @@
                                     <width>244</width>
                                     <height>{{ vscale(361) }}</height>
                                     <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                                    <aspectratio>scale</aspectratio>
+                                    <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 <control type="group">
                                     <visible>!String.IsEmpty(ListItem.Property(progress))</visible>

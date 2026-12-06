@@ -62,7 +62,7 @@
                 <width>519</width>
                 <height>{{ vscale(769) }}</height>
                 <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
-                <aspectratio aligny="top">scale</aspectratio>
+                <aspectratio aligny="top"{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
         </control>
         <control type="group">
@@ -81,7 +81,7 @@
                 <width>519</width>
                 <height>{{ vscale(519) }}</height>
                 <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
-                <aspectratio aligny="top">scale</aspectratio>
+                <aspectratio aligny="top"{% if theme.hubs.masks.square %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
         </control>
         <control type="group">
@@ -100,7 +100,7 @@
                 <width>519</width>
                 <height>{{ vscale(292) }}</height>
                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
-                <aspectratio aligny="top">scale</aspectratio>
+                <aspectratio aligny="top"{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
         </control>
         <control type="label">

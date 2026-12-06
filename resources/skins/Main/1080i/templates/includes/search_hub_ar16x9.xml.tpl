@@ -28,7 +28,7 @@
                 <width>300</width>
                 <height>{{ vscale(169) }}</height>
                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
-                <aspectratio>scale</aspectratio>
+                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
             {% endif %}
             <control type="image">
@@ -37,7 +37,7 @@
                 <width>300</width>
                 <height>{{ vscale(169) }}</height>
                 <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                <aspectratio>scale</aspectratio>
+                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
             <control type="label">
                 <scroll>false</scroll>
@@ -98,7 +98,7 @@
                     <width>300</width>
                     <height>{{ vscale(169) }}</height>
                     <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
-                    <aspectratio>scale</aspectratio>
+                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                 </control>
                 {% endif %}
                 <control type="image">
@@ -107,7 +107,7 @@
                     <width>300</width>
                     <height>{{ vscale(169) }}</height>
                     <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
-                    <aspectratio>scale</aspectratio>
+                    <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                 </control>
                 <control type="label">
                     <scroll>false</scroll>

@@ -37,7 +37,7 @@
                 <width>630</width>
                 <height>{{ vscale(630) }}</height>
                 <texture{% if theme.hubs.masks.cover %} diffuse="{{ theme.hubs.masks.cover }}"{% endif %}>$INFO[Window.Property(album.thumb)]</texture>
-                <aspectratio>scale</aspectratio>
+                <aspectratio{% if theme.hubs.masks.cover %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
         </control>
 
