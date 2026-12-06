@@ -68,15 +68,17 @@
     <control type="group" id="3680">
     {# The selection marker, drawn twice (lib/windows/sectionbar.py gives each part one conditional animation
        per section). Away from the bar: translucent, two round caps and a stretched middle, which jumps to
-       the selected section. On the bar: opaque, two caps and overlapping flat pieces that only slide, which glides. The two
-       cross-fade, as the labels do, so the text never changes colour ahead of what is behind it. #}
+       the selected section. On the bar: opaque, two caps and overlapping flat pieces that only slide, which glides. When the
+       focus moves onto or off the bar the two swap at once (see below) and the labels cross-fade over them. #}
     <control type="group">
         <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !Integer.IsGreater(Container(101).CurrentItem,{{ theme.home.section_bar.max_sections }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body & narrowest = theme.home.section_bar.min %}
-        {# Both markers stay visible and only fade: Kodi does not run the animations inside a hidden group, so a
-           hidden marker would stay on the section it last showed and slide across the bar when shown again. #}
+        {# Both markers stay visible and are only faded out: Kodi does not run the animations inside a hidden
+           group, so a hidden marker would stay on the section it last showed and slide across the bar when shown
+           again. The swap is instant (time 0): Kodi fades each image on its own, and the opaque marker's flat
+           pieces overlap, so mid-fade its middle was a bright square between two grey caps. #}
         <control type="group">
-            <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(101)" reversible="true">Conditional</animation>
+            <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus(101)" reversible="true">Conditional</animation>
             <control type="group" id="3681">
                 <control type="image">
                     <width>{{ cap }}</width>
@@ -102,7 +104,7 @@
             </control>
         </control>
         <control type="group">
-            <animation effect="fade" start="100" end="0" time="200" condition="!Control.HasFocus(101)" reversible="true">Conditional</animation>
+            <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(101)" reversible="true">Conditional</animation>
             {# the flat pieces first, the caps over them #}
             {% for k in range(theme.home.section_bar.pieces) %}
             <control type="group" id="{{ k + 3688 }}">

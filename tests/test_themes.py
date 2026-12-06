@@ -501,12 +501,13 @@ class CinemaThemeTest(RenderedThemesTestCase):
                              (animation.get("effect"), animation.get("time"), animation.text))
         root = ET.fromstring(self.cinema["home"])
         parents = {child: parent for parent in root.iter() for child in parent}
-        # each marker fades out while the other one is in use, over the labels' 200 ms
+        # each marker is faded out while the other one is in use, at once: a 200 ms fade of the opaque marker
+        # showed its overlapping flat pieces as a bright square between two grey caps
         for control_id, hidden_when in ((sectionbar.MARKER_IDS["left"], "Control.HasFocus(101)"),
                                         (sectionbar.PIECE_ID, "!Control.HasFocus(101)")):
             group = parents[root.find(".//control[@id='{0}']".format(control_id))]
             fade = group.find("animation")
-            self.assertEqual(("fade", "100", "0", "200", hidden_when, "true", "Conditional"),
+            self.assertEqual(("fade", "100", "0", "0", hidden_when, "true", "Conditional"),
                              (fade.get("effect"), fade.get("start"), fade.get("end"), fade.get("time"),
                               fade.get("condition"), fade.get("reversible"), fade.text))
 
