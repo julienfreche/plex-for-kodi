@@ -73,9 +73,10 @@
     <control type="group">
         <visible>!String.IsEmpty(Container(101).ListItem.Property(item)) + !Integer.IsGreater(Container(101).CurrentItem,{{ theme.home.section_bar.max_sections }}) + !String.IsEmpty(Window.Property(section.bar.ready))</visible>
         {% with cap = theme.home.section_bar.cap & body = theme.home.section_bar.body & narrowest = theme.home.section_bar.min %}
+        {# Both markers stay visible and only fade: Kodi does not run the animations inside a hidden group, so a
+           hidden marker would stay on the section it last showed and slide across the bar when shown again. #}
         <control type="group">
-            <visible>!Control.HasFocus(101)</visible>
-            <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
+            <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(101)" reversible="true">Conditional</animation>
             <control type="group" id="3681">
                 <control type="image">
                     <width>{{ cap }}</width>
@@ -101,8 +102,7 @@
             </control>
         </control>
         <control type="group">
-            <visible>Control.HasFocus(101)</visible>
-            <animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
+            <animation effect="fade" start="100" end="0" time="200" condition="!Control.HasFocus(101)" reversible="true">Conditional</animation>
             {# the flat pieces first, the caps over them #}
             {% for k in range(theme.home.section_bar.pieces) %}
             <control type="group" id="{{ k + 3688 }}">

@@ -501,11 +501,32 @@ class CinemaThemeTest(RenderedThemesTestCase):
                              (animation.get("effect"), animation.get("time"), animation.text))
         root = ET.fromstring(self.cinema["home"])
         parents = {child: parent for parent in root.iter() for child in parent}
-        for control_id, condition in ((sectionbar.MARKER_IDS["left"], "!Control.HasFocus(101)"),
-                                      (sectionbar.PIECE_ID, "Control.HasFocus(101)")):
+        # each marker fades out while the other one is in use, over the labels' 200 ms
+        for control_id, hidden_when in ((sectionbar.MARKER_IDS["left"], "Control.HasFocus(101)"),
+                                        (sectionbar.PIECE_ID, "!Control.HasFocus(101)")):
             group = parents[root.find(".//control[@id='{0}']".format(control_id))]
-            self.assertEqual(condition, group.findtext("visible"))
-            self.assertEqual("VisibleChange", group.find("animation").text)
+            fade = group.find("animation")
+            self.assertEqual(("fade", "100", "0", "200", hidden_when, "true", "Conditional"),
+                             (fade.get("effect"), fade.get("start"), fade.get("end"), fade.get("time"),
+                              fade.get("condition"), fade.get("reversible"), fade.text))
+
+    def test_neither_marker_is_ever_hidden(self):
+        """
+        Kodi does not run the animations of controls inside a hidden group. A marker hidden while the other was
+        in use stayed on the section it last showed; shown again, its caps and middle slid across the bar from
+        there, in front of the other marker fading out (seen going from a hub up to the bar and on to Movies).
+        So both markers are only faded, never hidden, and always follow the selection.
+        """
+        from lib.windows import sectionbar
+        root = ET.fromstring(self.cinema["home"])
+        parents = {child: parent for parent in root.iter() for child in parent}
+        bar = root.find(".//control[@id='{0}']".format(sectionbar.STRIP_ID))
+        for control_id in (sectionbar.MARKER_IDS["left"], sectionbar.PIECE_ID):
+            node = root.find(".//control[@id='{0}']".format(control_id))
+            while node is not bar:
+                self.assertNotIn("HasFocus", node.findtext("visible") or "", control_id)
+                self.assertNotIn("VisibleChange", [a.text for a in node.findall("animation")], control_id)
+                node = parents[node]
 
     def test_the_section_bar_does_not_show_through_the_search_screen(self):
         # search is drawn inside the home window, above the backdrop the bar belongs to
