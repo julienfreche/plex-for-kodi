@@ -419,7 +419,7 @@
                                     <posy>0</posy>
                                     <width>299</width>
                                     <height>{{ vscale(168) }}</height>
-                                    <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                    <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ 'ar16x9'|tab_mask(theme.indicators.tab) or theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                     <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 <control type="group">
@@ -443,7 +443,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with card_w=299 & card="16x9" & xoff=299 & uw_size=35 & wbg_w=40 & wbg_h=32 %}
+                                {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=168 & card_w=299 & card="ar16x9" & xoff=299 & uw_size=35 & wbg_w=40 & wbg_h=32 %}
 
                                 <control type="label">
                                     <scroll>false</scroll>
@@ -557,7 +557,7 @@
                                         <posy>0</posy>
                                         <width>299</width>
                                         <height>{{ vscale(168) }}</height>
-                                        <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                        <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ 'ar16x9'|tab_mask(theme.indicators.tab) or theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                         <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                     </control>
                                     <control type="group">
@@ -581,7 +581,7 @@
                                             <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                         </control>
                                     </control>
-                                    {% include "includes/watched_indicator.xml.tpl" with card_w=299 & card="16x9" & xoff=299 & uw_size=35 & wbg_w=40 & wbg_h=32 %}
+                                    {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=168 & card_w=299 & card="ar16x9" & xoff=299 & uw_size=35 & wbg_w=40 & wbg_h=32 %}
                                     <control type="label">
                                         <scroll>false</scroll>
                                         <posx>0</posx>
@@ -753,7 +753,7 @@
                                     <posy>0</posy>
                                     <width>244</width>
                                     <height>{{ vscale(361) }}</height>
-                                    <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                    <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                     <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
                                 <control type="group">
@@ -777,7 +777,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=361 & card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
 
                                 <control type="label">
                                     <scroll>false</scroll>
@@ -879,7 +879,7 @@
                                         <posy>0</posy>
                                         <width>244</width>
                                         <height>{{ vscale(361) }}</height>
-                                        <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                        <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                         <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                     </control>
                                     <control type="group">
@@ -903,7 +903,7 @@
                                             <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                         </control>
                                     </control>
-                                    {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                    {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=361 & card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                                     <control type="label">
                                         <scroll>false</scroll>
                                         <posx>0</posx>

@@ -106,7 +106,7 @@
                             <posy>0</posy>
                             <width>144</width>
                             <height>{{ vscale(213) }}</height>
-                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
@@ -130,7 +130,7 @@
                                 <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with card_w=144 & xoff=144 & uw_size=29 & with_count=True & scale="small" %}
+                        {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=213 & card_w=144 & xoff=144 & uw_size=29 & with_count=True & scale="small" %}
                         <control type="label">
                             <visible>String.IsEmpty(ListItem.Property(subtitle)) + !String.IsEmpty(ListItem.Property(year))</visible>
                             <scroll>false</scroll>
@@ -222,7 +222,7 @@
                                 <posy>0</posy>
                                 <width>144</width>
                                 <height>{{ vscale(213) }}</height>
-                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
@@ -246,7 +246,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with card_w=144 & xoff=144 & uw_size=29 & with_count=True & scale="small" %}
+                            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=213 & card_w=144 & xoff=144 & uw_size=29 & with_count=True & scale="small" %}
                             <control type="label">
                                 <visible>String.IsEmpty(ListItem.Property(subtitle)) + !String.IsEmpty(ListItem.Property(year))</visible>
                                 <scroll>true</scroll>

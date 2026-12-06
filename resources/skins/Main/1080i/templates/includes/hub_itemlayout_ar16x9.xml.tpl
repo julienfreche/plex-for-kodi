@@ -62,7 +62,7 @@
                 <posy>0</posy>
                 <width>532</width>
                 <height>{{ vscale(299) }}</height>
-                <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                <texture background="true"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ 'ar16x9'|tab_mask(theme.indicators.tab) or theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                 <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
             {% include "includes/hub_progress.xml.tpl" with w=532 & y=289 %}
@@ -89,7 +89,7 @@
                 <textcolor>FFFFFFFF</textcolor>
                 <label>$INFO[ListItem.Label2]</label>
             </control>
-            {% include "includes/watched_indicator.xml.tpl" with card_w=532 & card="16x9" & xoff=532 & uw_size=48 & with_count=True & scale="medium" %}
+            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=299 & card_w=532 & card="ar16x9" & xoff=532 & uw_size=48 & with_count=True & scale="medium" %}
         </control>
     </control>
 </itemlayout>

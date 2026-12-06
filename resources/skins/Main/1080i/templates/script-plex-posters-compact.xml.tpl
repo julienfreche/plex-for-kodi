@@ -92,7 +92,7 @@
                             <posy>0</posy>
                             <width>263</width>
                             <height>{{ vscale(388) }}</height>
-                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
@@ -116,7 +116,7 @@
                                 <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with card_w=263 & xoff=263 & uw_size=45 & with_count=True & scale="medium" %}
+                        {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=388 & card_w=263 & xoff=263 & uw_size=45 & with_count=True & scale="medium" %}
                     </control>
                 </control>
             </itemlayout>
@@ -181,7 +181,7 @@
                                 <posy>0</posy>
                                 <width>263</width>
                                 <height>{{ vscale(388) }}</height>
-                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
@@ -205,7 +205,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with card_w=263 & xoff=263 & uw_size=45 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=388 & card_w=263 & xoff=263 & uw_size=45 & with_count=True & scale="medium" %}
                         </control>
                     </control>
                 </control>

@@ -106,7 +106,7 @@
                             <posy>0</posy>
                             <width>162</width>
                             <height>{{ vscale(239) }}</height>
-                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
                         <control type="group">
@@ -130,7 +130,7 @@
                                 <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with card_w=162 & xoff=162 & uw_size=29 & with_count=True & scale="small" %}
+                        {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=239 & card_w=162 & xoff=162 & uw_size=29 & with_count=True & scale="small" %}
                         <!-- Title/year labels intentionally removed to hide text under posters -->
                     </control>
                 </control>
@@ -187,7 +187,7 @@
                                 <posy>0</posy>
                                 <width>162</width>
                                 <height>{{ vscale(239) }}</height>
-                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
                             <control type="group">
@@ -211,7 +211,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with card_w=162 & xoff=162 & uw_size=29 & with_count=True & scale="small" %}
+                            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=239 & card_w=162 & xoff=162 & uw_size=29 & with_count=True & scale="small" %}
                             <!-- Title/year labels intentionally removed to hide text under posters -->
                         </control>
                         <control type="image">

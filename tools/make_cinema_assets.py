@@ -5,6 +5,7 @@ Pure standard library, so the images are reproducible without design tools:
     python3 tools/make_cinema_assets.py
 Writes to resources/skins/Main/media/script.plex/cinema/. Not needed at runtime: the images are checked in.
 """
+import math
 import os
 import struct
 import zlib
@@ -190,6 +191,25 @@ RINGS = {
 
 TAB_INNER = 8          # radius of the tabs' inner (bottom left) corner, GUI pixels
 TAB_RADII = (2, 24)    # outer corner radii the tabs come in, GUI pixels
+TAB_STEP = 0.25        # ... in steps of
+
+
+def notched(width, height, radius, box):
+    """The rounded rectangle without its top right box x box corner, where a corner tab takes its place."""
+    rr = rounded_rect(width, height, radius)
+    return lambda x, y: 0.0 if x >= width - box and y < box else rr(x, y)
+
+
+def corner_only(width, height, radius, box):
+    """Only the top right box x box corner of the rounded rectangle: drawn where no tab covers the notch."""
+    rr = rounded_rect(width, height, radius)
+    return lambda x, y: rr(x, y) if x >= width - box and y < box else 0.0
+
+
+# masks that leave the top right corner to a corner tab (see watched_indicator.xml.tpl): the artwork is drawn
+# with -notch, and again with -corner while no tab is showing. The notch is one pixel larger than the corner's
+# radius; the -corner piece two pixels larger again, so its edge falls on artwork drawn twice, not on a seam
+NOTCH = {"mask-poster.png": 1, "mask-16x9.png": 1, "mask-square.png": 1}
 
 FADES = {
     # name: (width, height, horizontal, start alpha, end alpha); stretched over the backdrop and tinted black
@@ -205,10 +225,12 @@ if __name__ == "__main__":
     # border="TAB_INNER,r,r,TAB_INNER", its corners keep their size whatever the badge's width, so each badge
     # can follow the radius of the artwork it sits on (the tab_radius filter picks r)
     os.makedirs(os.path.join(OUT, "tabs"), exist_ok=True)
-    for r in range(TAB_RADII[0], TAB_RADII[1] + 1):
-        size = r + TAB_INNER + 4
-        write_png(os.path.join(OUT, "tabs", "r%d.png" % r), size, size, corner_tab(size, r, TAB_INNER))
-    print("wrote tabs/r%d.png .. r%d.png" % TAB_RADII)
+    r = float(TAB_RADII[0])
+    while r <= TAB_RADII[1]:
+        size = int(math.ceil(r)) + TAB_INNER + 4
+        write_png(os.path.join(OUT, "tabs", "r%g.png" % r), size, size, corner_tab(size, r, TAB_INNER))
+        r += TAB_STEP
+    print("wrote tabs/r%g.png .. r%g.png" % TAB_RADII)
     # smart skip button: same canvas as the add-on's player icons (180x145, glyph about 40 high in the middle)
     write_png(os.path.join(OUT, "skip.png"), 180, 145, circular_arrow(180, 145, 88, 73, 17, 4.5, 58, 9))
     print("wrote skip.png 180x145")
@@ -257,6 +279,11 @@ if __name__ == "__main__":
     for name, (w, h, r) in sorted(ASSETS.items()):
         write_png(os.path.join(OUT, name), w, h, rounded_rect(w, h, r))
         print("wrote", name, "%dx%d r=%d" % (w, h, r))
+        if name in NOTCH:
+            box = r + NOTCH[name]
+            write_png(os.path.join(OUT, name.replace(".png", "-notch.png")), w, h, notched(w, h, r, box))
+            write_png(os.path.join(OUT, name.replace(".png", "-corner.png")), w, h, corner_only(w, h, r, box + 2))
+            print("wrote", name.replace(".png", "-notch.png / -corner.png"))
     for name, (w, h, r, stroke) in sorted(RINGS.items()):
         write_png(os.path.join(OUT, name), w, h, rounded_ring(w, h, r, stroke))
         print("wrote", name, "%dx%d r=%d stroke=%d" % (w, h, r, stroke))

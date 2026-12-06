@@ -14,6 +14,7 @@ Everything renders into a temp directory. Nothing in the working tree is written
 from __future__ import absolute_import
 
 import copy
+import math
 import os
 import re
 import shutil
@@ -402,7 +403,7 @@ class CinemaThemeTest(RenderedThemesTestCase):
         assets = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(assets)
         placeholder = self.data["hubs"]["placeholder"]
-        masks = set(self.data["hubs"]["masks"].values())
+        masks = set(self.data["hubs"]["masks"].values()) | set(self.data["indicators"]["tab"]["notch"].values())
 
         def rect(control):
             return [float(control.findtext(tag)) for tag in ("posx", "posy", "width", "height")]
@@ -424,7 +425,7 @@ class CinemaThemeTest(RenderedThemesTestCase):
                         self.assertIsNone(card.find("texture").get("diffuse"), name)  # opaque: no mask
                     art = next(c for c in children[first + 2:] if c.tag == "control" and c.find("texture") is not None
                                and c.find("texture").get("diffuse") in masks)
-                    mask = os.path.basename(art.find("texture").get("diffuse"))
+                    mask = os.path.basename(art.find("texture").get("diffuse")).replace("-notch", "")
                     mw, mh, radius = assets.ASSETS[mask]
                     x, y, w, h = rect(art)
                     rx, ry = radius * w / mw, radius * h / mh
@@ -460,33 +461,55 @@ class CinemaThemeTest(RenderedThemesTestCase):
                     checked += 1
         self.assertGreater(checked, 100)
 
-    def test_corner_tabs_follow_the_artworks_corner(self):
+    def test_corner_tabs_take_the_artworks_corner(self):
         """
         The watched badge, the unwatched count and the time-left tab sit in the artwork's rounded top right
-        corner. One stretched texture had a fixed curve: a light seam along the badge's arc where it matched
-        the card's (Top Gun: Maverick, The Martian) and the dark backdrop showing past a square tab (Mamma
-        Mia, 2026-12-06). Each is now drawn from a 9-slice tab whose radius is the card's, a little tighter.
+        corner. Drawn over the artwork, two anti-aliased edges meet along the curve and the artwork always
+        shows through there: a light seam (Top Gun: Maverick, The Martian; 2026-12-06), and a stretched texture
+        did not even follow the curve (Mamma Mia). So the tab takes the corner: the artwork is drawn with its
+        corner cut out (the notch mask), the tab is opaque with the artwork's radius, and while no tab shows
+        the artwork's corner is drawn again on its own (the corner mask).
         """
-        tabs = re.compile(r'<texture(?:focus|nofocus)? (?:colordiffuse="CC000000" )?border="8,(\d+),\1,8">'
-                          r'script\.plex/cinema/tabs/r(\d+)\.png</texture')
-        media = os.path.join(REPO_ROOT, "resources", "skins", "Main", "media", "script.plex", "cinema", "tabs")
         context = copy.deepcopy(TEMPLATE_CONTEXTS)
         context["indicators"]["START"] = {"INHERIT": "modern_2024", "style": "modern_2024"}
         cinema = render_theme(make_engine(self.mktemp(), context=context), "cinema")
-        seen = {}
+        tab = self.data["indicators"]["tab"]
+        media = os.path.join(REPO_ROOT, "resources", "skins", "Main", "media")
+        notches = {v: k for k, v in tab["notch"].items()}
+        seen, patched = {}, 0
         for name, xml in cinema.items():
             self.assertNotIn("indicator-bg.png", xml, name)
-            for border, radius in tabs.findall(xml):
-                self.assertEqual(border, radius, name)
-                self.assertTrue(os.path.exists(os.path.join(media, "r%s.png" % radius)), radius)
-                seen.setdefault(name, set()).add(int(radius))
-        # hub posters and 16x9 cards: 14px corners, drawn zoomed 1.175: (14 - 1.5) / 1.175
-        self.assertEqual({11}, seen["home"])
-        # the film page: 347px poster (19.9px corner) for the time-left tab, zoomed 1.175 for the badge
-        self.assertIn(18, seen["pre_play"])
-        self.assertIn(16, seen["pre_play"])
-        # the episode page: 656px wide 16x9 still (17.3px corner) for the time-left tab
-        self.assertIn(16, seen["episodes"])
+            for parent in ET.fromstring(xml).iter():
+                children = [c for c in parent if c.tag == "control"]
+                for c in children:
+                    for t in c.findall("texture") + c.findall("texturefocus") + c.findall("texturenofocus"):
+                        if "/tabs/r" in (t.text or ""):
+                            radius = float(t.text.rsplit("/r", 1)[1][:-4])
+                            self.assertEqual("8,{0},{0},8".format(int(math.ceil(radius))), t.get("border"), name)
+                            self.assertTrue(os.path.exists(os.path.join(media, t.text)), t.text)
+                            color = t.get("colordiffuse") or c.findtext("colordiffuse")
+                            self.assertEqual(tab["color"], color, name)  # opaque: nothing shows through
+                            seen.setdefault(name, set()).add(radius)
+                    texture = c.find("texture")
+                    if texture is None or texture.get("diffuse") not in notches:
+                        continue
+                    # the artwork's corner, drawn again while no tab covers the notch
+                    corner = tab["corner"][notches[texture.get("diffuse")]]
+                    twins = [o for o in children if o.find("texture") is not None and o.find("texture").get("diffuse") == corner
+                             and o.find("texture").text == texture.text]
+                    self.assertEqual(1, len(twins), (name, texture.text))
+                    self.assertTrue(twins[0].findtext("visible").startswith("![false"), name)
+                    for tag in ("posx", "posy", "width", "height"):
+                        self.assertEqual(c.findtext(tag), twins[0].findtext(tag), (name, tag))
+                    patched += 1
+        self.assertGreater(patched, 40)
+        # hub posters and 16x9 cards: 14px corners, badges drawn zoomed 1.17
+        self.assertEqual({12.0}, seen["home"])
+        # the film page: 347px poster, 19.9px corner: time-left tab 20, badge zoomed 1.17
+        self.assertIn(20.0, seen["pre_play"])
+        self.assertIn(17.0, seen["pre_play"])
+        # the episode page: 656px wide still, 17.3px corner, for the time-left tab
+        self.assertIn(17.25, seen["episodes"])
         self.assertNotIn("white-square-bl-rounded.png", cinema["pre_play"])
 
     def test_plain_themes_keep_their_indicator_textures(self):

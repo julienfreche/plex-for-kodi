@@ -1,5 +1,7 @@
 # coding=utf-8
 
+import math
+
 import ibis
 import copy
 import operator
@@ -13,6 +15,8 @@ from ibis.context import Undefined
 
 @ibis.filters.register('get')
 def get_attr(obj, attr, fallback=None, default=None):
+    if obj is None or isinstance(obj, Undefined):
+        return default
     if isinstance(attr, Undefined):
         return obj.get(fallback, default)
     return obj.get(attr, default)
@@ -109,21 +113,22 @@ def mul(a, b):
 
 @ibis.filters.register('tab_radius')
 @register_builtin
-def tab_radius(card_w, card="poster", scale=1.0, tab=None, zoomed=True):
+def tab_radius(card_w, card="poster", scale=1.0, tab=None, zoomed=True, exact=False):
     """
-    Outer corner radius of a corner tab (watched badge, count, time left) that sits in the top right corner
-    of `card_w` GUI pixels wide artwork of kind `card` ("poster", "16x9", ...), drawn zoomed by `scale`
-    when `zoomed`.
-    The artwork's own corner is card_w * tab["corner"][card] (its mask's radius, scaled with the card); the
-    tab is a little tighter (tab["bleed"]), so it covers the artwork's anti-aliased edge instead of leaving a
-    light seam along it. 0 when the theme has no such tabs or the card is not known.
+    Outer corner radius of a corner tab (watched badge, count, time left) in the top right corner of
+    `card_w` GUI pixels wide artwork of kind `card` (a hubs.masks key), drawn zoomed by `scale` when `zoomed`.
+    The artwork's own corner is card_w * tab["radius"][card] (its mask's radius, scaled with the card).
+    `exact`: the tab replaces the artwork's corner (notched artwork), so it takes that radius; otherwise it
+    sits on the corner, a little tighter (tab["bleed"]) to cover the artwork's anti-aliased edge.
+    0 when the theme has no such tabs or the card is not known.
     """
     if isinstance(card, Undefined) or not card:
         card = "poster"
-    if not tab or not card_w or isinstance(card_w, Undefined) or card not in tab["corner"]:
+    if not tab or not card_w or isinstance(card_w, Undefined) or card not in tab["radius"]:
         return 0
-    corner = float(card_w) * tab["corner"][card]
-    radius = int(round((corner - tab["bleed"]) / (float(scale or 1.0) if zoomed else 1.0)))
+    corner = float(card_w) * tab["radius"][card] - (0 if exact and not isinstance(exact, Undefined) else tab["bleed"])
+    radius = corner / (float(scale or 1.0) if zoomed else 1.0)
+    radius = round(radius / tab["step"]) * tab["step"]
     return max(tab["radii"][0], min(tab["radii"][1], radius))
 
 
@@ -133,7 +138,7 @@ def tab_texture(radius, tab=None):
     """
     The corner tab texture for an outer radius from tab_radius, to draw with tab_border.
     """
-    return tab["path"].format(int(radius))
+    return tab["path"].format("%g" % radius)
 
 
 @ibis.filters.register('tab_border')
@@ -142,7 +147,16 @@ def tab_border(radius, tab=None):
     """
     The 9-slice border (left, top, right, bottom) that keeps a corner tab's two rounded corners at their size.
     """
-    return "{0},{1},{1},{0}".format(tab["inner"], int(radius))
+    return "{0},{1},{1},{0}".format(tab["inner"], int(math.ceil(radius)))
+
+
+@ibis.filters.register('tab_mask')
+@register_builtin
+def tab_mask(card, tab=None, which="notch"):
+    """The notch or corner mask (see the theme's indicators.tab) of artwork of kind `card`; "" without."""
+    if isinstance(card, Undefined) or not card:
+        card = "poster"
+    return (tab or {}).get(which, {}).get(card) or ""
 
 
 @ibis.filters.register('int')
