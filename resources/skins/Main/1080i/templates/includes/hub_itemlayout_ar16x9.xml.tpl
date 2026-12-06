@@ -32,13 +32,31 @@
                     <texture>script.plex/home/busy.gif</texture>
                 </control>
             </control>
+            {% if theme.hubs.placeholder %}
+            {# opaque card under the artwork, in a plus shape: the artwork's rounded rectangle without its corners #}
+            <control type="image">
+                <posx>14</posx>
+                <posy>{{ vscale(0) }}</posy>
+                <width>504</width>
+                <height>{{ vscale(299) }}</height>
+                <texture>{{ theme.hubs.placeholder }}</texture>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>{{ vscale(14) }}</posy>
+                <width>532</width>
+                <height>{{ vscale(271) }}</height>
+                <texture>{{ theme.hubs.placeholder }}</texture>
+            </control>
+            {% else %}
             <control type="image">
                 <posx>0</posx>
                 <posy>0</posy>
                 <width>532</width>
                 <height>{{ vscale(299) }}</height>
-                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
             </control>
+            {% endif %}
             <control type="image">
                 <posx>0</posx>
                 <posy>0</posy>

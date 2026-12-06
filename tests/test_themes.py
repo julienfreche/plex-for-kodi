@@ -388,21 +388,59 @@ class CinemaThemeTest(RenderedThemesTestCase):
             # PNG colour type 2 is RGB without alpha: Kodi draws such a texture without blending
             self.assertEqual(2, struct.unpack(">B", header[25:26])[0], path)
 
-    def test_masked_artwork_sits_on_a_card_of_the_same_shape(self):
+    def test_masked_artwork_sits_on_an_opaque_card_that_stays_inside_its_corners(self):
         """
-        The card under the artwork has the artwork's rounded corners. Square, its corners showed around every
-        card as a dark rectangle behind the artwork (Continue Watching, 2026-12-06).
+        Under the artwork lies an opaque card, so Kodi can skip what is behind it (eb8139e7: 4K frame rate). A
+        square card showed its corners around every card as a dark rectangle behind the rounded artwork
+        (Continue Watching, 2026-12-06); a card masked like the artwork stops being opaque and cost 2-6 fps on
+        the box. So the card is two opaque rectangles in a plus shape, each inset by the mask's corner radius:
+        the artwork's rounded rectangle without its four corners.
         """
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "make_cinema_assets", os.path.join(REPO_ROOT, "tools", "make_cinema_assets.py"))
+        assets = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(assets)
         placeholder = self.data["hubs"]["placeholder"]
         masks = set(self.data["hubs"]["masks"].values())
+
+        def rect(control):
+            return [float(control.findtext(tag)) for tag in ("posx", "posy", "width", "height")]
+
+        checked = 0
         for name, xml in self.cinema.items():
-            cards = [el for el in ET.fromstring(xml).iter("texture") if el.text == placeholder]
-            if name in ("home", "posters", "squares", "search"):
-                self.assertTrue(cards, name)
-            for texture in cards:
-                self.assertIn(texture.get("diffuse"), masks, name)
-            # the masked type placeholder it replaces is not drawn as well
+            root = ET.fromstring(xml)
             self.assertNotRegex(xml, r'diffuse="[^"]*mask-[^"]*">\$INFO\[ListItem\.Property\(thumb\.fallback\)\]', name)
+            for parent in root.iter():
+                children = list(parent)
+                cards = [i for i, c in enumerate(children) if c.tag == "control" and c.findtext("texture") == placeholder]
+                if not cards:
+                    continue
+                self.assertEqual(0, len(cards) % 2, name)
+                for first in cards[::2]:
+                    a, b = children[first], children[first + 1]
+                    self.assertEqual(placeholder, b.findtext("texture"), name)
+                    for card in (a, b):
+                        self.assertIsNone(card.find("texture").get("diffuse"), name)  # opaque: no mask
+                    art = next(c for c in children[first + 2:] if c.tag == "control" and c.find("texture") is not None
+                               and c.find("texture").get("diffuse") in masks)
+                    mask = os.path.basename(art.find("texture").get("diffuse"))
+                    mw, mh, radius = assets.ASSETS[mask]
+                    x, y, w, h = rect(art)
+                    rx, ry = radius * w / mw, radius * h / mh
+                    ax, ay, aw, ah = rect(a)
+                    bx, by, bw, bh = rect(b)
+                    # one full height, inset left and right; one full width, inset top and bottom
+                    self.assertEqual((y, h), (ay, ah), name)
+                    self.assertGreaterEqual(ax - x, rx - 0.01, name)
+                    self.assertAlmostEqual(ax - x, x + w - (ax + aw), delta=0.01, msg=name)
+                    self.assertLess(ax - x, rx + 1, name)
+                    self.assertEqual((x, w), (bx, bw), name)
+                    self.assertGreaterEqual(by - y, ry - 0.01, name)
+                    self.assertAlmostEqual(by - y, y + h - (by + bh), delta=1.01, msg=name)
+                    self.assertLess(by - y, ry + 1.5, name)
+                    checked += 1
+        self.assertGreater(checked, 30)
 
     def test_plain_themes_keep_the_type_placeholder_and_the_black_base(self):
         for theme in PLAIN_THEMES:

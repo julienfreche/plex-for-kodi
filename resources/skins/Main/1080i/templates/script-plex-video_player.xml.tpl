@@ -388,14 +388,32 @@
                             <control type="group">
                                 <posx>5</posx>
                                 <posy>5</posy>
+                                {% if theme.hubs.placeholder %}
+                                {# opaque card under the artwork, in a plus shape: the artwork's rounded rectangle without its corners #}
+                                <control type="image">
+                                    <posx>8</posx>
+                                    <posy>{{ vscale(0) }}</posy>
+                                    <width>283</width>
+                                    <height>{{ vscale(168) }}</height>
+                                    <texture>{{ theme.hubs.placeholder }}</texture>
+                                </control>
+                                <control type="image">
+                                    <posx>0</posx>
+                                    <posy>{{ vscale(8) }}</posy>
+                                    <width>299</width>
+                                    <height>{{ vscale(152) }}</height>
+                                    <texture>{{ theme.hubs.placeholder }}</texture>
+                                </control>
+                                {% else %}
                                 <control type="image">
                                     <posx>0</posx>
                                     <posy>0</posy>
                                     <width>299</width>
                                     <height>{{ vscale(168) }}</height>
-                                    <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                                    <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                                     <aspectratio>scale</aspectratio>
                                 </control>
+                                {% endif %}
                                 <control type="image">
                                     <posx>0</posx>
                                     <posy>0</posy>
@@ -508,14 +526,32 @@
                                 <control type="group">
                                     <posx>5</posx>
                                     <posy>5</posy>
+                                    {% if theme.hubs.placeholder %}
+                                    {# opaque card under the artwork, in a plus shape: the artwork's rounded rectangle without its corners #}
+                                    <control type="image">
+                                        <posx>8</posx>
+                                        <posy>{{ vscale(0) }}</posy>
+                                        <width>283</width>
+                                        <height>{{ vscale(168) }}</height>
+                                        <texture>{{ theme.hubs.placeholder }}</texture>
+                                    </control>
+                                    <control type="image">
+                                        <posx>0</posx>
+                                        <posy>{{ vscale(8) }}</posy>
+                                        <width>299</width>
+                                        <height>{{ vscale(152) }}</height>
+                                        <texture>{{ theme.hubs.placeholder }}</texture>
+                                    </control>
+                                    {% else %}
                                     <control type="image">
                                         <posx>0</posx>
                                         <posy>0</posy>
                                         <width>299</width>
                                         <height>{{ vscale(168) }}</height>
-                                        <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                                        <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                                         <aspectratio>scale</aspectratio>
                                     </control>
+                                    {% endif %}
                                     <control type="image">
                                         <posx>0</posx>
                                         <posy>0</posy>
@@ -687,13 +723,31 @@
                                         <texture>script.plex/home/busy.gif</texture>
                                     </control>
                                 </control>
+                                {% if theme.hubs.placeholder %}
+                                {# opaque card under the artwork, in a plus shape: the artwork's rounded rectangle without its corners #}
+                                <control type="image">
+                                    <posx>14</posx>
+                                    <posy>{{ vscale(0) }}</posy>
+                                    <width>216</width>
+                                    <height>{{ vscale(361) }}</height>
+                                    <texture>{{ theme.hubs.placeholder }}</texture>
+                                </control>
+                                <control type="image">
+                                    <posx>0</posx>
+                                    <posy>{{ vscale(14) }}</posy>
+                                    <width>244</width>
+                                    <height>{{ vscale(333) }}</height>
+                                    <texture>{{ theme.hubs.placeholder }}</texture>
+                                </control>
+                                {% else %}
                                 <control type="image">
                                     <posx>0</posx>
                                     <posy>0</posy>
                                     <width>244</width>
                                     <height>{{ vscale(361) }}</height>
-                                    <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                                    <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                                 </control>
+                                {% endif %}
                                 <control type="image">
                                     <posx>0</posx>
                                     <posy>0</posy>
@@ -795,13 +849,31 @@
                                             <texture>script.plex/home/busy.gif</texture>
                                         </control>
                                     </control>
+                                    {% if theme.hubs.placeholder %}
+                                    {# opaque card under the artwork, in a plus shape: the artwork's rounded rectangle without its corners #}
+                                    <control type="image">
+                                        <posx>14</posx>
+                                        <posy>{{ vscale(0) }}</posy>
+                                        <width>216</width>
+                                        <height>{{ vscale(361) }}</height>
+                                        <texture>{{ theme.hubs.placeholder }}</texture>
+                                    </control>
+                                    <control type="image">
+                                        <posx>0</posx>
+                                        <posy>{{ vscale(14) }}</posy>
+                                        <width>244</width>
+                                        <height>{{ vscale(333) }}</height>
+                                        <texture>{{ theme.hubs.placeholder }}</texture>
+                                    </control>
+                                    {% else %}
                                     <control type="image">
                                         <posx>0</posx>
                                         <posy>0</posy>
                                         <width>244</width>
                                         <height>{{ vscale(361) }}</height>
-                                        <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                                        <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                                     </control>
+                                    {% endif %}
                                     <control type="image">
                                         <posx>0</posx>
                                         <posy>0</posy>
