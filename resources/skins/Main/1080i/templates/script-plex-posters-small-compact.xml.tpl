@@ -130,7 +130,7 @@
                                 <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with xoff=162 & uw_size=29 & with_count=True & scale="small" %}
+                        {% include "includes/watched_indicator.xml.tpl" with card_w=162 & xoff=162 & uw_size=29 & with_count=True & scale="small" %}
                         <!-- Title/year labels intentionally removed to hide text under posters -->
                     </control>
                 </control>
@@ -211,7 +211,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=162 & uw_size=29 & with_count=True & scale="small" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=162 & xoff=162 & uw_size=29 & with_count=True & scale="small" %}
                             <!-- Title/year labels intentionally removed to hide text under posters -->
                         </control>
                         <control type="image">

@@ -124,7 +124,7 @@
                 <texture background="true" fallback="script.plex/thumb_fallbacks/show.png"{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[Container(400).ListItem.Thumb]</texture>
                 <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
             </control>
-            {% include "includes/watched_indicator.xml.tpl" with itemref="Container(400).ListItem" & xoff=theme.episodes.layout.art_right & uw_size=35 & scale="large" %}
+            {% include "includes/watched_indicator.xml.tpl" with card_w=theme.episodes.layout.art_right|sub(theme.episodes.layout.art_x) & card="16x9" & itemref="Container(400).ListItem" & xoff=theme.episodes.layout.art_right & uw_size=35 & scale="large" %}
         </control>
 
         <!-- One row step above the meta row: the column below runs 160 -> 206, so 46, and 160-46=114. Sits
@@ -240,8 +240,14 @@
                 <!-- The tight-radius twin of the _w texture the indicator uses (4px curve against its 12), and
                      9-sliced at exactly that: without a border the 100x100 source stretches to the pill's
                      width and the round flattens into an ellipse -->
+                {# in a theme with corner tabs: the tab whose top right corner follows the artwork's rounded one #}
+                {% with tab_r = theme.episodes.layout.art_right|sub(theme.episodes.layout.art_x)|tab_radius("16x9", 1.0, theme.indicators.tab) %}{% if tab_r %}
+                <texturefocus colordiffuse="CC000000" border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texturefocus>
+                <texturenofocus colordiffuse="CC000000" border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texturenofocus>
+                {% else %}
                 <texturefocus colordiffuse="CC000000" border="4">script.plex/white-square-bl-rounded.png</texturefocus>
                 <texturenofocus colordiffuse="CC000000" border="4">script.plex/white-square-bl-rounded.png</texturenofocus>
+                {% endif %}{% endwith %}
                 <label>$INFO[Container(400).ListItem.Property(remainingTime)]</label>
             </control>
         </control>
@@ -555,7 +561,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=299 & uw_size=35 & wbw_w=40 %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=299 & card="16x9" & xoff=299 & uw_size=35 & wbw_w=40 %}
 
                             <control type="label">
                                 <scroll>false</scroll>
@@ -693,7 +699,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=299 & uw_size=35 & wbw_w=40 %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=299 & card="16x9" & xoff=299 & uw_size=35 & wbw_w=40 %}
 
                                 <control type="group">
                                     <visible>Control.HasFocus(400)</visible>
@@ -862,7 +868,7 @@
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with with_count=True %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=158 & with_count=True %}
 
                             <control type="group">
                                 <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
@@ -954,7 +960,7 @@
                                     <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                     <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with with_count=True %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=158 & with_count=True %}
 
                                 <control type="group">
                                     <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
@@ -1476,7 +1482,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
 
                             <control type="label">
                                 <scroll>false</scroll>
@@ -1602,7 +1608,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                                 <control type="label">
                                     <scroll>Control.HasFocus(404)</scroll>
                                     <posx>0</posx>

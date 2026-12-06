@@ -460,6 +460,41 @@ class CinemaThemeTest(RenderedThemesTestCase):
                     checked += 1
         self.assertGreater(checked, 100)
 
+    def test_corner_tabs_follow_the_artworks_corner(self):
+        """
+        The watched badge, the unwatched count and the time-left tab sit in the artwork's rounded top right
+        corner. One stretched texture had a fixed curve: a light seam along the badge's arc where it matched
+        the card's (Top Gun: Maverick, The Martian) and the dark backdrop showing past a square tab (Mamma
+        Mia, 2026-12-06). Each is now drawn from a 9-slice tab whose radius is the card's, a little tighter.
+        """
+        tabs = re.compile(r'<texture(?:focus|nofocus)? (?:colordiffuse="CC000000" )?border="8,(\d+),\1,8">'
+                          r'script\.plex/cinema/tabs/r(\d+)\.png</texture')
+        media = os.path.join(REPO_ROOT, "resources", "skins", "Main", "media", "script.plex", "cinema", "tabs")
+        context = copy.deepcopy(TEMPLATE_CONTEXTS)
+        context["indicators"]["START"] = {"INHERIT": "modern_2024", "style": "modern_2024"}
+        cinema = render_theme(make_engine(self.mktemp(), context=context), "cinema")
+        seen = {}
+        for name, xml in cinema.items():
+            self.assertNotIn("indicator-bg.png", xml, name)
+            for border, radius in tabs.findall(xml):
+                self.assertEqual(border, radius, name)
+                self.assertTrue(os.path.exists(os.path.join(media, "r%s.png" % radius)), radius)
+                seen.setdefault(name, set()).add(int(radius))
+        # hub posters and 16x9 cards: 14px corners, drawn zoomed 1.175: (14 - 1.5) / 1.175
+        self.assertEqual({11}, seen["home"])
+        # the film page: 347px poster (19.9px corner) for the time-left tab, zoomed 1.175 for the badge
+        self.assertIn(18, seen["pre_play"])
+        self.assertIn(16, seen["pre_play"])
+        # the episode page: 656px wide 16x9 still (17.3px corner) for the time-left tab
+        self.assertIn(16, seen["episodes"])
+        self.assertNotIn("white-square-bl-rounded.png", cinema["pre_play"])
+
+    def test_plain_themes_keep_their_indicator_textures(self):
+        for theme in PLAIN_THEMES:
+            for name, xml in self.rendered[theme].items():
+                self.assertNotIn("/tabs/r", xml, (theme, name))
+            self.assertIn('border="4">script.plex/white-square-bl-rounded.png', self.rendered[theme]["pre_play"])
+
     def test_plain_themes_keep_the_type_placeholder_and_the_black_base(self):
         for theme in PLAIN_THEMES:
             home = self.rendered[theme]["home"]
@@ -655,7 +690,7 @@ class CinemaThemeTest(RenderedThemesTestCase):
         """Rendered with the indicator style most people have; the bare default style draws no backing."""
         context = copy.deepcopy(TEMPLATE_CONTEXTS)
         context["indicators"]["START"] = {"INHERIT": "modern_2024", "style": "modern_2024"}
-        for theme, texture in (("cinema", "script.plex/cinema/indicator-bg.png"),
+        for theme, texture in (("cinema", "script.plex/cinema/tabs/r"),
                                ("modern", "script.plex/white-square-bl-rounded_w.png")):
             rendered = render_theme(make_engine(self.mktemp(), context=context), theme)
             for name in ("posters", "pre_play", "home"):

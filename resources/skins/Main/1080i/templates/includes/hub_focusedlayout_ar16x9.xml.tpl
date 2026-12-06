@@ -102,7 +102,7 @@
                     <textcolor>FFFFFFFF</textcolor>
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
-                {% include "includes/watched_indicator.xml.tpl" with xoff=532 & uw_size=48 & with_count=True & scale="medium" %}
+                {% include "includes/watched_indicator.xml.tpl" with card_w=532 & card="16x9" & xoff=532 & uw_size=48 & with_count=True & scale="medium" %}
             </control>
             <control type="image">
                 <visible>Control.HasFocus({{ hub_id }})</visible>

@@ -148,6 +148,9 @@ TEMPLATE_CONTEXTS = {
             # texture behind the watched tick and the unwatched count, which sit in the artwork's top right corner
             "indicators": {
                 "background": "script.plex/white-square-bl-rounded_w.png",
+                # corner tabs that follow the radius of the artwork they sit on (filters.tab_radius); empty:
+                # the background above, stretched
+                "tab": {},
             },
 
             # colours of the player's seek bar: what is buffered, the position being chosen while seeking
@@ -543,6 +546,16 @@ TEMPLATE_CONTEXTS = {
             },
             "indicators": {
                 "background": "script.plex/cinema/indicator-bg.png",
+                # tools/make_cinema_assets.py TAB_INNER / TAB_RADII; bleed: GUI pixels tighter than the artwork
+                "tab": {
+                    "path": "script.plex/cinema/tabs/r{0}.png",
+                    "inner": 8,
+                    "radii": (2, 24),
+                    "bleed": 1.5,
+                    # the artwork's corner radius per GUI pixel of card width: the masks' radius / width
+                    # (tools/make_cinema_assets.py ASSETS)
+                    "corner": {"poster": 14.0 / 244, "16x9": 14.0 / 532, "square": 14.0 / 244},
+                },
             },
             "player": {
                 # a circular arrow: these buttons jump further with every press (Kodi's seek steps)

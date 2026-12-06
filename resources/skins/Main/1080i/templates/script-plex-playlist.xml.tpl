@@ -166,7 +166,7 @@
                             <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
+                        {% include "includes/watched_indicator.xml.tpl" with card_w=132 & card="16x9" & xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
 
                         <control type="group">
                             <posx>226</posx>
@@ -314,7 +314,7 @@
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=132 & card="16x9" & xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
                             <control type="group">
                                 <posx>226</posx>
                                 <posy>0</posy>
@@ -490,7 +490,7 @@
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=178+103 & with_count=True %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=178 & card="16x9" & xoff=178+103 & with_count=True %}
 
                             <control type="group">
                                 <posx>313</posx>

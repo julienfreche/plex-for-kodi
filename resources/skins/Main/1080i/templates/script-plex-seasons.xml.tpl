@@ -69,7 +69,7 @@
             <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
             <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
         </control>
-        {% include "includes/watched_indicator.xml.tpl" with itemref="Window" & xoff=theme.seasons.layout.art_right & uw_size=48 & with_count=True & scale="large" %}
+        {% include "includes/watched_indicator.xml.tpl" with card_w=theme.seasons.layout.art_right|sub(theme.seasons.layout.art_x) & itemref="Window" & xoff=theme.seasons.layout.art_right & uw_size=48 & with_count=True & scale="large" %}
 
         <!-- same box and baseline as the clear logo below it, so the two variants line up -->
         <control type="label">
@@ -366,7 +366,7 @@
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=158 & with_count=True & scale="small" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=158 & xoff=158 & with_count=True & scale="small" %}
                             <control type="group">
                                 <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                                 <posx>0</posx>
@@ -457,7 +457,7 @@
                                     <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                     <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=158 & with_count=True & scale="small" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=158 & xoff=158 & with_count=True & scale="small" %}
                                 <control type="group">
                                     <visible>!String.IsEmpty(ListItem.Property(progress))</visible>
                                     <posx>0</posx>
@@ -944,7 +944,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                             <control type="label">
                                 <scroll>false</scroll>
                                 <posx>0</posx>
@@ -1069,7 +1069,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                                 <control type="label">
                                     <scroll>Control.HasFocus(403)</scroll>
                                     <posx>0</posx>

@@ -107,6 +107,44 @@ def mul(a, b):
     return calc(a, b, op="mul")
 
 
+@ibis.filters.register('tab_radius')
+@register_builtin
+def tab_radius(card_w, card="poster", scale=1.0, tab=None, zoomed=True):
+    """
+    Outer corner radius of a corner tab (watched badge, count, time left) that sits in the top right corner
+    of `card_w` GUI pixels wide artwork of kind `card` ("poster", "16x9", ...), drawn zoomed by `scale`
+    when `zoomed`.
+    The artwork's own corner is card_w * tab["corner"][card] (its mask's radius, scaled with the card); the
+    tab is a little tighter (tab["bleed"]), so it covers the artwork's anti-aliased edge instead of leaving a
+    light seam along it. 0 when the theme has no such tabs or the card is not known.
+    """
+    if isinstance(card, Undefined) or not card:
+        card = "poster"
+    if not tab or not card_w or isinstance(card_w, Undefined) or card not in tab["corner"]:
+        return 0
+    corner = float(card_w) * tab["corner"][card]
+    radius = int(round((corner - tab["bleed"]) / (float(scale or 1.0) if zoomed else 1.0)))
+    return max(tab["radii"][0], min(tab["radii"][1], radius))
+
+
+@ibis.filters.register('tab_texture')
+@register_builtin
+def tab_texture(radius, tab=None):
+    """
+    The corner tab texture for an outer radius from tab_radius, to draw with tab_border.
+    """
+    return tab["path"].format(int(radius))
+
+
+@ibis.filters.register('tab_border')
+@register_builtin
+def tab_border(radius, tab=None):
+    """
+    The 9-slice border (left, top, right, bottom) that keeps a corner tab's two rounded corners at their size.
+    """
+    return "{0},{1},{1},{0}".format(tab["inner"], int(radius))
+
+
 @ibis.filters.register('int')
 @register_builtin
 def cast_int(a):

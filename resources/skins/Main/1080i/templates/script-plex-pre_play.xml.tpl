@@ -88,7 +88,7 @@
                     <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[Window.Property(thumb)]</texture>
                     <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                 </control>
-                {% include "includes/watched_indicator.xml.tpl" with itemref="Window" & xoff=theme.pre_play.layout.art_right & uw_size=48 & scale="medium" %}
+                {% include "includes/watched_indicator.xml.tpl" with card_w=theme.pre_play.layout.art_right|sub(theme.pre_play.layout.art_x) & itemref="Window" & xoff=theme.pre_play.layout.art_right & uw_size=48 & scale="medium" %}
 
             </control>
 
@@ -174,8 +174,14 @@
                     <focusedcolor>{{ theme.colors.accent_text }}</focusedcolor>
                     <textcolor>{{ theme.colors.accent_text }}</textcolor>
                     <textoffsetx>15</textoffsetx>
+                    {# in a theme with corner tabs: the tab whose top right corner follows the artwork's rounded one #}
+                    {% with tab_r = theme.pre_play.layout.art_right|sub(theme.pre_play.layout.art_x)|tab_radius("poster", 1.0, theme.indicators.tab) %}{% if tab_r %}
+                    <texturefocus colordiffuse="CC000000" border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texturefocus>
+                    <texturenofocus colordiffuse="CC000000" border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texturenofocus>
+                    {% else %}
                     <texturefocus colordiffuse="CC000000" border="4">script.plex/white-square-bl-rounded.png</texturefocus>
                     <texturenofocus colordiffuse="CC000000" border="4">script.plex/white-square-bl-rounded.png</texturenofocus>
+                    {% endif %}{% endwith %}
                     <label>$INFO[Window.Property(remainingTime)]</label>
                 </control>
             </control>
@@ -1080,7 +1086,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
 
                             <control type="label">
                                 <scroll>false</scroll>
@@ -1218,7 +1224,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
 
                                 <control type="label">
                                     <scroll>Control.HasFocus(403)</scroll>
@@ -1383,7 +1389,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                             <control type="label">
                                 <scroll>false</scroll>
                                 <posx>0</posx>
@@ -1518,7 +1524,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                                 <control type="label">
                                     <scroll>Control.HasFocus(404)</scroll>
                                     <posx>0</posx>
@@ -1682,7 +1688,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                             <control type="label">
                                 <scroll>false</scroll>
                                 <posx>0</posx>
@@ -1817,7 +1823,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                                 <control type="label">
                                     <scroll>Control.HasFocus(405)</scroll>
                                     <posx>0</posx>
@@ -1980,7 +1986,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                             <control type="label">
                                 <scroll>false</scroll>
                                 <posx>0</posx>
@@ -2115,7 +2121,7 @@
                                         <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                     </control>
                                 </control>
-                                {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                                {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                                 <control type="label">
                                     <scroll>Control.HasFocus(406)</scroll>
                                     <posx>0</posx>

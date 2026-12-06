@@ -1,5 +1,6 @@
     {% if indicators.show %}
     {% with xoff = xoff|default(158) & yoff = yoff|default(0) & uw_size = uw_size|default(32) & wbg_w = wbg_w|default(32) & wbg_h = wbg_h|default(32) & scale_fac = indicators.scale|get(scale, "small", 1.0) %}
+    {% with tab_r = card_w|tab_radius(card, scale_fac, theme.indicators.tab, indicators.use_scaling) %}
         {% if indicators.use_unwatched %}
         <control type="image">
             <visible>!String.IsEmpty({{ itemref|default("ListItem") }}.Property(unwatched)) + String.IsEmpty({{ itemref|default("ListItem") }}.Property(watched))</visible>
@@ -21,7 +22,7 @@
                 <posy>0</posy>
                 <width>{{ wbg_w }}</width>
                 <height>{{ wbg_h|vscale }}</height>
-                <texture>{{ wbg|default(theme.indicators.background) }}</texture>
+                {% if tab_r and not wbg %}<texture border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texture>{% else %}<texture>{{ wbg|default(theme.indicators.background) }}</texture>{% endif %}
                 <colordiffuse>{{ indicators.watched_bg|default("CC000000") }}</colordiffuse>
             </control>
             {% endif %}
@@ -62,7 +63,7 @@
                 <posy>{{ yoff|vscale }}</posy>
                 <width>{{ wbg_w }}</width>
                 <height>{{ wbg_h|vscale }}</height>
-                <texture>{{ wbg|default(theme.indicators.background) }}</texture>
+                {% if tab_r and not wbg %}<texture border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texture>{% else %}<texture>{{ wbg|default(theme.indicators.background) }}</texture>{% endif %}
                 <colordiffuse>{{ indicators.unwatched_count_bg|default("FFCC7B19") }}</colordiffuse>
             </control>
             <control type="image">
@@ -71,7 +72,7 @@
                 <posy>{{ yoff|vscale }}</posy>
                 <width>{{ wbg_w + 16 }}</width>
                 <height>{{ wbg_h|vscale }}</height>
-                <texture>{{ wbg|default(theme.indicators.background) }}</texture>
+                {% if tab_r and not wbg %}<texture border="{{ tab_r|tab_border(theme.indicators.tab) }}">{{ tab_r|tab_texture(theme.indicators.tab) }}</texture>{% else %}<texture>{{ wbg|default(theme.indicators.background) }}</texture>{% endif %}
                 <colordiffuse>{{ indicators.unwatched_count_bg|default("FFCC7B19") }}</colordiffuse>
             </control>
             {% endif %}
@@ -103,5 +104,6 @@
             </control>
         </control>
         {% endif %}
+    {% endwith %}
     {% endwith %}
 {% endif %}

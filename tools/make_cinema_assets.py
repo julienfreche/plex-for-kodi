@@ -188,6 +188,9 @@ RINGS = {
     "focus-frame.png": (64, 64, 19, 4),  # 9-slice with border="24", drawn 5 px outside the artwork
 }
 
+TAB_INNER = 8          # radius of the tabs' inner (bottom left) corner, GUI pixels
+TAB_RADII = (2, 24)    # outer corner radii the tabs come in, GUI pixels
+
 FADES = {
     # name: (width, height, horizontal, start alpha, end alpha); stretched over the backdrop and tinted black
     "fade-bottom.png": (4, 256, False, 0.0, 1.0),
@@ -198,6 +201,14 @@ if __name__ == "__main__":
     # behind the watched tick / unwatched count: drawn about 38px wide on artwork rounded by 14
     write_png(os.path.join(OUT, "indicator-bg.png"), 64, 64, corner_tab(64, 24, 14))
     print("wrote indicator-bg.png 64x64")
+    # the same tab as a 9-slice, one per outer corner radius in GUI pixels: drawn with
+    # border="TAB_INNER,r,r,TAB_INNER", its corners keep their size whatever the badge's width, so each badge
+    # can follow the radius of the artwork it sits on (the tab_radius filter picks r)
+    os.makedirs(os.path.join(OUT, "tabs"), exist_ok=True)
+    for r in range(TAB_RADII[0], TAB_RADII[1] + 1):
+        size = r + TAB_INNER + 4
+        write_png(os.path.join(OUT, "tabs", "r%d.png" % r), size, size, corner_tab(size, r, TAB_INNER))
+    print("wrote tabs/r%d.png .. r%d.png" % TAB_RADII)
     # smart skip button: same canvas as the add-on's player icons (180x145, glyph about 40 high in the middle)
     write_png(os.path.join(OUT, "skip.png"), 180, 145, circular_arrow(180, 145, 88, 73, 17, 4.5, 58, 9))
     print("wrote skip.png 180x145")

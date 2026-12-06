@@ -116,7 +116,7 @@
                                 <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                             </control>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=45 & with_count=True & scale="medium" %}
+                        {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=45 & with_count=True & scale="medium" %}
                         <control type="label">
                             <scroll>false</scroll>
                             <posx>0</posx>
@@ -231,7 +231,7 @@
                                     <colordiffuse>{{ theme.colors.selected }}</colordiffuse>
                                 </control>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with xoff=244 & uw_size=45 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with card_w=244 & xoff=244 & uw_size=45 & with_count=True & scale="medium" %}
                             <control type="label">
                                 <scroll>true</scroll>
                                 <posx>0</posx>
