@@ -158,7 +158,9 @@
                     </control>
                     <control type="group">
                         <visible>!String.IsEmpty(ListItem.Property(video))</visible>
+                        {# while a corner tab shows (includes/watched_indicator.xml.tpl), the artwork without its corner; otherwise whole #}
                         <control type="image">
+                            {% if 'ar16x9'|tab_mask(theme.indicators.tab) %}<visible>{{ "ListItem"|tab_condition(indicators, True, False) }}</visible>{% endif %}
                             <posx>63</posx>
                             <posy>{{ vscale(11) }}</posy>
                             <width>132</width>
@@ -166,7 +168,18 @@
                             <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ 'ar16x9'|tab_mask(theme.indicators.tab) or theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=74 & card_w=132 & card="ar16x9" & xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
+                        {% if 'ar16x9'|tab_mask(theme.indicators.tab) %}
+                        <control type="image">
+                            <visible>![{{ "ListItem"|tab_condition(indicators, True, False) }}]</visible>
+                            <posx>63</posx>
+                            <posy>{{ vscale(11) }}</posy>
+                            <width>132</width>
+                            <height>{{ vscale(74) }}</height>
+                            <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                            <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
+                        </control>
+                        {% endif %}
+                        {% include "includes/watched_indicator.xml.tpl" with art=True & card_w=132 & card="ar16x9" & xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
 
                         <control type="group">
                             <posx>226</posx>
@@ -306,7 +319,9 @@
                         </control>
                         <control type="group">
                             <visible>!String.IsEmpty(ListItem.Property(video))</visible>
+                            {# while a corner tab shows (includes/watched_indicator.xml.tpl), the artwork without its corner; otherwise whole #}
                             <control type="image">
+                                {% if 'ar16x9'|tab_mask(theme.indicators.tab) %}<visible>{{ "ListItem"|tab_condition(indicators, True, False) }}</visible>{% endif %}
                                 <posx>63</posx>
                                 <posy>{{ vscale(11) }}</posy>
                                 <width>132</width>
@@ -314,7 +329,18 @@
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ 'ar16x9'|tab_mask(theme.indicators.tab) or theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=74 & card_w=132 & card="ar16x9" & xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
+                            {% if 'ar16x9'|tab_mask(theme.indicators.tab) %}
+                            <control type="image">
+                                <visible>![{{ "ListItem"|tab_condition(indicators, True, False) }}]</visible>
+                                <posx>63</posx>
+                                <posy>{{ vscale(11) }}</posy>
+                                <width>132</width>
+                                <height>{{ vscale(74) }}</height>
+                                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
+                            </control>
+                            {% endif %}
+                            {% include "includes/watched_indicator.xml.tpl" with art=True & card_w=132 & card="ar16x9" & xoff=132+63 & yoff=11 & uw_posy=11 & uw_size=24 & with_count=True & scale="tiny" %}
                             <control type="group">
                                 <posx>226</posx>
                                 <posy>0</posy>
@@ -482,7 +508,9 @@
                         </control>
                         <control type="group">
                             <visible>!String.IsEmpty(ListItem.Property(video))</visible>
+                            {# while a corner tab shows (includes/watched_indicator.xml.tpl), the artwork without its corner; otherwise whole #}
                             <control type="image">
+                                {% if 'ar16x9'|tab_mask(theme.indicators.tab) %}<visible>{{ "ListItem"|tab_condition(indicators, True, False) }}</visible>{% endif %}
                                 <posx>103</posx>
                                 <posy>0</posy>
                                 <width>178</width>
@@ -490,7 +518,18 @@
                                 <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ 'ar16x9'|tab_mask(theme.indicators.tab) or theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=100 & card_w=178 & card="ar16x9" & xoff=178+103 & with_count=True %}
+                            {% if 'ar16x9'|tab_mask(theme.indicators.tab) %}
+                            <control type="image">
+                                <visible>![{{ "ListItem"|tab_condition(indicators, True, False) }}]</visible>
+                                <posx>103</posx>
+                                <posy>0</posy>
+                                <width>178</width>
+                                <height>{{ vscale(100) }}</height>
+                                <texture{% if theme.hubs.masks.ar16x9 %} diffuse="{{ theme.hubs.masks.ar16x9 }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                <aspectratio{% if theme.hubs.masks.ar16x9 %} scalediffuse="false"{% endif %}>scale</aspectratio>
+                            </control>
+                            {% endif %}
+                            {% include "includes/watched_indicator.xml.tpl" with art=True & card_w=178 & card="ar16x9" & xoff=178+103 & with_count=True %}
 
                             <control type="group">
                                 <posx>313</posx>

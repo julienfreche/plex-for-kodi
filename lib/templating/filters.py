@@ -159,6 +159,26 @@ def tab_mask(card, tab=None, which="notch"):
     return (tab or {}).get(which, {}).get(card) or ""
 
 
+@ibis.filters.register('tab_condition')
+@register_builtin
+def tab_condition(itemref, indicators=None, with_count=False, remaining=False):
+    """
+    The Kodi condition under which watched_indicator.xml.tpl draws a corner tab on `itemref`'s artwork (the
+    watched badge's or the unwatched count's background, or the time-left tab when `remaining`): the
+    artwork is then drawn with its corner cut out for the tab, otherwise whole. Mirrors that include.
+    """
+    ref = itemref if itemref and not isinstance(itemref, Undefined) else "ListItem"
+    ind = indicators or {}
+    parts = []
+    if ind.get("show") and not ind.get("use_unwatched") and not ind.get("hide_aw_bg"):
+        parts.append("[!String.IsEmpty({0}.Property(watched)) + String.IsEmpty({0}.Property(unwatched.count))]".format(ref))
+    if ind.get("show") and with_count and not isinstance(with_count, Undefined) and ind.get("style") != "classic":
+        parts.append("!String.IsEmpty({0}.Property(unwatched.count))".format(ref))
+    if remaining and not isinstance(remaining, Undefined):
+        parts.append("!String.IsEmpty({0}.Property(remainingTime))".format(ref))
+    return " | ".join(parts) or "false"
+
+
 @ibis.filters.register('int')
 @register_builtin
 def cast_int(a):

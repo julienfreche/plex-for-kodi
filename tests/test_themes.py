@@ -466,9 +466,9 @@ class CinemaThemeTest(RenderedThemesTestCase):
         The watched badge, the unwatched count and the time-left tab sit in the artwork's rounded top right
         corner. Drawn over the artwork, two anti-aliased edges meet along the curve and the artwork always
         shows through there: a light seam (Top Gun: Maverick, The Martian; 2026-12-06), and a stretched texture
-        did not even follow the curve (Mamma Mia). So the tab takes the corner: the artwork is drawn with its
-        corner cut out (the notch mask), the tab is opaque with the artwork's radius, and while no tab shows
-        the artwork's corner is drawn again on its own (the corner mask).
+        did not even follow the curve (Mamma Mia). So the tab takes the corner: while a tab shows, the artwork
+        is drawn with its corner cut out (the notch mask) and the tab is opaque with the artwork's radius;
+        otherwise the artwork is drawn whole. Drawing the corner again on its own instead cost 2.5 fps.
         """
         context = copy.deepcopy(TEMPLATE_CONTEXTS)
         context["indicators"]["START"] = {"INHERIT": "modern_2024", "style": "modern_2024"}
@@ -493,13 +493,13 @@ class CinemaThemeTest(RenderedThemesTestCase):
                     texture = c.find("texture")
                     if texture is None or texture.get("diffuse") not in notches:
                         continue
-                    # the artwork's corner, drawn again while no tab covers the notch
-                    corner = tab["corner"][notches[texture.get("diffuse")]]
-                    twins = [o for o in children if o.find("texture") is not None and o.find("texture").get("diffuse") == corner
-                             and o.find("texture").text == texture.text]
+                    # the same artwork whole, shown exactly when the notched one is not: one draw per card
+                    whole = self.data["hubs"]["masks"][notches[texture.get("diffuse")]]
+                    twins = [o for o in children if o.find("texture") is not None and o.find("texture").get("diffuse") == whole
+                             and o.find("texture").text == texture.text and o.findtext("visible", "").startswith("![")]
                     self.assertEqual(1, len(twins), (name, texture.text))
-                    self.assertTrue(twins[0].findtext("visible").startswith("![false"), name)
-                    for tag in ("posx", "posy", "width", "height"):
+                    self.assertEqual("![%s]" % c.findtext("visible"), twins[0].findtext("visible"), name)
+                    for tag in ("posx", "posy", "width", "height", "aspectratio"):
                         self.assertEqual(c.findtext(tag), twins[0].findtext(tag), (name, tag))
                     patched += 1
         self.assertGreater(patched, 40)

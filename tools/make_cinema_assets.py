@@ -200,15 +200,8 @@ def notched(width, height, radius, box):
     return lambda x, y: 0.0 if x >= width - box and y < box else rr(x, y)
 
 
-def corner_only(width, height, radius, box):
-    """Only the top right box x box corner of the rounded rectangle: drawn where no tab covers the notch."""
-    rr = rounded_rect(width, height, radius)
-    return lambda x, y: rr(x, y) if x >= width - box and y < box else 0.0
-
-
-# masks that leave the top right corner to a corner tab (see watched_indicator.xml.tpl): the artwork is drawn
-# with -notch, and again with -corner while no tab is showing. The notch is one pixel larger than the corner's
-# radius; the -corner piece two pixels larger again, so its edge falls on artwork drawn twice, not on a seam
+# masks that leave the top right corner to a corner tab (see watched_indicator.xml.tpl): while a tab shows, the
+# artwork is drawn with -notch instead of the plain mask. The notch is one pixel larger than the corner's radius
 NOTCH = {"mask-poster.png": 1, "mask-16x9.png": 1, "mask-square.png": 1}
 
 FADES = {
@@ -282,8 +275,7 @@ if __name__ == "__main__":
         if name in NOTCH:
             box = r + NOTCH[name]
             write_png(os.path.join(OUT, name.replace(".png", "-notch.png")), w, h, notched(w, h, r, box))
-            write_png(os.path.join(OUT, name.replace(".png", "-corner.png")), w, h, corner_only(w, h, r, box + 2))
-            print("wrote", name.replace(".png", "-notch.png / -corner.png"))
+            print("wrote", name.replace(".png", "-notch.png"))
     for name, (w, h, r, stroke) in sorted(RINGS.items()):
         write_png(os.path.join(OUT, name), w, h, rounded_ring(w, h, r, stroke))
         print("wrote", name, "%dx%d r=%d stroke=%d" % (w, h, r, stroke))

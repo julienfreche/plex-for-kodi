@@ -239,7 +239,9 @@
                             <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                         </control>
                         {% endif %}
+                        {# while a corner tab shows (includes/watched_indicator.xml.tpl), the artwork without its corner; otherwise whole #}
                         <control type="image">
+                            {% if 'poster'|tab_mask(theme.indicators.tab) %}<visible>{{ "ListItem"|tab_condition(indicators, True, False) }}</visible>{% endif %}
                             <posx>0</posx>
                             <posy>0</posy>
                             <width>244</width>
@@ -247,6 +249,17 @@
                             <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                             <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                         </control>
+                        {% if 'poster'|tab_mask(theme.indicators.tab) %}
+                        <control type="image">
+                            <visible>![{{ "ListItem"|tab_condition(indicators, True, False) }}]</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>244</width>
+                            <height>{{ vscale(361) }}</height>
+                            <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                            <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
+                        </control>
+                        {% endif %}
                         <control type="label">
                             <scroll>false</scroll>
                             <posx>0</posx>
@@ -269,7 +282,7 @@
                             <textcolor>99FFFFFF</textcolor>
                             <label>$INFO[ListItem.Label2]</label>
                         </control>
-                        {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=361 & card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                        {% include "includes/watched_indicator.xml.tpl" with art=True & card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                     </control>
                 </control>
             </itemlayout>
@@ -318,7 +331,9 @@
                                 <texture{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]</texture>
                             </control>
                             {% endif %}
+                            {# while a corner tab shows (includes/watched_indicator.xml.tpl), the artwork without its corner; otherwise whole #}
                             <control type="image">
+                                {% if 'poster'|tab_mask(theme.indicators.tab) %}<visible>{{ "ListItem"|tab_condition(indicators, True, False) }}</visible>{% endif %}
                                 <posx>0</posx>
                                 <posy>0</posy>
                                 <width>244</width>
@@ -326,6 +341,17 @@
                                 <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ 'poster'|tab_mask(theme.indicators.tab) or theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
                                 <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
                             </control>
+                            {% if 'poster'|tab_mask(theme.indicators.tab) %}
+                            <control type="image">
+                                <visible>![{{ "ListItem"|tab_condition(indicators, True, False) }}]</visible>
+                                <posx>0</posx>
+                                <posy>0</posy>
+                                <width>244</width>
+                                <height>{{ vscale(361) }}</height>
+                                <texture background="true"{% if theme.hubs.masks.poster %} diffuse="{{ theme.hubs.masks.poster }}"{% endif %}>$INFO[ListItem.Thumb]</texture>
+                                <aspectratio{% if theme.hubs.masks.poster %} scalediffuse="false"{% endif %}>scale</aspectratio>
+                            </control>
+                            {% endif %}
                             <control type="label">
                                 <scroll>Control.HasFocus(400)</scroll>
                                 <posx>0</posx>
@@ -348,7 +374,7 @@
                                 <textcolor>99FFFFFF</textcolor>
                                 <label>$INFO[ListItem.Label2]</label>
                             </control>
-                            {% include "includes/watched_indicator.xml.tpl" with art="$INFO[ListItem.Thumb]" & card_h=361 & card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
+                            {% include "includes/watched_indicator.xml.tpl" with art=True & card_w=244 & xoff=244 & uw_size=48 & with_count=True & scale="medium" %}
                         </control>
                         <control type="image">
                             <visible>Control.HasFocus(400)</visible>

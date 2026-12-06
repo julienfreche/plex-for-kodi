@@ -556,18 +556,12 @@ TEMPLATE_CONTEXTS = {
                     # the artwork's corner radius per GUI pixel of card width: the masks' radius / width
                     # (tools/make_cinema_assets.py ASSETS), per hubs.masks key
                     "radius": {"poster": 14.0 / 244, "ar16x9": 14.0 / 532, "square": 14.0 / 244},
-                    # where the include is given the artwork (art=...), the tab takes the artwork's corner
-                    # instead of sitting on it: the artwork is drawn with the notch mask, its corner again with
-                    # the corner mask while no tab shows, and the tab is opaque, in this colour
+                    # where the include is told the site notches its artwork (art=True; filters.tab_condition),
+                    # the tab takes the artwork's corner instead of sitting on it: opaque, in this colour
                     "notch": {
                         "poster": "script.plex/cinema/mask-poster-notch.png",
                         "ar16x9": "script.plex/cinema/mask-16x9-notch.png",
                         "square": "script.plex/cinema/mask-square-notch.png",
-                    },
-                    "corner": {
-                        "poster": "script.plex/cinema/mask-poster-corner.png",
-                        "ar16x9": "script.plex/cinema/mask-16x9-corner.png",
-                        "square": "script.plex/cinema/mask-square-corner.png",
                     },
                     "color": "FF161616",
                 },

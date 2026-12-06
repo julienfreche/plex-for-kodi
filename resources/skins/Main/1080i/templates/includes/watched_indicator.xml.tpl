@@ -1,27 +1,7 @@
     {% with xoff = xoff|default(158) & yoff = yoff|default(0) & uw_size = uw_size|default(32) & wbg_w = wbg_w|default(32) & wbg_h = wbg_h|default(32) & scale_fac = indicators.scale|get(scale, "small", 1.0) %}
     {% with tab_r = card_w|tab_radius(card, scale_fac, theme.indicators.tab, indicators.use_scaling, art) %}
-    {% if art and tab_r and card|tab_mask(theme.indicators.tab, "corner") %}
-        {# the tab takes the artwork's top right corner (the site draws the artwork with the notch mask): while no
-           tab shows, the artwork's corner, drawn again on its own. Its condition is the union of the tabs' below #}
-        <control type="image">
-            <visible>![false{% if indicators.show and not indicators.use_unwatched and not indicators.hide_aw_bg and not force_nowbg %} | [!String.IsEmpty({{ itemref|default("ListItem") }}.Property(watched)) + String.IsEmpty({{ itemref|default("ListItem") }}.Property(unwatched.count))]{% endif %}{% if indicators.show and with_count and indicators.style != "classic" %} | !String.IsEmpty({{ itemref|default("ListItem") }}.Property(unwatched.count)){% endif %}{% if tab_also %} | {{ tab_also }}{% endif %}]</visible>
-            <posx>{{ xoff - card_w }}</posx>
-            <posy>{{ yoff|vscale }}</posy>
-            <width>{{ card_w }}</width>
-            <height>{{ card_h|vscale }}</height>
-            {% if art_fallback %}<texture diffuse="{{ card|tab_mask(theme.indicators.tab, "corner") }}">{{ art_fallback }}</texture>
-            <aspectratio scalediffuse="false">scale</aspectratio>
-        </control>
-        <control type="image">
-            <visible>![false{% if indicators.show and not indicators.use_unwatched and not indicators.hide_aw_bg and not force_nowbg %} | [!String.IsEmpty({{ itemref|default("ListItem") }}.Property(watched)) + String.IsEmpty({{ itemref|default("ListItem") }}.Property(unwatched.count))]{% endif %}{% if indicators.show and with_count and indicators.style != "classic" %} | !String.IsEmpty({{ itemref|default("ListItem") }}.Property(unwatched.count)){% endif %}{% if tab_also %} | {{ tab_also }}{% endif %}]</visible>
-            <posx>{{ xoff - card_w }}</posx>
-            <posy>{{ yoff|vscale }}</posy>
-            <width>{{ card_w }}</width>
-            <height>{{ card_h|vscale }}</height>
-            {% endif %}<texture background="true" diffuse="{{ card|tab_mask(theme.indicators.tab, "corner") }}">{{ art }}</texture>
-            <aspectratio scalediffuse="false">scale</aspectratio>
-        </control>
-    {% endif %}
+    {# art: the site draws the artwork with its top right corner cut out while a tab shows (tab_condition), so
+       the tab takes that corner: the artwork's exact radius, opaque #}
     {% if indicators.show %}
         {% if indicators.use_unwatched %}
         <control type="image">
