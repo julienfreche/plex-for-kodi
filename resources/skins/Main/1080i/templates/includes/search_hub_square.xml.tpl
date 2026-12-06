@@ -10,7 +10,7 @@
                 <posy>0</posy>
                 <width>270</width>
                 <height>{{ vscale(270) }}</height>
-                <texture{% if theme.hubs.placeholder %}>{{ theme.hubs.placeholder }}{% else %}{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
                 <aspectratio>scale</aspectratio>
             </control>
             <control type="image">
@@ -62,7 +62,7 @@
                     <posy>0</posy>
                     <width>270</width>
                     <height>{{ vscale(270) }}</height>
-                    <texture{% if theme.hubs.placeholder %}>{{ theme.hubs.placeholder }}{% else %}{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
+                    <texture{% if theme.hubs.masks.square %} diffuse="{{ theme.hubs.masks.square }}"{% endif %}>{% if theme.hubs.placeholder %}{{ theme.hubs.placeholder }}{% else %}$INFO[ListItem.Property(thumb.fallback)]{% endif %}</texture>
                     <aspectratio>scale</aspectratio>
                 </control>
                 <control type="image">

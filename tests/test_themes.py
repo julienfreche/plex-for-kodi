@@ -388,12 +388,20 @@ class CinemaThemeTest(RenderedThemesTestCase):
             # PNG colour type 2 is RGB without alpha: Kodi draws such a texture without blending
             self.assertEqual(2, struct.unpack(">B", header[25:26])[0], path)
 
-    def test_masked_artwork_sits_on_an_opaque_card(self):
+    def test_masked_artwork_sits_on_a_card_of_the_same_shape(self):
+        """
+        The card under the artwork has the artwork's rounded corners. Square, its corners showed around every
+        card as a dark rectangle behind the artwork (Continue Watching, 2026-12-06).
+        """
         placeholder = self.data["hubs"]["placeholder"]
-        for name in ("home", "posters", "squares", "search"):
-            xml = self.cinema[name]
-            self.assertIn("<texture>{0}</texture>".format(placeholder), xml, name)
-            # the placeholder that used to carry the mask is gone: no image is masked twice
+        masks = set(self.data["hubs"]["masks"].values())
+        for name, xml in self.cinema.items():
+            cards = [el for el in ET.fromstring(xml).iter("texture") if el.text == placeholder]
+            if name in ("home", "posters", "squares", "search"):
+                self.assertTrue(cards, name)
+            for texture in cards:
+                self.assertIn(texture.get("diffuse"), masks, name)
+            # the masked type placeholder it replaces is not drawn as well
             self.assertNotRegex(xml, r'diffuse="[^"]*mask-[^"]*">\$INFO\[ListItem\.Property\(thumb\.fallback\)\]', name)
 
     def test_plain_themes_keep_the_type_placeholder_and_the_black_base(self):
