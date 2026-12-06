@@ -72,6 +72,10 @@ class UtilityMonitor(xbmc.Monitor, signalsmixin.SignalsMixin):
             return
 
         LOG("Notification: {} {} {}".format(sender, method, data))
+        if sender == 'pm4k' and method == 'Other.memreport':
+            from . import memreport
+            LOG(memreport.report())
+            return
         if sender == 'script.plexmod' and method.endswith('RESTORE'):
             from .windows import kodigui, windowutils
 
